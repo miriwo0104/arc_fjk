@@ -1,49 +1,89 @@
-# Welcome to Remix + Cloudflare!
+## ローカル環境構築
 
-- 📖 [Remix docs](https://remix.run/docs)
-- 📖 [Remix Cloudflare docs](https://remix.run/guides/vite#cloudflare)
+1. voltaがインストールされていない場合、下記を実行してインストール
 
-## Development
+    ```shellscript
+    curl https://get.volta.sh | bash
+    ```
 
-Run the dev server:
+1. 下記を実行してパス通し
 
-```sh
+    ```shellscript
+    export VOLTA_HOME="$HOME/.volta"
+    export PATH="$VOLTA_HOME/bin:$PATH"
+    ```
+
+1. 下記を実行してnode.jsをインストール
+
+    ```shellscript
+    volta install node@20.11.1
+    ```
+
+1. 下記を実行してcloneしたローカルリポジトリに移動
+
+    ```shellscript
+    cd job-listings-remix
+    ```
+
+1. 下記を実行してパッケージのインストールを実施
+
+    ```shellscript
+    npm install
+    ```
+
+1. 下記を実行して環境変数を設定
+
+    ```shellscript
+    cp .env_local.example .env
+    ```
+
+1. 下記を実行してDBクライアントを作成
+
+    ```shellscript
+    npx prisma generate
+    ```
+
+1. 下記を実行してマイグレーションを実行する
+
+    ```shellscript
+    npx prisma migrate dev
+    ```
+
+1. 下記を実行してローカルサーバーを起動し、ターミナルに表示されたURLにアクセス
+
+    ```shellscript
+    npm run dev
+    ```
+
+## ローカルサーバーの起動
+
+```shellscript
 npm run dev
 ```
 
-To run Wrangler:
+## マイグレーション
 
-```sh
-npm run build
-npm run start
+schema.prismaにスキーマを記述し下記を実行
+
+```shellscript
+npx prisma migrate dev
 ```
 
-## Typegen
+## DBのデータ削除 + seed実行
 
-Generate types for your Cloudflare bindings in `wrangler.toml`:
-
-```sh
-npm run typegen
+```shellscript
+npx prisma migrate reset
+npm run seed
 ```
 
-You will need to rerun typegen whenever you make changes to `wrangler.toml`.
+## デプロイ
 
-## Deployment
-
-> [!WARNING]  
-> Cloudflare does _not_ use `wrangler.toml` to configure deployment bindings.
-> You **MUST** [configure deployment bindings manually in the Cloudflare dashboard][bindings].
-
-First, build your app for production:
-
-```sh
-npm run build
-```
-
-Then, deploy your app to Cloudflare Pages:
-
-```sh
+```shellscript
 npm run deploy
 ```
 
-[bindings]: https://developers.cloudflare.com/pages/functions/bindings/
+## 本番モードでの起動
+
+```shellscript
+npm start
+```
