@@ -1,0 +1,38 @@
+import React from "react";
+
+type Props = {
+  text: string;
+  icon?: string;
+  handler?: React.MouseEventHandler<HTMLButtonElement>;
+};
+
+const SmallButton: React.FC<Props> = (props) => {
+  if (props.icon === undefined) {
+    return (
+      <button
+        onClick={props.handler}
+        className="w-full p-2 rounded bg-primary text-white text-base text-center font-bold"
+      >
+        <span>{props.text}</span>
+      </button>
+    );
+  } else {
+    return (
+      <button
+        onClick={props.handler}
+        className="w-full p-2 rounded bg-primary text-white text-base text-center font-bold"
+      >
+        <span className="flex items-center justify-center">
+          <span>{props.text}</span>
+          <span className="flex-shrink-0 inline-block ml-2">
+            <svg className="block w-5 h-5 fill-white">
+              <use xlinkHref={`/symbol-defs.svg#icon-${props.icon}`}></use>
+            </svg>
+          </span>
+        </span>
+      </button>
+    );
+  }
+};
+
+export default SmallButton;
