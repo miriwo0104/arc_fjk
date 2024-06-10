@@ -26,7 +26,7 @@ export const meta: MetaFunction = () => {
 
 export default function Index() {
   return (
-    <div>
+    <div className="group page-top">
       <Header></Header>
       <main>
         <KeyVisual></KeyVisual>
