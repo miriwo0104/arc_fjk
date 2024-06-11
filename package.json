@@ -16,6 +16,7 @@
     "seed": "node --loader ts-node/esm prisma/seed.ts"
   },
   "dependencies": {
+    "@prisma/adapter-d1": "^5.15.0",
     "@prisma/client": "^5.15.0",
     "@remix-run/cloudflare": "^2.9.2",
     "@remix-run/cloudflare-pages": "^2.9.2",
