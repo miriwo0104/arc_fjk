@@ -8,7 +8,7 @@ import LabelList from "../LabelList";
 
 type Props = {
   setVisible: Dispatch<React.SetStateAction<boolean>>;
-  activeTab?: number;
+  activeTab: number;
 };
 
 const SearchModal: React.FC<Props> = (props) => {
@@ -17,10 +17,10 @@ const SearchModal: React.FC<Props> = (props) => {
     props.setVisible(false);
   }
   return (
-    <div className="fixed inset-0 p-10 overflow-auto z-50">
+    <div className="fixed inset-0 p-10 overflow-auto z-50 animate-fadeIn">
       <div className="fixed inset-0 bg-black/10"></div>
       <div className="relative bg-white">
-        <div className="absolute top-4 right-4 inline-block">
+        <div className="fixed top-16 right-16 inline-block">
           <button onClick={closeModal}>
             <svg className="inline-block w-9 h-9 fill-black">
               <use xlinkHref="/symbol-defs.svg#icon-delete"></use>
