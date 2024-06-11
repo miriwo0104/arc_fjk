@@ -7,7 +7,13 @@ import {
   ScrollRestoration,
   useLoaderData
 } from "@remix-run/react";
-import type {LoaderFunctionArgs} from "@remix-run/node";
+import type {LoaderFunctionArgs, LinksFunction} from "@remix-run/node";
+import styles from "~/styles/tailwind.css?url";
+export const links: LinksFunction = () => {
+  return [
+    { rel: "stylesheet", href: styles }
+  ];
+};
 
 const isAuthorized = (request: Request) => {
   const header = request.headers.get('Authorization')
