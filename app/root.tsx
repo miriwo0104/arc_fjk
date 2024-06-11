@@ -1,4 +1,3 @@
-import type { LinksFunction } from "@remix-run/node";
 import {
   Links,
   Meta,
@@ -10,12 +9,6 @@ import {
 } from "@remix-run/react";
 import stylesheet from "~/tailwind.css?url";
 import type {LoaderFunctionArgs, LinksFunction} from "@remix-run/node";
-import styles from "~/styles/tailwind.css?url";
-export const links: LinksFunction = () => {
-  return [
-    { rel: "stylesheet", href: styles }
-  ];
-};
 
 const isAuthorized = (request: Request) => {
   const header = request.headers.get('Authorization')
