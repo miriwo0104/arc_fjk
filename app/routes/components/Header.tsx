@@ -11,9 +11,9 @@ const Header = () => {
   return (
     <>
       <header
-        className={`px-4 py-7 md:px-7 transition-[background] duration-500 z-30 group-[.page-top]:fixed group-[.page-top]:top-0 group-[.page-top]:left-0 group-[.page-top]:w-full group-[.page-top]:bg-transparent ${
+        className={`px-4 py-7 md:px-7 z-30 peer-[.marker-top]:fixed peer-[.marker-top]:top-0 peer-[.marker-top]:left-0 peer-[.marker-top]:w-full peer-[.marker-top]:transition-[background] peer-[.marker-top]:duration-500 ${
           inView ? "" : "scrolled"
-        } group-[.page-top]:[&.scrolled]:bg-white`}
+        } peer-[.marker-top]:[&.scrolled]:bg-white`}
       >
         <div className="flex justify-between">
           <h1>
