@@ -12,7 +12,6 @@ import Contact from "./components/top/Contact";
 import AboutUs from "./components/top/AboutUs";
 import Recommend from "./components/top/Recommend";
 import Flow from "./components/top/Flow";
-import Genre from "./components/top/Genre";
 
 export const meta: MetaFunction = () => {
   return [
@@ -41,7 +40,6 @@ export default function Index() {
         <AboutUs></AboutUs>
         <Recommend></Recommend>
         <Flow></Flow>
-        <Genre></Genre>
         <Contact></Contact>
       </main>
       <Footer></Footer>
