@@ -1,19 +1,12 @@
-import { Form, useActionData } from "@remix-run/react";
-import { json } from "@remix-run/node";
+import { Form, useActionData, json } from "@remix-run/react";
 import { useState } from "react";
-import papaparse from "papaparse";
-// import { prisma } from "~/db.server"; // データベースへの接続を管理するための Prisma クライアント
+import { parse } from "csv-parse/sync";
 import type { ActionFunctionArgs } from "@remix-run/node";
 
-type CsvRow = {
-  name: string;
-  age: number;
-  email: string;
-};
 
 type ActionData = {
   success?: boolean;
-  data?: CsvRow[];
+  data?: [];
   error?: string;
 };
 
@@ -67,33 +60,29 @@ export default function Upload() {
   );
 }
 
-export const action = async ({ request }: ActionFunctionArgs) => {
+export const action = async ({ request, context }: ActionFunctionArgs & { context })  => {
   const formData = await request.formData();
-  const file = formData.get("file");
+  const file = formData.get("file") as File; // File型にキャスト
 
-  if (!file || typeof file === "string") {
+  if (!file) {
     return json({ error: "Invalid file" }, { status: 400 });
   }
 
   const buffer = await file.arrayBuffer();
-  const content = Buffer.from(buffer).toString("utf-8");
 
-  // CSVを解析する
-  const result = papaparse.parse<CsvRow>(content, {
-    header: true,
-    skipEmptyLines: true,
+  // R2 にファイルを保存 (Workers API)
+  await context.cloudflare.env.BUCKET.put(file.name, buffer, {
+    httpMetadata: {
+      contentType: file.type,
+    },
   });
 
-  if (result.errors.length > 0) {
-    return json({ error: "Error parsing CSV file" }, { status: 400 });
-  }
+  // R2 からファイルを取得するための署名付き URL を生成
+  const object = await context.cloudflare.env.BUCKET.get(file.name);
 
-  // 解析結果をデータベースに保存する
-  // for (const row of result.data) {
-  //   await prisma.myTable.create({
-  //     data: row,
-  //   });
-  // }
+  const text = await object.text();
+  // const result = Papa.parse(text, { header: true });
+  const parsedData = parse(text, { columns: true });
 
-  return json({ success: true, data: result.data });
+  return json(parsedData);
 };
