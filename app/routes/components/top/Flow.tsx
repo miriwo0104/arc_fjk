@@ -4,10 +4,10 @@ const Flow = () => {
     <section className="md:mt-[104px] md:mb-[120px] md:px-7">
       <div className="relative max-w-[1280px] mx-auto py-14 bg-primary-lightest overflow-hidden sp:px-4 md:py-20 md:px-20 md:rounded-3xl lg:px-[120px]">
         <div className="absolute -top-10 -right-7 z-0 w-[220px] md:w-[476px] md:-top-32 md:-right-20">
-          <img src="/top/bg-flow-1.webp" width="952" height="1209" alt="" />
+          <img src="/top/flow-bg-1.webp" width="952" height="1209" alt="" />
         </div>
         <div className="absolute -bottom-5 -left-5 z-0 w-[217px] md:w-[327px]">
-          <img src="/top/bg-flow-2.webp" width="654" height="747" alt="" />
+          <img src="/top/flow-bg-2.webp" width="654" height="747" alt="" />
         </div>
         <div className="relative z-10">
           <div className="flex items-center justify-center md:justify-start">

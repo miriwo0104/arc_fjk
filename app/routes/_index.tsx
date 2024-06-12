@@ -8,10 +8,11 @@ import Logos from "./components/top/Logos";
 import SearchByBiz from "./components/top/SearchByBiz";
 import SearchByPosition from "./components/top/SearchByPosition";
 import SearchByArea from "./components/top/SearchByArea";
-import Contact from "./components/top/Contact";
+import Contact1 from "./components/top/Contact1";
 import AboutUs from "./components/top/AboutUs";
 import Recommend from "./components/top/Recommend";
 import Flow from "./components/top/Flow";
+import Contact2 from "./components/top/Contact2";
 
 export const meta: MetaFunction = () => {
   return [
@@ -36,11 +37,11 @@ export default function Index() {
         <SearchByBiz></SearchByBiz>
         <SearchByPosition></SearchByPosition>
         <SearchByArea></SearchByArea>
-        <Contact></Contact>
+        <Contact1></Contact1>
         <AboutUs></AboutUs>
         <Recommend></Recommend>
         <Flow></Flow>
-        <Contact></Contact>
+        <Contact2></Contact2>
       </main>
       <Footer></Footer>
     </div>
