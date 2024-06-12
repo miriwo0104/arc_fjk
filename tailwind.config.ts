@@ -4,9 +4,16 @@ export default {
   content: ["./app/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      screens: {
+        sp: { max: "767px" },
+      },
+      fontFamily: {
+        candal: ["Candal", "sans-serif"],
+      },
       colors: {
         primary: "#F08300",
         "primary-light": "#FDF6E6",
+        "primary-lightest": "#FFF8F0",
         secondary: "#F06500",
         "secondary-light": "#FEF0E6",
         tertiary: "#ECAA00",
