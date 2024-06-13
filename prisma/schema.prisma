@@ -17,4 +17,12 @@ datasource db {
 model area_category_masters {
   id Int @id @default(autoincrement())
   name String
+  area_masters area_masters[]
+}
+
+model area_masters {
+  id Int @id @default(autoincrement())
+  name String
+  area_category_master_id Int
+  area_category_masters area_category_masters @relation(fields: [area_category_master_id], references: [id])
 }
