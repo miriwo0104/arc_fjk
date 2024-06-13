@@ -14,11 +14,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model job_listings {
+model area_category_masters {
   id Int @id @default(autoincrement())
-  sf_id String
-  title String
-  company_name String
-  monthly_salary String
-  detail String
+  name String
 }
