@@ -12,7 +12,7 @@ const SearchByBiz = () => {
       <div className="md:max-w-[1040px] md:mx-auto">
         <TopHeading text="業態から探す" icon="bowl"></TopHeading>
         <SimpleBar
-          className="max-w-full [&_.simplebar-scrollbar:before]:bg-primary [&_.simplebar-track.simplebar-horizontal]:bg-gray-200"
+          className="max-w-full overflow-y-hidden sp:[&_.simplebar-scrollbar:before]:bg-primary sp:[&_.simplebar-track.simplebar-horizontal]:bg-gray-200"
           forceVisible="x"
           autoHide={false}
           scrollableNodeProps={{ ref: scrollableNodeRef }}
