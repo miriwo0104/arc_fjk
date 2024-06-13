@@ -46,7 +46,7 @@
 1. 下記を実行してマイグレーションを実行する
 
     ```shellscript
-    npx prisma migrate dev
+    npx wrangler d1 migrations apply wrangler.tomlに記載されているdatabase_name --local
     ```
 
 1. 下記を実行してローカルサーバーを起動し、ターミナルに表示されたURLにアクセス
@@ -66,7 +66,9 @@ npm run dev
 schema.prismaにスキーマを記述し下記を実行
 
 ```shellscript
-npx prisma migrate dev
+npx wrangler d1 migrations create wrangler.tomlに記載されているdatabase_name createもしはupdate_〇〇_table
+npx prisma migrate diff --from-empty --to-schema-datamodel ./prisma/schema.prisma --script --output migrations/XXXX_createもしはupdate_〇〇_table.sql
+npx wrangler d1 migrations apply wrangler.tomlに記載されているdatabase_name --local
 ```
 
 ## DBのデータ削除 + seed実行
