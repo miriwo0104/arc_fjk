@@ -1,8 +1,8 @@
-import { Form, useActionData, json } from "@remix-run/react";
+// app/routes/upload.job-listings.tsx
+import { Form, useActionData } from "@remix-run/react";
+import { json } from "@remix-run/cloudflare";
 import { useState } from "react";
-import { parse } from "csv-parse/sync";
-import type { ActionFunctionArgs } from "@remix-run/node";
-
+import type { ActionFunctionArgs } from "@remix-run/cloudflare";
 
 type ActionData = {
   success?: boolean;
@@ -21,8 +21,12 @@ export default function Upload() {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen"> {/* 中央揃えとレスポンシブ対応 */}
-      <h1 className="text-3xl font-bold mb-4 text-center"><span className="pb-1">エフジョブ</span><br/><span className="">求人リストのCSVアップロード</span></h1>
+    <div className="flex flex-col items-center justify-center min-h-screen">
+      <h1 className="text-3xl font-bold mb-4 text-center">
+        <span className="pb-1">エフジョブ</span>
+        <br />
+        <span className="">求人リストのCSVアップロード</span>
+      </h1>
       <Form method="post" encType="multipart/form-data" className="flex flex-col items-center space-y-4 w-full md:w-1/2">
         <label
           htmlFor="file"
@@ -46,13 +50,13 @@ export default function Upload() {
         </button>
       </Form>
       {file && (
-        <div className="mt-4 text-center"> {/* 中央揃え */}
+        <div className="mt-4 text-center">
           <h2 className="text-xl font-bold">選択されたファイル:</h2>
           <p>{file.name}</p>
         </div>
       )}
       {actionData && (
-        <pre className="mt-4 w-full md:w-1/2"> {/* フォームの幅を調整 */}
+        <pre className="mt-4 w-full md:w-1/2">
           {JSON.stringify(actionData, null, 2)}
         </pre>
       )}
@@ -60,7 +64,8 @@ export default function Upload() {
   );
 }
 
-export const action = async ({ request, context }: ActionFunctionArgs & { context })  => {
+export const action = async ({ request, context }: ActionFunctionArgs & { context: Env })  => {
+
   const formData = await request.formData();
   const file = formData.get("file") as File; // File型にキャスト
 
@@ -80,9 +85,27 @@ export const action = async ({ request, context }: ActionFunctionArgs & { contex
   // R2 からファイルを取得するための署名付き URL を生成
   const object = await context.cloudflare.env.BUCKET.get(file.name);
 
-  const text = await object.text();
-  // const result = Papa.parse(text, { header: true });
-  const parsedData = parse(text, { columns: true });
+  if(!object){
+    return json({ data: [] });
+  }
 
+  const text = await object.text();
+
+  const rows = text.split('\n').map((row: string) => row.replace(/\r/g, '')); // \r を削除
+  // 最初の行をヘッダーとして分割
+  const delimiter = ',';
+  const headers = rows[0].split(delimiter);
+
+  // データ行をオブジェクトに変換
+  const parsedData = rows.slice(1).map((row: string) => {
+    const values = row.split(delimiter).map(row => row.trim());
+    return headers.reduce((obj: { [x: string]: string; }, header: string , index: number) => {
+      obj[header] = values[index];
+      return obj;
+    }, {});
+  });
+
+  // 解析結果の利用
   return json(parsedData);
+
 };
