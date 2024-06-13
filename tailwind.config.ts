@@ -18,6 +18,7 @@ export default {
         "secondary-light": "#FEF0E6",
         tertiary: "#ECAA00",
         "tertiary-light": "#FCF6E7",
+        green: "#06C755",
       },
       animation: {
         fadeIn: "fadeIn 0.5s forwards",

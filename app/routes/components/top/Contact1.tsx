@@ -1,14 +1,113 @@
+import Contact1Button from "./Contact1Button";
+import Contact1Item from "./Contact1Item";
+
 const Contact1 = () => {
+  const linkToFjob = () => {
+    location.href = "https://www.fs-job.net/";
+  };
+  const linkToList = () => {
+    location.href = "/list";
+  };
   return (
-    <div className="md:px-7">
+    <div className="md:my-[104px] md:px-7">
       <div className="md:max-w-[1040px] md:mx-auto">
-        <article className="py-14 px-4 bg-[url('/top/contact1-bg-orange_sp.webp')] bg-[length:480px_auto] bg-repeat md:bg-[url('/top/contact1-bg-orange_pc.webp')] md:bg-[length:1110px_auto]">
-          <h4 className="text-white">
-            あなたに合うやり方で、
-            <br />
-            転職を始めよう。
-          </h4>
-        </article>
+        <section className="py-14 px-4 bg-[url('/top/contact1-bg-orange_sp.webp')] bg-[length:480px_auto] bg-repeat md:pt-16 md:pb-10 md:px-10 md:bg-[url('/top/contact1-bg-orange_pc.webp')] md:bg-[length:1110px_auto] md:rounded-3xl">
+          <div className="mb-8 text-center">
+            <h4 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-5xl md:leading-normal">
+              あなたに合うやり方で、
+              <br />
+              転職を始めよう。
+              <span className="absolute -top-5 -right-3 w-9 md:-top-7 md:-right-7 md:w-[60px]">
+                <img
+                  src="/top/contact1-accent.webp"
+                  width="60"
+                  height="60"
+                  alt=""
+                />
+              </span>
+            </h4>
+          </div>
+          <div className="grid grid-cols-1 gap-6">
+            <Contact1Item
+              imgUrl="/top/contact1-img-fjob-1.webp"
+              color="primary"
+              titleStrong="「自分に合う仕事がわからない」"
+              titleSmall="というあなたに。"
+              notice="※『エフジョブ』のサイトに移動します。"
+            >
+              <p>
+                キャリアアドバイザーがあなたに合った求人情報をご紹介！
+                <br />
+                あなたの転職活動を全力でサポートいたします。
+              </p>
+              <div className="mt-4 text-center">
+                <Contact1Button
+                  color="primary"
+                  text="エフジョブのサイトへ"
+                  icon="exlink"
+                  handler={linkToFjob}
+                ></Contact1Button>
+              </div>
+            </Contact1Item>
+            <Contact1Item
+              imgUrl="/top/contact1-img-fjob-2.webp"
+              color="primary"
+              titleStrong="「今すぐ求人を見たい！」"
+              titleSmall="というあなたに。"
+            >
+              <p>
+                求人検索から気になる求人をチェック！
+                <br />
+                ぜひお問い合わせください。
+              </p>
+              <div className="mt-4 text-center">
+                <Contact1Button
+                  color="primary"
+                  text="求人検索する"
+                  icon="search"
+                  handler={linkToList}
+                ></Contact1Button>
+              </div>
+            </Contact1Item>
+          </div>
+        </section>
+        <section className="py-14 px-4 bg-[url('/top/contact1-bg-green_sp.webp')] bg-[length:480px_auto] bg-repeat md:mt-20 md:pt-16 md:pb-10 md:px-10 md:bg-[url('/top/contact1-bg-green_pc.webp')] md:bg-[length:1110px_auto] md:rounded-3xl">
+          <div className="mb-8 text-center">
+            <h4 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-5xl md:leading-normal">
+              LINE公式
+              <br className="md:hidden" />
+              アカウントはこちら
+              <span className="absolute top-6 -right-7 w-9 md:-top-7 md:-right-14 md:w-[60px]">
+                <img
+                  src="/top/contact1-accent.webp"
+                  width="60"
+                  height="60"
+                  alt=""
+                />
+              </span>
+            </h4>
+          </div>
+          <div className="grid grid-cols-1 gap-6 [&_h5_br]:hidden">
+            <Contact1Item
+              imgUrl="/top/contact1-img-line.webp"
+              color="green"
+              titleStrong="「気になる求人情報があれば転職を考えたい」"
+              titleSmall="というあなたに。"
+            >
+              <p>
+                LINE公式アカウントをお友達に追加していただくと、あなたにピッタリの求人情報が定期的に届きます。
+              </p>
+              <div className="mt-4 text-center">
+                <Contact1Button
+                  color="green"
+                  text="LINEでお友達登録"
+                  icon="exlink"
+                  handler={linkToFjob}
+                ></Contact1Button>
+              </div>
+            </Contact1Item>
+          </div>
+        </section>
       </div>
     </div>
   );
