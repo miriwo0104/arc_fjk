@@ -1,6 +1,9 @@
 import type { Config } from "tailwindcss";
 
 export default {
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
   content: ["./app/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
