@@ -46,7 +46,7 @@
 1. 下記を実行してマイグレーションを実行する
 
     ```shellscript
-    npx prisma migrate dev
+    npm run local-migrate-reset-seed
     ```
 
 1. 下記を実行してローカルサーバーを起動し、ターミナルに表示されたURLにアクセス
@@ -55,34 +55,47 @@
     npm run dev
     ```
 
-## ローカルサーバーの起動
+## DB系
+
+### マイグレーション（ローカル）
+
+```shellscript
+npm run local-migrate
+```
+
+### テーブル削除
+
+```shellscript
+npm run local-migrate-fresh
+```
+
+### テーブル削除 + マイグレーション
+
+```shellscript
+npm run local-migrate-reset
+```
+
+### テーブル削除 + seed実行
+
+```shellscript
+npm run local-migrate-reset-seed
+```
+
+## その他
+
+### ローカルサーバーの起動
 
 ```shellscript
 npm run dev
 ```
 
-## マイグレーション
-
-schema.prismaにスキーマを記述し下記を実行
-
-```shellscript
-npx prisma migrate dev
-```
-
-## DBのデータ削除 + seed実行
-
-```shellscript
-npx prisma migrate reset
-npm run seed
-```
-
-## デプロイ
+### デプロイ
 
 ```shellscript
 npm run deploy
 ```
 
-## 本番モードでの起動
+### 本番モードでの起動
 
 ```shellscript
 npm start
