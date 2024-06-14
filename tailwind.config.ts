@@ -22,6 +22,7 @@ export default {
         tertiary: "#ECAA00",
         "tertiary-light": "#FCF6E7",
         green: "#06C755",
+        muted: "#CCC7C1",
       },
       animation: {
         fadeIn: "fadeIn 0.5s forwards",

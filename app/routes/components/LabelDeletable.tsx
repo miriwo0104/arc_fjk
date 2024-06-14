@@ -16,16 +16,16 @@ const LabelDeletable: React.FC<Props> = (props) => {
       onKeyDown={stateToggle}
       role="button"
       tabIndex={0}
-      className={`group relative inline-block px-3 py-1 rounded-full leading-snug text-sm font-bold border border-white ${
+      className={`group relative inline-block px-3 py-2.5 rounded-full text-xs leading-[1.3] font-bold md:py-1 md:text-sm md:leading-[1.8] ${
         deleted ? "deleted" : ""
       } [&.deleted]:hidden ${
         props.labelColor
-      } [&.primary]:bg-primary-light [&.primary]:text-primary hover:[&.primary]:border-primary [&.secondary]:bg-secondary-light [&.secondary]:text-secondary hover:[&.secondary]:border-secondary [&.tertiary]:bg-tertiary-light [&.tertiary]:text-tertiary hover:[&.tertiary]:border-tertiary`}
+      } [&.primary]:bg-primary-light [&.primary]:text-primary hover:[&.primary]:bg-primary hover:[&.primary]:text-primary-light [&.secondary]:bg-secondary-light [&.secondary]:text-secondary hover:[&.secondary]:bg-secondary hover:[&.secondary]:text-secondary-light [&.tertiary]:bg-tertiary-light [&.tertiary]:text-tertiary hover:[&.tertiary]:bg-tertiary hover:[&.tertiary]:text-tertiary-light`}
     >
       {props.text}
-      <div className="absolute -top-1 -right-1.5 w-4 h-4 opacity-0 group-hover:opacity-100">
-        <span className="flex items-center justify-center w-full h-full rounded-full bg-white border border-gray-500">
-          <svg className="block w-2 h-2 fill-black">
+      <div className="absolute -top-1.5 -right-2 w-5 h-5 opacity-0 group-hover:opacity-100">
+        <span className="flex items-center justify-center w-full h-full rounded-full bg-muted">
+          <svg className="block w-2 h-2 fill-white">
             <use xlinkHref="/symbol-defs.svg#icon-delete"></use>
           </svg>
         </span>

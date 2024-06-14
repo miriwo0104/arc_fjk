@@ -24,62 +24,66 @@ const TopSearch = () => {
   };
 
   return (
-    <section className="my-1 px-4 py-20 md:px-7">
-      <div className="max-w-[880px] mx-auto px-2 py-7 border border-gray-200">
-        <p className="mb-2 text-center">希望する条件から求人を探せます</p>
-        <h3 className="mb-6 text-2xl text-center font-bold">求人情報検索</h3>
-        <div className="grid grid-cols-3 gap-4">
-          <TopSearchButton
-            text="業態"
-            color="secondary"
-            icon="bowl"
-            handler={stateToggle0}
-          ></TopSearchButton>
-          <TopSearchButton
-            text="職種"
-            color="primary"
-            icon="shirt"
-            handler={stateToggle1}
-          ></TopSearchButton>
-          <TopSearchButton
-            text="エリア"
-            color="tertiary"
-            icon="pin"
-            handler={stateToggle2}
-          ></TopSearchButton>
+    <section className="-mt-4 mb-16 px-4 drop-shadow-lg md:mt-[-68px] md:mb-18 md:px-7">
+      <div className="relative max-w-[880px] mx-auto px-3 py-8 rounded-2xl bg-primary-lightest z-10 overflow-hidden md:px-14 md:pt-5 md:pb-7 md:rounded-tr-lg md:rounded-tl-lg">
+        <div className="absolute -right-5 -top-5 w-[100px] md:top-[-60px] md:right-[-36px] md:w-[233px]">
+          <img src="/top/search-bg-1.webp" width="233" height="289" alt="" />
         </div>
-        <dl className="mt-8 text-center">
-          <dt className="mb-2 font-bold">選択した条件</dt>
-          <dd className="[&>div]:m-1">
-            <LabelDeletable
-              text="業態ラベル"
-              labelColor="secondary"
-            ></LabelDeletable>
-            <LabelDeletable
-              text="業態ラベル"
-              labelColor="secondary"
-            ></LabelDeletable>
-            <LabelDeletable
-              text="職種ラベル"
-              labelColor="primary"
-            ></LabelDeletable>
-            <LabelDeletable
-              text="職種ラベル"
-              labelColor="primary"
-            ></LabelDeletable>
-            <LabelDeletable
-              text="エリアラベル"
-              labelColor="tertiary"
-            ></LabelDeletable>
-            <LabelDeletable
-              text="エリアラベル"
-              labelColor="tertiary"
-            ></LabelDeletable>
-          </dd>
-        </dl>
-        <div className="mt-8 text-center">
-          <MediumButton text="この条件で検索する"></MediumButton>
+        <div className="absolute -left-4 -bottom-1 w-[90px] md:bottom-[70px] md:left-[-10px] md:w-[144px]">
+          <img src="/top/search-bg-2.webp" width="144" height="165" alt="" />
         </div>
+        <div className="relative">
+          <div className="text-center">
+            <h3 className="relative inline-block mb-4 text-sm leading-normal text-primary font-bold before:absolute before:-left-2 before:bottom-[5px] before:w-0.5 before:h-4 before:rounded before:bg-primary before:origin-bottom-right before:rotate-[-40deg] after:absolute after:-right-1 after:bottom-[5px] after:w-0.5 after:h-4 after:rounded after:bg-primary after:origin-bottom-left after:rotate-[40deg] md:mb-3 md:text-base md:leading-normal md:before:-left-4 md:before:w-[3px] md:before:h-5 md:after:-right-2.5 md:after:w-[3px] md:after:h-5">
+              希望する条件から求人を探せます！
+            </h3>
+          </div>
+          <div className="grid grid-cols-3 gap-3 md:gap-6">
+            <TopSearchButton
+              text="業態"
+              color="secondary"
+              icon="bowl"
+              handler={stateToggle0}
+            ></TopSearchButton>
+            <TopSearchButton
+              text="職種"
+              color="primary"
+              icon="shirt"
+              handler={stateToggle1}
+            ></TopSearchButton>
+            <TopSearchButton
+              text="エリア"
+              color="tertiary"
+              icon="pin"
+              handler={stateToggle2}
+            ></TopSearchButton>
+          </div>
+          <dl className="mt-4 pt-4 px-2 pb-2 text-center rounded-lg bg-white shadow-[2px_2px_6px_0_rgba(51,51,51,0.25)] md:pt-2 md:pb-3">
+            <dt className="mb-2 font-bold text-base text-primary leading-[1.8] md:mb-1 md:text-lg md:leading-[1.8]">
+              選択した条件
+            </dt>
+            <dd className="[&>div]:m-2 md:[&>div]:m-1">
+              <LabelDeletable
+                text="ラーメン/つけ麺"
+                labelColor="secondary"
+              ></LabelDeletable>
+              <LabelDeletable
+                text="店長候補"
+                labelColor="primary"
+              ></LabelDeletable>
+              <LabelDeletable
+                text="東京都全域"
+                labelColor="tertiary"
+              ></LabelDeletable>
+            </dd>
+          </dl>
+          <div className="mt-4 text-center max-w-[280px] mx-auto [&_button]:w-full">
+            <MediumButton text="この条件で検索する"></MediumButton>
+          </div>
+        </div>
+      </div>
+      <div className="relative max-w-[880px] h-3 mx-auto -mt-3 bg-[linear-gradient(90deg,rgba(240,101,0,1)_0%,rgba(236,170,0,1)_100%)] rounded-bl-2xl rounded-br-2xl mix-blend-multiply z-10">
+        <div className="bg-white h-3 translate-y-[-6px] rounded-md md:translate-y-[-8px]"></div>
       </div>
       {visible && (
         <SearchModal setVisible={setVisible} activeTab={number}></SearchModal>
