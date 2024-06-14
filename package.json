@@ -14,9 +14,10 @@
     "preview": "npm run build && wrangler pages dev",
     "cf-typegen": "wrangler types",
     "local-migrate": "npx wrangler d1 migrations apply test_db --local",
-    "remote-migrate": "npx wrangler d1 migrations apply test_db --remote",
     "local-migrate-fresh": "npx wrangler d1 execute test_db --local --file ./seeds/drop_tables.sql",
-    "local-migrate-reset": "npm run local-migrate-fresh && npm run local-migrate"
+    "local-migrate-reset": "npm run local-migrate-fresh && npm run local-migrate",
+    "local-seed": "./execute_seeds.sh",
+    "remote-migrate": "npx wrangler d1 migrations apply test_db --remote"
   },
   "dependencies": {
     "@prisma/adapter-d1": "^5.15.0",
