@@ -13,7 +13,8 @@
     "typegen": "wrangler types",
     "preview": "npm run build && wrangler pages dev",
     "cf-typegen": "wrangler types",
-    "seed": "node --loader ts-node/esm prisma/seed.ts"
+    "local-migrate": "npx wrangler d1 migrations apply test_db --local",
+    "remote-migrate": "npx wrangler d1 migrations apply test_db --remote"
   },
   "dependencies": {
     "@prisma/adapter-d1": "^5.15.0",
