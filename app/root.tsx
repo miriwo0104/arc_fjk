@@ -8,20 +8,24 @@ import {
   useLoaderData
 } from "@remix-run/react";
 import stylesheet from "~/tailwind.css?url";
-import type {LoaderFunctionArgs, LinksFunction} from "@remix-run/node";
+import type {LoaderFunctionArgs, LinksFunction} from "@remix-run/cloudflare";
 
-const isAuthorized = (request: Request) => {
+
+const isAuthorized = (request: Request, context: {cloudflare: {env: Env}}) => {
   const header = request.headers.get('Authorization')
   if (!header) return false
   const base64 = header.replace('Basic ', '')
-  const [username, password] = Buffer.from(base64, 'base64')
-    .toString()
-    .split(':')
-  return username === process.env.BASIC_AUTH_ID && password === process.env.BASIC_AUTH_PASS
+
+  // Bufferの代わりにatob関数を使用
+  const decoded = atob(base64);
+  const [username, password] = decoded.split(':')
+
+  return username === context.cloudflare.env.BASIC_AUTH_ID && password === context.cloudflare.env.BASIC_AUTH_PASS
 }
 
-export const loader = ({request}: LoaderFunctionArgs) => {
-  if (isAuthorized(request)) {
+export const loader = ({request, context}: LoaderFunctionArgs) => {
+
+  if (isAuthorized(request, context)) {
     return json({authorized: true})
   } else {
     return json({authorized: false}, {status: 401})
