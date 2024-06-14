@@ -17,6 +17,7 @@
     "local-migrate-fresh": "npx wrangler d1 execute test_db --local --file ./seeds/drop_tables.sql",
     "local-migrate-reset": "npm run local-migrate-fresh && npm run local-migrate",
     "local-seed": "./execute_seeds.sh",
+    "local-migrate-reset-seed": "npm run local-migrate-reset && npm run local-seed",
     "remote-migrate": "npx wrangler d1 migrations apply test_db --remote"
   },
   "dependencies": {
