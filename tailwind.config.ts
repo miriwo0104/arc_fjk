@@ -16,12 +16,17 @@ export default {
       colors: {
         primary: "#F08300",
         "primary-light": "#FDF6E6",
+        "primary-hover": "#f5a84d",
         "primary-lightest": "#FFF8F0",
         secondary: "#F06500",
         "secondary-light": "#FEF0E6",
         tertiary: "#ECAA00",
         "tertiary-light": "#FCF6E7",
         green: "#06C755",
+        "green-light": "#E6F9EE",
+        gray: "#7B7B7B",
+        "gray-hover": "#DCDCDC",
+        "gray-light": "#F7F7F7",
         muted: "#CCC7C1",
       },
       animation: {

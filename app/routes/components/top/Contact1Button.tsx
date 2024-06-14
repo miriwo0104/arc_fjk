@@ -12,7 +12,7 @@ const Contact1Button: React.FC<Props> = (props) => {
     <button
       type="button"
       onClick={props.handler}
-      className={`group ${props.color} inline-block w-[280px] p-2.5  rounded-full border-2 bg-white shadow-[4px_4px_0_0_rgba(51,51,51,0.25)] [&.primary]:border-primary [&.primary]:text-primary [&.green]:border-green [&.green]:text-green`}
+      className={`group ${props.color} inline-block w-[280px] p-2.5  rounded-full border-2 bg-white shadow-[4px_4px_0_0_rgba(51,51,51,0.25)] [&.primary]:border-primary [&.primary]:text-primary hover:[&.primary]:bg-primary-light [&.green]:border-green [&.green]:text-green hover:[&.green]:bg-green-light`}
     >
       <span className="flex items-center justify-center">
         <span className="text-base font-bold leading-[1.8] md:text-lg md:leading-[1.8]">
