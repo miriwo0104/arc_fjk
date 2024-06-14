@@ -2,8 +2,13 @@ import React from "react";
 import { useInView } from "react-intersection-observer";
 import SmallButton from "./SmallButton";
 import SearchModal from "./search/SearchModal";
+import { HideSticky } from "./HideSticky";
 
-const Header = () => {
+type Props = {
+  page?: string;
+};
+
+const Header: React.FC<Props> = (props) => {
   const [open, setOpen] = React.useState(false);
   const { ref, inView } = useInView();
   const stateToggle = () => {
@@ -20,18 +25,22 @@ const Header = () => {
 
   return (
     <>
-      <header
-        className={`px-4 py-7 md:px-7 z-30 peer-[.marker-top]:fixed peer-[.marker-top]:top-0 peer-[.marker-top]:left-0 peer-[.marker-top]:w-full peer-[.marker-top]:transition-[background] peer-[.marker-top]:duration-500 ${
-          inView ? "" : "scrolled"
-        } peer-[.marker-top]:[&.scrolled]:bg-white`}
-      >
-        <div className="flex justify-between">
-          <h1>
-            <a href="/">ヘッダーロゴ</a>
-          </h1>
-          <button onClick={stateToggle}>メニュー</button>
-        </div>
-      </header>
+      <HideSticky placement="top">
+        <header
+          className={`sticky top-0 px-4 py-7 z-30 bg-white md:px-7 ${
+            props.page
+          } [&.top]:bg-transparent [.top]:transition-[background-color] duration-500 ${
+            inView ? "" : "scrolled"
+          } [&.top.scrolled]:bg-white`}
+        >
+          <div className="flex justify-between">
+            <h1>
+              <a href="/">ヘッダーロゴ</a>
+            </h1>
+            <button onClick={stateToggle}>メニュー</button>
+          </div>
+        </header>
+      </HideSticky>
       <div ref={ref}></div>
       <div
         className={`${

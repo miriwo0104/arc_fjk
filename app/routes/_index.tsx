@@ -27,8 +27,7 @@ export const meta: MetaFunction = () => {
 export default function Index() {
   return (
     <div>
-      <div className="peer marker-top"></div>
-      <Header></Header>
+      <Header page="top"></Header>
       <main>
         <KeyVisual></KeyVisual>
         <TopSearch></TopSearch>
