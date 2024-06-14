@@ -30,4 +30,49 @@ model area_masters {
 model business_type_category_masters {
   id Int @id @default(autoincrement())
   name String
+  business_type_masters business_type_masters[]
+}
+
+model business_type_masters {
+  id Int @id @default(autoincrement())
+  name String
+  business_type_category_master_id Int
+  business_type_category_masters business_type_category_masters @relation(fields: [business_type_category_master_id], references: [id])
+}
+
+model job_type_category_masters {
+  id Int @id @default(autoincrement())
+  name String
+  job_type_masters job_type_masters[]
+}
+
+model job_type_masters {
+  id Int @id @default(autoincrement())
+  name String
+  job_type_category_master_id Int
+  job_type_category_masters job_type_category_masters @relation(fields: [job_type_category_master_id], references: [id])
+}
+
+model job_listings {
+  id Int @id @default(autoincrement())
+  job_id String
+  job_key String
+  last_update_datetime DateTime
+  recruitment_status Int
+  access_level Int
+  is_company_not_public Int
+  is_pickup_job Int
+  posted_from DateTime
+  posted_until DateTime
+  title String
+  company_name String
+  occupation_type_id Int
+  salary_min Int
+  salary_max Int
+  salary_display_type Int
+  location_pref_id Int
+  location_city String
+  location_area_id Int
+  job_description String
+  created_at DateTime @default(now())
 }
