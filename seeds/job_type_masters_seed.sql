@@ -1,9 +1,9 @@
 -- InsertTable
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('ホール', 1);
-INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('店長/立ち）', 1);
+INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('店長', 1);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('販売スタッフ', 1);
-INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('個人オーナー/魚）', 1);
-INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('委託オーナー/焼きそば/もんじゃ）', 1);
+INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('個人オーナー', 1);
+INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('委託オーナー', 1);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('キッチン', 2);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('料理長', 2);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('ソムリエ', 3);
@@ -11,9 +11,9 @@ INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('バリスタ', 3);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('パティシエ', 3);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('ブーランジェ', 3);
-INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('レセプション/フロント/パスタ', 4);
+INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('レセプション/フロント', 4);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('ウエディングプランナー', 4);
-INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('栄養士/ハンバーグ（グリル/炉釜）', 4);
+INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('栄養士', 4);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('管理栄養士', 4);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('精肉加工', 5);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('鮮魚加工', 5);
@@ -25,8 +25,8 @@ INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('工場長', 6);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('教育/トレーナー', 6);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('加盟店開発（FC）', 7);
-INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('業態開発/ホルモン焼き', 7);
-INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('商品企画/開発/しゃぶしゃぶ）', 7);
+INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('業態開発', 7);
+INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('商品企画/開発', 7);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('物件開発', 7);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('生産管理', 8);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('衛生管理', 8);
@@ -36,13 +36,13 @@ INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('意匠設計・内装設計', 9);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('販促/マーケティング', 9);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('社内SE', 9);
-INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('内部監査/ベトナム料理', 10);
+INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('内部監査', 10);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('経営企画', 10);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('経理/財務', 10);
-INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('広報/つけ麺', 10);
-INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('採用/丼ぶり', 10);
+INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('広報', 10);
+INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('採用', 10);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('労務', 10);
-INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('総務/事務/旅館', 10);
+INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('総務/事務', 10);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('バックオフィス全般', 10);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('営業部長', 11);
 INSERT INTO "job_type_masters" ("name", "job_type_category_master_id") VALUES ('管理部長', 11);
