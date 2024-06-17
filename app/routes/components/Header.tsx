@@ -108,7 +108,7 @@ const Header: React.FC<Props> = (props) => {
                 <a href="https://fs-job.net/" target="_blank" rel="noreferrer">
                   <span>エフジョブ（別サイト）</span>
                   <svg className="w-4 md:w-[18px]">
-                    <use xlinkHref="/symbol-defs.svg#icon-exlink"></use>
+                    <use xlinkHref="/symbol-defs.svg#icon-exlink2"></use>
                   </svg>
                 </a>
               </li>
@@ -120,7 +120,7 @@ const Header: React.FC<Props> = (props) => {
                 >
                   <span>求人掲載・採用をお考えの方はこちら</span>
                   <svg className="w-4 md:w-[18px]">
-                    <use xlinkHref="/symbol-defs.svg#icon-exlink"></use>
+                    <use xlinkHref="/symbol-defs.svg#icon-exlink2"></use>
                   </svg>
                 </a>
               </li>

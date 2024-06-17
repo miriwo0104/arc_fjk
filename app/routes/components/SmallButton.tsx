@@ -3,6 +3,7 @@ import React from "react";
 type Props = {
   text: string;
   icon?: string;
+  btnColor?: string;
   handler?: React.MouseEventHandler<HTMLButtonElement>;
 };
 
@@ -11,7 +12,7 @@ const SmallButton: React.FC<Props> = (props) => {
     return (
       <button
         onClick={props.handler}
-        className="w-full p-2 rounded bg-primary text-white text-base text-center font-bold"
+        className={`inline-block w-full p-3 rounded-full text-white text-base leading-normal text-center font-bold bg-primary ${props.btnColor} [&.secondary]:bg-secondary [&.tertiary]:bg-tertiary`}
       >
         <span>{props.text}</span>
       </button>
@@ -20,15 +21,15 @@ const SmallButton: React.FC<Props> = (props) => {
     return (
       <button
         onClick={props.handler}
-        className="w-full p-2 rounded bg-primary text-white text-base text-center font-bold"
+        className={`inline-block w-full p-3 rounded-full text-white text-base leading-normal text-center font-bold bg-primary ${props.btnColor} [&.secondary]:bg-secondary [&.tertiary]:bg-tertiary`}
       >
         <span className="flex items-center justify-center">
-          <span>{props.text}</span>
-          <span className="flex-shrink-0 inline-block ml-2">
-            <svg className="block w-5 h-5 fill-white">
+          <span className="flex-shrink-0 inline-block mr-2">
+            <svg className="block w-6 h-6 fill-white">
               <use xlinkHref={`/symbol-defs.svg#icon-${props.icon}`}></use>
             </svg>
           </span>
+          <span>{props.text}</span>
         </span>
       </button>
     );
