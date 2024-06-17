@@ -12,3 +12,57 @@
     color: #333;
   }
 }
+
+#pickupSlider .swiper {
+  padding-bottom: 92px;
+}
+
+#pickupSlider .swiper-pagination {
+  width: calc(100% - 190px);
+  margin: 0 auto;
+  padding: 0 0 28px 24px;
+  text-align: left;
+}
+
+#pickupSlider .swiper-button-prev,
+#pickupSlider .swiper-button-next {
+  top: auto;
+  bottom: 0;
+  width: 64px;
+  height: 64px;
+  background-color: #f08300;
+  border-radius: 50%;
+}
+
+#pickupSlider .swiper-button-next.swiper-button-disabled,
+#pickupSlider .swiper-button-prev.swiper-button-disabled {
+  background-color: #dedede;
+  opacity: 1;
+}
+
+#pickupSlider .swiper-button-prev {
+  left: auto;
+  right: 104px;
+}
+
+#pickupSlider .swiper-button-prev::after,
+#pickupSlider .swiper-button-next::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+#pickupSlider .swiper-button-prev::after {
+  background-image: url(/top/pickup-arrow-left.webp);
+}
+
+#pickupSlider .swiper-button-next::after {
+  background-image: url(/top/pickup-arrow-right.webp);
+}
+
+#pickupSlider .swiper-button-next {
+  right: 24px;
+}

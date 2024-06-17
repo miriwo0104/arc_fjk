@@ -107,7 +107,7 @@ const Contact1 = () => {
                     color="green"
                     text="LINEでお友達登録"
                     icon="exlink"
-                    linkUrl="https://lin.ee/cdPiTI6"
+                    linkUrl="https://liff.line.me/2001887498-qlJngzxn/landing?follow=%40qyf0197v&lp=M3Sz1b&liff_id=2001887498-qlJngzxn"
                     isTargetBlank={true}
                   ></Contact1Button>
                 </div>

@@ -76,22 +76,22 @@ const Header: React.FC<Props> = (props) => {
       <div
         className={`${
           open ? "open" : ""
-        } fixed w-full bg-white hidden z-40 animate-fadeOut overflow-auto sp:inset-0 md:top-0 md:right-0 md:shadow-lg md:w-[375px] [&.open]:block [&.open]:animate-fadeIn`}
+        } fixed w-full bg-white z-40 overflow-auto hidden sp:inset-0 md:top-0 md:right-0 md:bottom-0 md:w-[518px] animate-fadeOut [&.open]:block [&.open]:animate-fadeIn`}
       >
-        <div className="pt-[88px]">
-          <nav className="py-8 sp:max-w-[280px] sp:mx-auto md:px-11">
-            <div className="mb-4 [&_button]:w-full">
+        <div className="pt-[88px] md:pt-[128px]">
+          <nav className="py-8 sp:max-w-[280px] sp:mx-auto md:px-14">
+            <div className="mb-4 [&_button]:w-full md:[&_button]:w-[280px] md:text-center">
               <MediumButton
                 handler={searchStateToggle}
                 text="求人検索"
                 icon="search"
               ></MediumButton>
             </div>
-            <ul className="text-sm leading-normal font-bold [&_li]:bg-[linear-gradient(to_right,#F08300_2px,transparent_2px)] [&_li]:bg-[length:8px_2px] [&_li]:bg-repeat-x [&_li]:bg-left-bottom [&_a]:flex [&_a]:items-center [&_a]:py-4 [&_a]:pr-2 [&_span]:flex-1 [&_svg]:flex-shrink-0 [&_svg]:block [&_svg]:aspect-square [&_svg]:ml-2 [&_svg]:fill-default">
+            <ul className="text-sm leading-normal font-medium md:text-base md:leading-normal [&_li]:bg-[linear-gradient(to_right,#F08300_2px,transparent_2px)] [&_li]:bg-[length:8px_2px] [&_li]:bg-repeat-x [&_li]:bg-left-bottom [&_a]:flex [&_a]:items-center [&_a]:py-4 [&_a]:pr-2 [&_span]:flex-1 [&_svg]:flex-shrink-0 [&_svg]:block [&_svg]:aspect-square [&_svg]:ml-2 [&_svg]:fill-default [&_a:hover]:text-primary [&_a:hover_svg]:fill-primary">
               <li>
                 <a href="/" onClick={stateToggle}>
                   <span>TOP</span>
-                  <svg className="w-2.5">
+                  <svg className="w-2.5 md:w-[13px] md:mr-1">
                     <use xlinkHref="/symbol-defs.svg#icon-chevron-right"></use>
                   </svg>
                 </a>
@@ -99,7 +99,7 @@ const Header: React.FC<Props> = (props) => {
               <li>
                 <a href="/#sect-about" onClick={stateToggle}>
                   <span>エフジョブ求人とは</span>
-                  <svg className="w-2.5">
+                  <svg className="w-2.5 md:w-[13px] md:mr-1">
                     <use xlinkHref="/symbol-defs.svg#icon-chevron-right"></use>
                   </svg>
                 </a>
@@ -107,7 +107,7 @@ const Header: React.FC<Props> = (props) => {
               <li>
                 <a href="https://fs-job.net/" target="_blank" rel="noreferrer">
                   <span>エフジョブ（別サイト）</span>
-                  <svg className="w-4">
+                  <svg className="w-4 md:w-[18px]">
                     <use xlinkHref="/symbol-defs.svg#icon-exlink"></use>
                   </svg>
                 </a>
@@ -119,7 +119,7 @@ const Header: React.FC<Props> = (props) => {
                   rel="noreferrer"
                 >
                   <span>求人掲載・採用をお考えの方はこちら</span>
-                  <svg className="w-4">
+                  <svg className="w-4 md:w-[18px]">
                     <use xlinkHref="/symbol-defs.svg#icon-exlink"></use>
                   </svg>
                 </a>
