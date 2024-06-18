@@ -30,11 +30,26 @@ export default function Result() {
 
     iframe.setAttribute("src", form + params);
     iframe.setAttribute("width", "100%");
-    iframe.setAttribute("height", "2000");
+    iframe.setAttribute("height", "500");
     iframe.setAttribute("type", "text/html");
     iframe.setAttribute("frameborder", "0");
     iframe.setAttribute("allowTransparency", "true");
     iframe.style.border = "0";
+
+    window.addEventListener(
+      "message",
+      function (e) {
+        const eventName = e.data[0];
+        const data = e.data[1];
+        switch (eventName) {
+          case "setHeight":
+            iframe.setAttribute("height", data + 10);
+            console.log(data);
+            break;
+        }
+      },
+      false
+    );
   }
 
   return (
@@ -61,7 +76,7 @@ export default function Result() {
                 caseId="123456"
               ></InquiryCaseForm>
 
-              <div className="mt-10 md:h-[1600px] md:overflow-hidden">
+              <div className="mt-10">
                 <iframe title="お問い合わせフォーム"></iframe>
               </div>
             </section>
