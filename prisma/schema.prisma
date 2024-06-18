@@ -14,11 +14,78 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model job_listings {
+model search_area_categories {
   id Int @id @default(autoincrement())
-  sf_id String
+  name String
+  search_areas search_areas[]
+}
+
+model search_areas {
+  id Int @id @default(autoincrement())
+  name String
+  search_area_category_id Int
+  search_area_categories search_area_categories @relation(fields: [search_area_category_id], references: [id])
+}
+
+model service_type_categories {
+  id Int @id @default(autoincrement())
+  name String
+  service_types service_types[]
+}
+
+model service_types {
+  id Int @id @default(autoincrement())
+  name String
+  service_type_category_id Int
+  service_type_categories service_type_categories @relation(fields: [service_type_category_id], references: [id])
+  job_service_types job_service_types[]
+}
+
+model occupation_type_categories {
+  id Int @id @default(autoincrement())
+  name String
+  occupation_types occupation_types[]
+}
+
+model occupation_types {
+  id Int @id @default(autoincrement())
+  name String
+  occupation_type_category_id Int
+  occupation_type_categories occupation_type_categories @relation(fields: [occupation_type_category_id], references: [id])
+}
+
+model jobs {
+  id Int @id @default(autoincrement())
+  job_id String
+  job_key String
+  last_update_datetime DateTime
+  recruitment_status Int
+  access_level Int
+  is_company_not_public Int
+  is_pickup_job Int
+  posted_from DateTime
+  posted_until DateTime
   title String
   company_name String
-  monthly_salary String
-  detail String
+  occupation_type_id Int
+  salary_min Int
+  salary_max Int
+  salary_display_type Int
+  location_pref_id Int
+  location_city String
+  location_area_id Int
+  job_description String
+  created_at DateTime @default(now())
+  job_service_types job_service_types[]
+}
+
+model job_service_types {
+  id Int @id @default(autoincrement())
+  job_id            Int
+  service_type_id    Int
+  created_at DateTime @default(now())
+  jobs              jobs              @relation(fields: [job_id], references: [id])
+  service_types      service_types      @relation(fields: [service_type_id], references: [id])
+
+  @@unique([job_id, service_type_id])
 }
