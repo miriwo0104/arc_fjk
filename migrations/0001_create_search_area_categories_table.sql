@@ -1,5 +1,5 @@
 -- CreateTable
-CREATE TABLE "area_category_masters" (
+CREATE TABLE "search_area_categories" (
     "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     "name" TEXT NOT NULL
 );

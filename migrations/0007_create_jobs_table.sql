@@ -1,5 +1,5 @@
 -- CreateTable
-CREATE TABLE "job_listings" (
+CREATE TABLE "jobs" (
     "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     "job_id" TEXT NOT NULL,
     "job_key" TEXT NOT NULL,

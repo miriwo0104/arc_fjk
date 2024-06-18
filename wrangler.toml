@@ -70,7 +70,13 @@ bucket_name = "job-listings"
 
 ######## PREVIEW environment config ########
 
-# [env.preview.vars]
+[env.preview.vars]
+BASIC_AUTH_ID = "fjob"
+BASIC_AUTH_PASS = "arcana"
+[[d1_databases]]
+binding = "DB"
+database_name = "job_listings_preview"
+database_id = "f3d1010e-a75a-45f3-9c40-831812d7bc19"
 # API_KEY = "xyz789"
 
 # [[env.preview.kv_namespaces]]
@@ -79,7 +85,13 @@ bucket_name = "job-listings"
 
 ######## PRODUCTION environment config ########
 
-# [env.production.vars]
+[env.production.vars]
+BASIC_AUTH_ID = "fjob"
+BASIC_AUTH_PASS = "arcana"
+[[d1_databases]]
+binding = "DB"
+database_name = "job_listings"
+database_id = "2e62e522-0529-46c8-82e1-93aa675266e9"
 # API_KEY = "abc123"
 
 # [[env.production.kv_namespaces]]
