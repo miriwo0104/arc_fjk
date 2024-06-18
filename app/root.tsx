@@ -5,7 +5,7 @@ import {
   Scripts,
   json,
   ScrollRestoration,
-  useLoaderData
+  useLoaderData,
 } from "@remix-run/react";
 import stylesheet from "~/tailwind.css?url";
 import type {LoaderFunctionArgs, LinksFunction} from "@remix-run/cloudflare";
@@ -28,17 +28,17 @@ export const loader = ({request, context}: LoaderFunctionArgs) => {
   if (isAuthorized(request, context)) {
     return json({authorized: true})
   } else {
-    return json({authorized: false}, {status: 401})
+    return json({ authorized: false }, { status: 401 });
   }
-}
+};
 
-export function Layout({children}: { children: React.ReactNode }) {
-  const {authorized} = useLoaderData<typeof loader>()
+export function Layout({ children }: { children: React.ReactNode }) {
+  const { authorized } = useLoaderData<typeof loader>();
   if (!authorized) {
-    return <>Authorization Required</>
+    return <>Authorization Required</>;
   }
   return (
-    <html lang="en">
+    <html lang="ja">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />

@@ -4,9 +4,13 @@ import LabelList from "../LabelList";
 
 const SearchByArea = () => {
   return (
-    <section className="my-1 px-4 py-20 md:px-7">
+    <section className="my-20 px-4 md:my-[104px] md:px-7">
       <div className="md:max-w-[1040px] md:mx-auto">
-        <TopHeading text="エリアから探す" icon="pin"></TopHeading>
+        <TopHeading
+          text="エリアから探す"
+          icon="pin"
+          iconBg="tertiary"
+        ></TopHeading>
         <div>
           <LabelList>
             <dt>東京都</dt>

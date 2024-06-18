@@ -1,4 +1,6 @@
 import type { MetaFunction } from "@remix-run/cloudflare";
+import { useEffect } from "react";
+import { useScrollToAnchor } from "./components/useScrollToAnchor";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import TopicPath from "./components/TopicPath";
@@ -20,6 +22,11 @@ export const meta: MetaFunction = () => {
 };
 
 export default function Result() {
+  const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
+  useEffect(() => {
+    scrollToAnchor();
+  }, [scrollToAnchor]);
+
   return (
     <div>
       <Header></Header>
@@ -41,25 +48,23 @@ export default function Result() {
             </div>
             <div className="[&>article~article]:mt-5">
               <ResultItem
-                imageUrl="https://t18.pimg.jp/090/673/888/1/90673888.jpg"
                 company="株式会社サンプル屋"
                 title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
                 position="店長候補"
                 genre="ラーメン/つけ麺"
                 payment="24.0万〜40.0万"
                 location="東京都世田谷区"
-                detail="ラーメンメニューを中心に餃子、炒め物等の調理をお任せします。本格的な調理技術を身に付けることができます。※餃子などはセントラルキッチンから出来合いのものが届きます。テキストテキストテキスト..."
+                holiday="月9回公休（2月のみ8回）　有給休暇：10..."
                 linkUrl="/detail"
               ></ResultItem>
               <ResultItem
-                imageUrl="https://t18.pimg.jp/090/673/888/1/90673888.jpg"
                 company="株式会社サンプル屋"
                 title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
                 position="店長候補"
                 genre="ラーメン/つけ麺"
                 payment="24.0万〜40.0万"
                 location="東京都世田谷区"
-                detail="ラーメンメニューを中心に餃子、炒め物等の調理をお任せします。本格的な調理技術を身に付けることができます。※餃子などはセントラルキッチンから出来合いのものが届きます。テキストテキストテキスト..."
+                holiday="月9回公休（2月のみ8回）　有給休暇：10..."
                 linkUrl="/detail"
               ></ResultItem>
               {/* 検索結果0件の時 */}

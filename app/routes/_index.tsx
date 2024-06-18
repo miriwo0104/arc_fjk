@@ -1,4 +1,6 @@
 import type { MetaFunction } from "@remix-run/cloudflare";
+import { useEffect } from "react";
+import { useScrollToAnchor } from "./components/useScrollToAnchor";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import KeyVisual from "./components/top/KeyVisual";
@@ -8,11 +10,11 @@ import Logos from "./components/top/Logos";
 import SearchByBiz from "./components/top/SearchByBiz";
 import SearchByPosition from "./components/top/SearchByPosition";
 import SearchByArea from "./components/top/SearchByArea";
-import Contact from "./components/top/Contact";
+import Contact1 from "./components/top/Contact1";
 import AboutUs from "./components/top/AboutUs";
 import Recommend from "./components/top/Recommend";
 import Flow from "./components/top/Flow";
-import Genre from "./components/top/Genre";
+import Contact2 from "./components/top/Contact2";
 
 export const meta: MetaFunction = () => {
   return [
@@ -25,10 +27,14 @@ export const meta: MetaFunction = () => {
 };
 
 export default function Index() {
+  const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
+  useEffect(() => {
+    scrollToAnchor();
+  }, [scrollToAnchor]);
+
   return (
     <div>
-      <div className="peer marker-top"></div>
-      <Header></Header>
+      <Header page="top"></Header>
       <main>
         <KeyVisual></KeyVisual>
         <TopSearch></TopSearch>
@@ -37,12 +43,11 @@ export default function Index() {
         <SearchByBiz></SearchByBiz>
         <SearchByPosition></SearchByPosition>
         <SearchByArea></SearchByArea>
-        <Contact></Contact>
+        <Contact1></Contact1>
         <AboutUs></AboutUs>
         <Recommend></Recommend>
         <Flow></Flow>
-        <Genre></Genre>
-        <Contact></Contact>
+        <Contact2></Contact2>
       </main>
       <Footer></Footer>
     </div>

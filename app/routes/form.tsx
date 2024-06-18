@@ -1,4 +1,6 @@
 import type { MetaFunction } from "@remix-run/cloudflare";
+import { useEffect } from "react";
+import { useScrollToAnchor } from "./components/useScrollToAnchor";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import PageTitle from "./components/PageTitle";
@@ -16,6 +18,25 @@ export const meta: MetaFunction = () => {
 };
 
 export default function Result() {
+  const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
+  useEffect(() => {
+    scrollToAnchor();
+  }, [scrollToAnchor]);
+
+  if (typeof window !== "undefined") {
+    const form = "https://mail2.maproperties.co.jp/l/994742/2024-06-14/v1qcb";
+    const params = window.location.search;
+    const iframe = document.querySelectorAll("iframe")[0];
+
+    iframe.setAttribute("src", form + params);
+    iframe.setAttribute("width", "100%");
+    iframe.setAttribute("height", "2000");
+    iframe.setAttribute("type", "text/html");
+    iframe.setAttribute("frameborder", "0");
+    iframe.setAttribute("allowTransparency", "true");
+    iframe.style.border = "0";
+  }
+
   return (
     <div>
       <Header></Header>
@@ -40,8 +61,8 @@ export default function Result() {
                 caseId="123456"
               ></InquiryCaseForm>
 
-              <div className="mt-10 bg-gray-100 p-7 h-[500px]">
-                パードットのフォームが入ります
+              <div className="mt-10 md:h-[1600px] md:overflow-hidden">
+                <iframe title="お問い合わせフォーム"></iframe>
               </div>
             </section>
           </div>

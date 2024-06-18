@@ -1,3 +1,86 @@
+@import url("https://fonts.googleapis.com/css2?family=Candal&family=Noto+Sans+JP:wght@100..900&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    font-family: "Noto Sans JP", sans-serif;
+    scroll-behavior: smooth;
+    letter-spacing: 0.02em;
+    color: #333;
+  }
+}
+
+#keyvusyakSlider .swiper,
+#keyvusyakSlider .swiper-wrapper,
+#keyvusyakSlider .swiper-slide,
+#keyvusyakSlider .swiper-slide figure,
+#keyvusyakSlider .swiper-slide figure img {
+  width: 100%;
+  height: 100%;
+}
+
+#keyvusyakSlider .swiper-slide figure {
+  display: block;
+}
+
+#keyvusyakSlider .swiper-slide figure img {
+  object-fit: cover;
+  object-position: center;
+}
+
+#pickupSlider .swiper {
+  padding-bottom: 92px;
+}
+
+#pickupSlider .swiper-pagination {
+  width: calc(100% - 190px);
+  margin: 0 auto;
+  padding: 0 0 28px 24px;
+  text-align: left;
+}
+
+#pickupSlider .swiper-button-prev,
+#pickupSlider .swiper-button-next {
+  top: auto;
+  bottom: 0;
+  width: 64px;
+  height: 64px;
+  background-color: #f08300;
+  border-radius: 50%;
+}
+
+#pickupSlider .swiper-button-next.swiper-button-disabled,
+#pickupSlider .swiper-button-prev.swiper-button-disabled {
+  background-color: #dedede;
+  opacity: 1;
+}
+
+#pickupSlider .swiper-button-prev {
+  left: auto;
+  right: 104px;
+}
+
+#pickupSlider .swiper-button-prev::after,
+#pickupSlider .swiper-button-next::after {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+#pickupSlider .swiper-button-prev::after {
+  background-image: url(/top/pickup-arrow-left.webp);
+}
+
+#pickupSlider .swiper-button-next::after {
+  background-image: url(/top/pickup-arrow-right.webp);
+}
+
+#pickupSlider .swiper-button-next {
+  right: 24px;
+}
