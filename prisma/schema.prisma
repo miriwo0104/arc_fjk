@@ -38,6 +38,7 @@ model service_types {
   name String
   service_type_category_id Int
   service_type_categories service_type_categories @relation(fields: [service_type_category_id], references: [id])
+  job_service_types job_service_types[]
 }
 
 model occupation_type_categories {
@@ -75,4 +76,16 @@ model jobs {
   location_area_id Int
   job_description String
   created_at DateTime @default(now())
+  job_service_types job_service_types[]
+}
+
+model job_service_types {
+  id Int @id @default(autoincrement())
+  job_id            Int
+  service_type_id    Int
+  created_at DateTime @default(now())
+  jobs              jobs              @relation(fields: [job_id], references: [id])
+  service_types      service_types      @relation(fields: [service_type_id], references: [id])
+
+  @@unique([job_id, service_type_id])
 }
