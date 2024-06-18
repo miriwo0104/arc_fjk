@@ -1,4 +1,6 @@
 import type { MetaFunction } from "@remix-run/cloudflare";
+import { useEffect } from "react";
+import { useScrollToAnchor } from "./components/useScrollToAnchor";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import KeyVisual from "./components/top/KeyVisual";
@@ -25,6 +27,11 @@ export const meta: MetaFunction = () => {
 };
 
 export default function Index() {
+  const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
+  useEffect(() => {
+    scrollToAnchor();
+  }, [scrollToAnchor]);
+
   return (
     <div>
       <Header page="top"></Header>

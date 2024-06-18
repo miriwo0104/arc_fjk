@@ -12,7 +12,7 @@ const SmallButton: React.FC<Props> = (props) => {
     return (
       <button
         onClick={props.handler}
-        className={`inline-block w-full p-3 rounded-full text-white text-base leading-normal text-center font-bold bg-primary ${props.btnColor} [&.secondary]:bg-secondary [&.tertiary]:bg-tertiary`}
+        className={`inline-block w-full p-3 rounded-full text-white text-base leading-normal text-center font-bold bg-primary hover:bg-opacity-70 ${props.btnColor} [&.secondary]:bg-secondary hover:[&.secondary]:bg-opacity-70 [&.tertiary]:bg-tertiary hover:[&.tertiary]:bg-opacity-70`}
       >
         <span>{props.text}</span>
       </button>
@@ -21,7 +21,7 @@ const SmallButton: React.FC<Props> = (props) => {
     return (
       <button
         onClick={props.handler}
-        className={`inline-block w-full p-3 rounded-full text-white text-base leading-normal text-center font-bold bg-primary ${props.btnColor} [&.secondary]:bg-secondary [&.tertiary]:bg-tertiary`}
+        className={`inline-block w-full p-3 rounded-full text-white text-base leading-normal text-center font-bold bg-primary hover:bg-opacity-70 ${props.btnColor} [&.secondary]:bg-secondary hover:[&.secondary]:bg-opacity-70 [&.tertiary]:bg-tertiary hover:[&.tertiary]:bg-opacity-70`}
       >
         <span className="flex items-center justify-center">
           <span className="flex-shrink-0 inline-block mr-2">

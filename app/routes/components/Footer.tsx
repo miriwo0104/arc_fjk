@@ -33,8 +33,12 @@ const Footer = () => {
             </a>
             <dl className="sp:mb-12 md:flex md:items-center md:text-base md:font-medium">
               <dt className="sp:hidden md:mr-6">公式SNS</dt>
-              <dd className="flex gap-10 justify-center md:gap-6 [&_a]:block [&_a]:h-8 [&_a_img]:w-auto [&_a_img]:h-full">
-                <a href="/">
+              <dd className="flex gap-10 justify-center md:gap-6 [&_a]:block [&_a]:h-8 [&_a:hover]:opacity-70 [&_a_img]:w-auto [&_a_img]:h-full">
+                <a
+                  href="https://www.instagram.com/fjob_agent/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   <img
                     src="/logo-instagram.webp"
                     width="32"
@@ -42,10 +46,18 @@ const Footer = () => {
                     alt=""
                   />
                 </a>
-                <a href="/">
+                <a
+                  href="https://liff.line.me/2001887498-qlJngzxn/landing?follow=%40qyf0197v&lp=M3Sz1b&liff_id=2001887498-qlJngzxn"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   <img src="/logo-line.webp" width="32" height="32" alt="" />
                 </a>
-                <a href="/">
+                <a
+                  href="https://www.tiktok.com/@fjob_agent?_t=8n6ItL5AuT1&_r=1"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   <img src="/logo-tiktok.webp" width="69" height="32" alt="" />
                 </a>
               </dd>
@@ -77,12 +89,16 @@ const Footer = () => {
                 ></SmallButton>
               </dd>
             </dl>
-            <ul className="mt-10 grid grid-cols-1 gap-8 text-[15px] font-bold leading-normal md:font-medium md:text-base md:leading-normal">
+            <ul className="mt-10 grid grid-cols-1 gap-8 text-[15px] font-bold leading-normal md:font-medium md:text-base md:leading-normal [&_a:hover]:text-primary [&_a:hover_svg]:fill-primary">
               <li>
-                <a href="/">エフジョブ求人の使い方</a>
+                <a href="/#sect-flow">エフジョブ求人の使い方</a>
               </li>
               <li>
-                <a href="/">
+                <a
+                  href="https://www.fs-job.net/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   エフジョブ（別サイト）
                   <svg className="inline-block w-4 h-4 ml-1 fill-default">
                     <use xlinkHref="/symbol-defs.svg#icon-exlink2"></use>
@@ -90,7 +106,11 @@ const Footer = () => {
                 </a>
               </li>
               <li>
-                <a href="/">
+                <a
+                  href="https://www.fs-job.net/contact_corporate/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   求人掲載・採用をお考えの方はこちら
                   <svg className="inline-block w-4 h-4 ml-1 fill-default">
                     <use xlinkHref="/symbol-defs.svg#icon-exlink2"></use>
@@ -101,20 +121,43 @@ const Footer = () => {
           </div>
         </div>
         <div className="mt-10 pt-8 border-t border-primary md:flex md:justify-between md:items-end md:mt-16">
-          <ul className="text-xs font-bold leading-normal sp:grid sp:grid-cols-1 sp:gap-6 md:flex md:items-end md:gap-10 md:text-sm md:leading-normal">
+          <ul className="text-xs font-bold leading-normal sp:grid sp:grid-cols-1 sp:gap-6 md:flex md:items-end md:gap-10 md:text-sm md:leading-normal [&_a:hover]:text-primary">
             <li>
-              <a href="/" className="block w-[211px]">
+              <a
+                href="https://www.maproperties.co.jp/about?_gl=1*y6ys71*_ga*MzA5MzgzODMxLjE3MTE2ODIxODI.*_ga_KHB19H4MY5*MTcxODI2NDA4Ni41My4xLjE3MTgyNjQyNDUuNjAuMC4w"
+                target="_blank"
+                rel="noreferrer"
+                className="block w-[211px]"
+              >
                 <img src="/logo-map.webp" width="211" height="40" alt="" />
               </a>
             </li>
             <li>
-              <a href="/">運営会社</a>
+              <a
+                href="https://www.maproperties.co.jp/about?_gl=1*y6ys71*_ga*MzA5MzgzODMxLjE3MTE2ODIxODI.*_ga_KHB19H4MY5*MTcxODI2NDA4Ni41My4xLjE3MTgyNjQyNDUuNjAuMC4w"
+                target="_blank"
+                rel="noreferrer"
+              >
+                運営会社
+              </a>
             </li>
             <li>
-              <a href="/">利用規約</a>
+              <a
+                href="https://www.fs-job.net/terms/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                利用規約
+              </a>
             </li>
             <li>
-              <a href="/">プライバシーポリシー</a>
+              <a
+                href="https://www.maproperties.co.jp/privacy-policy?_gl=1*pjpx8n*_ga*MzA5MzgzODMxLjE3MTE2ODIxODI.*_ga_KHB19H4MY5*MTcxODI1MTM0MS41Mi4xLjE3MTgyNTEzNDQuNTcuMC4w"
+                target="_blank"
+                rel="noreferrer"
+              >
+                プライバシーポリシー
+              </a>
             </li>
           </ul>
           <small className="block text-xs leading-normal text-[#707070] sp:mt-8">

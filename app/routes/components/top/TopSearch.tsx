@@ -25,7 +25,7 @@ const TopSearch = () => {
 
   return (
     <>
-      <section className="-mt-4 mb-16 px-4 drop-shadow-lg md:mt-[-68px] md:mb-18 md:px-7">
+      <section className="relative z-10 -mt-4 mb-16 px-4 drop-shadow-lg md:mt-[-68px] md:mb-18 md:px-7">
         <div className="relative max-w-[880px] mx-auto px-3 py-8 rounded-2xl bg-primary-light z-10 overflow-hidden md:px-14 md:pt-5 md:pb-7 md:rounded-tr-lg md:rounded-tl-lg">
           <div className="absolute -right-5 -top-5 w-[100px] md:top-[-60px] md:right-[-36px] md:w-[233px]">
             <img src="/top/search-bg-1.webp" width="233" height="289" alt="" />

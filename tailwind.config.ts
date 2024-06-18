@@ -17,7 +17,6 @@ export default {
         default: "#333",
         primary: "#F08300",
         "primary-light": "#FFF8F0",
-        "primary-hover": "#f5a84d",
         secondary: "#E95400",
         "secondary-light": "#FFF8F0",
         tertiary: "#ECAA00",

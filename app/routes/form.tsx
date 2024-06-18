@@ -1,4 +1,6 @@
 import type { MetaFunction } from "@remix-run/cloudflare";
+import { useEffect } from "react";
+import { useScrollToAnchor } from "./components/useScrollToAnchor";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import PageTitle from "./components/PageTitle";
@@ -16,6 +18,11 @@ export const meta: MetaFunction = () => {
 };
 
 export default function Result() {
+  const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
+  useEffect(() => {
+    scrollToAnchor();
+  }, [scrollToAnchor]);
+
   if (typeof window !== "undefined") {
     const form = "https://mail2.maproperties.co.jp/l/994742/2024-06-14/v1qcb";
     const params = window.location.search;

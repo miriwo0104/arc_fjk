@@ -13,6 +13,24 @@
   }
 }
 
+#keyvusyakSlider .swiper,
+#keyvusyakSlider .swiper-wrapper,
+#keyvusyakSlider .swiper-slide,
+#keyvusyakSlider .swiper-slide figure,
+#keyvusyakSlider .swiper-slide figure img {
+  width: 100%;
+  height: 100%;
+}
+
+#keyvusyakSlider .swiper-slide figure {
+  display: block;
+}
+
+#keyvusyakSlider .swiper-slide figure img {
+  object-fit: cover;
+  object-position: center;
+}
+
 #pickupSlider .swiper {
   padding-bottom: 92px;
 }

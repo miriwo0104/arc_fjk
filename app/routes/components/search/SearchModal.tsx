@@ -21,7 +21,7 @@ const SearchModal: React.FC<Props> = (props) => {
       <div className="relative bg-white">
         <button
           onClick={closeModal}
-          className="fixed top-2 right-2 md:top-4 lg:right-14"
+          className="fixed top-2 right-2 md:top-4 lg:right-14 z-10"
         >
           <span className="flex items-center justify-center rounded-full bg-primary w-[72px] aspect-square md:w-20">
             <span className="block">
