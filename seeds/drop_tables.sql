@@ -9,3 +9,4 @@ DROP TABLE IF EXISTS service_types;
 DROP TABLE IF EXISTS service_type_categories;
 DROP TABLE IF EXISTS occupation_types;
 DROP TABLE IF EXISTS occupation_type_categories;
+DROP TABLE IF EXISTS job_service_types;
