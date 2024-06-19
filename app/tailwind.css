@@ -13,6 +13,16 @@
   }
 }
 
+select {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+  appearance: none;
+  color: #000;
+}
+
 #keyvusyakSlider .swiper,
 #keyvusyakSlider .swiper-wrapper,
 #keyvusyakSlider .swiper-slide,
@@ -83,4 +93,125 @@
 
 #pickupSlider .swiper-button-next {
   right: 24px;
+}
+
+.pagination {
+  margin: 32px 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.pagination ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.pagination li {
+  margin: 8px;
+}
+
+.pagination li .page-numbers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+}
+
+.pagination li .current {
+  background-color: #F08300;
+  color: white;
+}
+
+.pagination li .prev {
+  padding-right: 4px;
+}
+
+.pagination li .next {
+  padding-left: 4px;
+}
+
+.pagination li .prev,
+.pagination li .next {
+  display: flex;
+  align-items: center;
+  color: #F08300;
+}
+
+.pagination li .prev > div,
+.pagination li .next > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #F08300;
+}
+
+.pagination li .prev[aria-disabled="true"],
+.pagination li .next[aria-disabled="true"] {
+  color: #333;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.pagination li .prev[aria-disabled="true"] > div,
+.pagination li .next[aria-disabled="true"] > div {
+  background-color: #333;
+}
+
+.pagination svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: white;
+}
+
+@media (max-width: 767px) {
+  .pagination li .prev > span,
+  .pagination li .next > span {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .pagination {
+    margin: 48px 0;
+    font-size: 16px;
+  }
+
+  .pagination li .page-numbers {
+    min-width: 40px;
+  }
+
+  .pagination li .prev {
+    padding-right: 12px;
+  }
+
+  .pagination li .next {
+    padding-left: 12px;
+  }
+
+  .pagination li .prev > div {
+    margin-right: 16px;
+  }
+
+  .pagination li .next > div {
+    margin-left: 16px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pagination li .page-numbers:not(.current):hover {
+    color: #F08300
+  }
+
+  .pagination li .prev:hover,
+  .pagination li .next:hover {
+    opacity: 0.7;
+  }
 }

@@ -1,5 +1,5 @@
 import React from "react";
-import SmallButton from "../SmallButton";
+import MediumButton from "../MediumButton";
 import SearchModal from "../search/SearchModal";
 
 {
@@ -16,12 +16,12 @@ const SpFixedArea = () => {
 
   return (
     <>
-      <div className="md:hidden fixed bottom-0 left-0 w-full p-2">
-        <SmallButton
+      <div className="md:hidden animate-fadeIn fixed bottom-0 left-0 w-full py-4 bg-white text-center [&_button]:w-[280px]">
+        <MediumButton
           handler={stateToggle}
-          text="検索条件を選ぶ"
-          icon="search"
-        ></SmallButton>
+          text="検索条件を変更する"
+          color="white"
+        ></MediumButton>
       </div>
       {visible && (
         <SearchModal setVisible={setVisible} activeTab={number}></SearchModal>

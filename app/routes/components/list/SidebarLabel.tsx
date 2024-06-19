@@ -15,18 +15,18 @@ const SidebarLabel: React.FC<Props> = (props) => {
       onKeyDown={classToggle}
       role="button"
       tabIndex={0}
-      className={`group block ${
+      className={`group block rounded ${
         selected ? "selected" : ""
-      } hover:bg-gray-100 [&.selected]:bg-gray-100`}
+      } hover:bg-primary-light hover:text-primary [&.selected]:text-primary`}
     >
-      <div className="flex items-center">
+      <div className="flex items-center py-1 px-2 text-xs font-medium leading-[1.4]">
         <p className="flex-1">{props.text}</p>
-        <span className="inline-block ml-1">
-          <svg className="hidden w-3 h-3 group-hover:block group-[.selected]:hidden">
+        <span className="inline-block ml-1 [&_svg]:fill-primary">
+          <svg className="hidden w-2.5 h-2.5 group-hover:block group-[.selected]:hidden">
             <use xlinkHref="/symbol-defs.svg#icon-plus"></use>
           </svg>
-          <svg className="hidden w-3 h-3  group-[.selected]:block ">
-            <use xlinkHref="/symbol-defs.svg#icon-delete"></use>
+          <svg className="hidden w-2.5 h-2.5 group-[.selected]:block ">
+            <use xlinkHref="/symbol-defs.svg#icon-minus"></use>
           </svg>
         </span>
       </div>

@@ -41,7 +41,14 @@ export default function Result() {
   return (
     <div>
       <Header></Header>
-      <TopicPath text="詳細"></TopicPath>
+      <TopicPath>
+        <li>
+          <a href="/">TOP</a>
+        </li>
+        <li>
+          【賞与年2回】海外リゾートをイメージしたレストランでキッチンスタッフを募集
+        </li>
+      </TopicPath>
       <main className="px-4 py-20 md:px-7">
         <div className="md:grid md:grid-cols-[1fr_240px] md:gap-12 md:max-w-[1040px] md:mx-auto">
           <section>
