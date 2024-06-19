@@ -16,6 +16,10 @@ import Recommend from "./components/top/Recommend";
 import Flow from "./components/top/Flow";
 import Contact2 from "./components/top/Contact2";
 
+import { loader } from "./loader";
+export { loader };
+import { useLoaderData } from "@remix-run/react";
+
 export const meta: MetaFunction = () => {
   return [
     { title: "エフジョブ求人" },
@@ -26,11 +30,21 @@ export const meta: MetaFunction = () => {
   ];
 };
 
+interface SearchArea {
+  id: string;
+  name: string;
+  search_area_category_id: string;
+}
+
 export default function Index() {
   const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
   useEffect(() => {
     scrollToAnchor();
   }, [scrollToAnchor]);
+
+  const searchAreas = useLoaderData<SearchArea[]>();
+
+  console.log(searchAreas);
 
   return (
     <div>

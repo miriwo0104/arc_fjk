@@ -29,8 +29,9 @@ BASIC_AUTH_PASS = "arcana"
 # Docs: https://developers.cloudflare.com/pages/functions/bindings/#d1-databases
 [[d1_databases]]
 binding = "DB"
-database_name = "test_db"
-database_id = "29b210a3-070c-4884-bd01-b1acdcb3b672"
+database_name = "job_listings"
+database_id = "2e62e522-0529-46c8-82e1-93aa675266e9"
+preview_database_id = "f3d1010e-a75a-45f3-9c40-831812d7bc19"
 
 # Bind a Durable Object. Durable objects are a scale-to-zero compute primitive based on the actor model.
 # Durable Objects can live for as long as needed. Use these when you need a long-running "server", such as in realtime apps.
@@ -70,10 +71,14 @@ bucket_name = "job-listings"
 
 ######## PREVIEW environment config ########
 
+[env.preview]
+name = "job-listings-remix-preview"
+compatibility_date = "2024-06-05"
+
 [env.preview.vars]
 BASIC_AUTH_ID = "fjob"
 BASIC_AUTH_PASS = "arcana"
-[[d1_databases]]
+[[env.preview.d1_databases]]
 binding = "DB"
 database_name = "job_listings_preview"
 database_id = "f3d1010e-a75a-45f3-9c40-831812d7bc19"
