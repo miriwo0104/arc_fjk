@@ -93,7 +93,7 @@ database_id = "f3d1010e-a75a-45f3-9c40-831812d7bc19"
 [env.production.vars]
 BASIC_AUTH_ID = "fjob"
 BASIC_AUTH_PASS = "arcana"
-[[d1_databases]]
+[[env.production.d1_databases]]
 binding = "DB"
 database_name = "job_listings"
 database_id = "2e62e522-0529-46c8-82e1-93aa675266e9"
