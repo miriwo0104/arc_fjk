@@ -13,5 +13,9 @@ sql_files=(
 
 # 各SQLファイルを実行
 for file in "${sql_files[@]}"; do
-    npx wrangler d1 execute $2 --$1 --file "$file"
+    if [ "$1" == "--preview" ]; then
+        npx wrangler d1 execute job_listings --preview --remote --file "$file"
+    else
+        npx wrangler d1 execute job_listings $1 --file "$file"
+    fi
 done
