@@ -23,7 +23,12 @@ export interface ServiceTypeCategory {
 export interface ServiceType {
   id: string;
   name: string;
+  image_url: string;
   service_type_category_id: string;
+}
+
+export interface OccupationTypeCategories {
+  [key: string]: OccupationTypeCategory;
 }
 
 export interface OccupationTypeCategory {
@@ -35,6 +40,7 @@ export interface OccupationTypeCategory {
 export interface OccupationType {
   id: string;
   name: string;
+  image_url: string;
   occupation_type_category_id: string;
 }
 

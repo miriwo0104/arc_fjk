@@ -99,7 +99,7 @@ export default function Index() {
         <TopPickUp></TopPickUp>
         <Logos></Logos>
         <SearchByBiz></SearchByBiz>
-        <SearchByPosition></SearchByPosition>
+        <SearchByPosition masters={masters}></SearchByPosition>
         <SearchByArea masters={masters}></SearchByArea>
         <Contact1></Contact1>
         <AboutUs></AboutUs>
