@@ -5,7 +5,7 @@ import DetailList from "./DetailList";
 const WorkOverview = () => {
   return (
     <section>
-      <DetailListWrap titleId="sect-profile" titleText="会社概要">
+      <DetailListWrap titleId="sect-profile" titleText="会社概要" isOpen={true}>
         <DetailSubHeading
           id="sect-profile-1"
           text="企業情報"
