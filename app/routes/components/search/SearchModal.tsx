@@ -11,6 +11,9 @@ import type {
   ServiceTypeCategory,
   ServiceTypeCategories,
   ServiceType,
+  OccupationTypeCategory,
+  OccupationTypeCategories,
+  OccupationType,
   Masters,
 } from "~/types";
 
@@ -52,7 +55,24 @@ const SearchModal: React.FC<Props> = (props) => {
   const serviceTypesForFacilities = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['facilities']['id']);
   const serviceTypesForFoodManufacturingSales = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['food-manufacturing-sales']['id']);
   const serviceTypesForAmusement = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['amusement']['id']);
-  const serviceTypesForServiceTypeCategoryOther = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['service_type_category-other']['id']);
+  const serviceTypesForServiceTypeCategoryOther = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['service-type-category-other']['id']);
+
+  const occupationTypeCategories = masters.occupationTypeCategories.reduce((acc: OccupationTypeCategories, category: OccupationTypeCategory) => {
+    acc[category.key] = category;
+    return acc;
+  }, {});
+  const occupationTypes = masters.occupationTypes;
+  const occupationTypesForStoreOperationsCustomerService = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['store-operations-customer-service']['id']);
+  const occupationTypesForStoreOperationsCooking = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['store-operations-cooking']['id']);
+  const occupationTypesForStoreOperationsSpecialist = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['store-operations-specialist']['id']);
+  const occupationTypesForStoreOperationsOther = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['store-operations-other']['id']);
+  const occupationTypesForFactoryCentralKitchen = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['factory-central-kitchen']['id']);
+  const occupationTypesForHeadquartersOperationsManagement = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-operations-management']['id']);
+  const occupationTypesForHeadquartersDevelopment = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-development']['id']);
+  const occupationTypesForHeadquartersFoodProductManagement = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-food-product-management']['id']);
+  const occupationTypesForHeadquartersTechnicalSpecialist = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-technical-specialist']['id']);
+  const occupationTypesForHeadquartersAdministrationBackOffice = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-administration-back-office']['id']);
+  const occupationTypesForExecutiveManagementSalesManagement = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['executive-management-sales-management']['id']);
 
   return (
     <div className="fixed inset-0 overflow-auto z-50 animate-fadeIn">
@@ -318,7 +338,7 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ serviceTypeCategories['service_type_category-other']['name'] }</dt>
+                  <dt>{ serviceTypeCategories['service-type-category-other']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
@@ -338,310 +358,179 @@ const SearchModal: React.FC<Props> = (props) => {
             <TabPanel>
               <div>
                 <LabelList>
-                  <dt>店舗運営／接客</dt>
+                  <dt>{ occupationTypeCategories['store-operations-customer-service']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="ホール"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="店長"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="販売スタッフ"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="個人オーナー"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="委託オーナー"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForStoreOperationsCustomerService.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>店舗運営／調理</dt>
+                  <dt>{ occupationTypeCategories['store-operations-cooking']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="キッチン"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="料理長"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForStoreOperationsCooking.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>店舗運営／専門職</dt>
+                  <dt>{ occupationTypeCategories['store-operations-specialist']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="ソムリエ"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="バーテンダー"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="バリスタ"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="パティシエ"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ブーランジェ"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="和菓子職人"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ピッツァイオーロ"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForStoreOperationsSpecialist.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>店舗運営／その他</dt>
+                  <dt>{ occupationTypeCategories['store-operations-other']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="レセプション/フロント"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ウエディングプランナー"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="栄養士"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="管理栄養士"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForStoreOperationsOther.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>工場／セントラルキッチン</dt>
+                  <dt>{ occupationTypeCategories['factory-central-kitchen']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="製造（工場/セントラル）"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="精肉加工"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="鮮魚加工"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ブッチャー"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForFactoryCentralKitchen.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>本部／運営・マネジメント</dt>
+                  <dt>{ occupationTypeCategories['headquarters-operations-management']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="AM（直営）"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="SV（FC）"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="支配人（ホテル等）"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="工場長"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="教育/トレーナー"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForHeadquartersOperationsManagement.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>本部／開発</dt>
+                  <dt>{ occupationTypeCategories['headquarters-development']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="加盟店開発（FC）"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="業態開発"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="商品企画/開発"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="物件開発"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="営業"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForHeadquartersDevelopment.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>本部／食品・商品管理</dt>
+                  <dt>{ occupationTypeCategories['headquarters-food-product-management']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="品質保証/食品表示"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="生産管理"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="購買/物流"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="衛生管理"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForHeadquartersFoodProductManagement.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>本部／技術職／専門職</dt>
+                  <dt>{ occupationTypeCategories['headquarters-technical-specialist']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="施工管理"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="意匠設計・内装設計"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="販促・マーケティング"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="社内SE"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForHeadquartersTechnicalSpecialist.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>本部／管理（バックオフィス）</dt>
+                  <dt>{ occupationTypeCategories['headquarters-administration-back-office']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="内部監査"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="経理/財務"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="広報"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="採用"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="労務"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="総務/事務"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="経営企画"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="バックオフィス全般"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForHeadquartersAdministrationBackOffice.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>経営幹部／営業幹部</dt>
+                  <dt>{ occupationTypeCategories['executive-management-sales-management']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="CFO"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="CEO"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="営業部長"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="管理部長"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForExecutiveManagementSalesManagement.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
               </div>
