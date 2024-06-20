@@ -9,10 +9,34 @@ import InquiryCaseForm from "./components/inquiry/InquiryCaseForm";
 
 export const meta: MetaFunction = () => {
   return [
-    { title: "求人に関するご相談・お問い合わせ | エフジョブ求人" },
+    { title: "お問い合わせフォーム | エフジョブ求人" },
     {
       name: "description",
       content: "理想の転職を飲食業界のプロと一緒に実現するエフジョブ求人",
+    },
+    {
+      property: "og:title",
+      content: "お問い合わせフォーム | エフジョブ求人",
+    },
+    {
+      property: "og:description",
+      content: "理想の転職を飲食業界のプロと一緒に実現するエフジョブ求人",
+    },
+    {
+      property: "og:type",
+      content: "article",
+    },
+    // {
+    //   property: "og:image",
+    //   content: "/ogimage.png"
+    // },
+    // {
+    //   property: "og:url",
+    //   content: "urlが入る"
+    // },
+    {
+      name: "twitter:card",
+      content: "summary_large_image",
     },
   ];
 };
@@ -30,11 +54,26 @@ export default function Result() {
 
     iframe.setAttribute("src", form + params);
     iframe.setAttribute("width", "100%");
-    iframe.setAttribute("height", "2000");
+    iframe.setAttribute("height", "500");
     iframe.setAttribute("type", "text/html");
     iframe.setAttribute("frameborder", "0");
     iframe.setAttribute("allowTransparency", "true");
     iframe.style.border = "0";
+
+    window.addEventListener(
+      "message",
+      function (e) {
+        const eventName = e.data[0];
+        const data = e.data[1];
+        switch (eventName) {
+          case "setHeight":
+            iframe.setAttribute("height", data + 10);
+            console.log(data);
+            break;
+        }
+      },
+      false
+    );
   }
 
   return (
@@ -61,7 +100,7 @@ export default function Result() {
                 caseId="123456"
               ></InquiryCaseForm>
 
-              <div className="mt-10 md:h-[1600px] md:overflow-hidden">
+              <div className="mt-10">
                 <iframe title="お問い合わせフォーム"></iframe>
               </div>
             </section>

@@ -13,15 +13,18 @@ const ZeroFound = () => {
 
   return (
     <>
-      <div className="p-7 text-center">
-        <h4 className="mb-3 text-2xl font-bold">
+      <div className="py-6 text-center">
+        <h4 className="mb-2 text-lg font-bold md:text-2xl">
           この条件に該当する求人はありません。
         </h4>
-        <p className="mb-3">他の条件で検索してみましょう。</p>
-        <div>
+        <p className="mb-6 text-sm md:text-base">
+          他の条件で検索してみましょう。
+        </p>
+        <div className="[&_button]:w-[280px]">
           <MediumButton
             handler={stateToggle}
             text="検索条件を変更する"
+            color="white"
           ></MediumButton>
         </div>
       </div>

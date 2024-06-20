@@ -15,6 +15,7 @@ export default {
       },
       colors: {
         default: "#333",
+        "default-light": "#bdbdbd",
         primary: "#F08300",
         "primary-light": "#FFF8F0",
         secondary: "#E95400",
@@ -26,8 +27,15 @@ export default {
         gray: "#7B7B7B",
         "gray-hover": "#DCDCDC",
         "gray-light": "#F7F7F7",
+        "brown": "#975200",
         muted: "#CCC7C1",
         "muted-dark": "#bbbbbb",
+      },
+      backgroundImage: {
+        "primary-gradient":
+          "linear-gradient(90deg, #E95400 1%, #F08300 53%, #E2A406 100%)",
+        "primary-gradient-hover":
+          "linear-gradient(90deg, #E95400 1%, #F08300 100%)",
       },
       animation: {
         fadeIn: "fadeIn 0.5s forwards",
