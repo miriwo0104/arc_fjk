@@ -9,10 +9,34 @@ import InquiryCaseForm from "./components/inquiry/InquiryCaseForm";
 
 export const meta: MetaFunction = () => {
   return [
-    { title: "求人に関するご相談・お問い合わせ | エフジョブ求人" },
+    { title: "お問い合わせフォーム | エフジョブ求人" },
     {
       name: "description",
       content: "理想の転職を飲食業界のプロと一緒に実現するエフジョブ求人",
+    },
+    {
+      property: "og:title",
+      content: "お問い合わせフォーム | エフジョブ求人",
+    },
+    {
+      property: "og:description",
+      content: "理想の転職を飲食業界のプロと一緒に実現するエフジョブ求人",
+    },
+    {
+      property: "og:type",
+      content: "article",
+    },
+    // {
+    //   property: "og:image",
+    //   content: "/ogimage.png"
+    // },
+    // {
+    //   property: "og:url",
+    //   content: "urlが入る"
+    // },
+    {
+      name: "twitter:card",
+      content: "summary_large_image",
     },
   ];
 };

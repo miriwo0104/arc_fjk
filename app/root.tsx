@@ -59,5 +59,18 @@ export default function App() {
 }
 
 export const links: LinksFunction = () => [
+  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+  {
+    rel: "icon",
+    type: "image/png",
+    sizes: "192x192",
+    href: "/android-chrome-192x192.png",
+  },
+  {
+    rel: "icon",
+    type: "image/png",
+    sizes: "512x512",
+    href: "/android-chrome-512x512.png",
+  },
   { rel: "stylesheet", href: stylesheet },
 ];

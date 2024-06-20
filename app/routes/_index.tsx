@@ -23,6 +23,30 @@ export const meta: MetaFunction = () => {
       name: "description",
       content: "理想の転職を飲食業界のプロと一緒に実現するエフジョブ求人",
     },
+    {
+      property: "og:title",
+      content: "エフジョブ求人",
+    },
+    {
+      property: "og:description",
+      content: "理想の転職を飲食業界のプロと一緒に実現するエフジョブ求人",
+    },
+    {
+      property: "og:type",
+      content: "website",
+    },
+    // {
+    //   property: "og:image",
+    //   content: "/ogimage.png"
+    // },
+    // {
+    //   property: "og:url",
+    //   content: "urlが入る"
+    // },
+    {
+      name: "twitter:card",
+      content: "summary_large_image",
+    },
   ];
 };
 
