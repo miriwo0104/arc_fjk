@@ -3,8 +3,9 @@ import TopSearchButton from "./TopSearchButton";
 import MediumButton from "../MediumButton";
 import LabelDeletable from "../LabelDeletable";
 import SearchModal from "../search/SearchModal";
+import type { Masters } from "~/types";
 
-const TopSearch = () => {
+const TopSearch = ({ masters }: { masters: Masters }) => {
   const [visible, setVisible] = React.useState(false);
   const [number, setNumber] = React.useState(0);
 
@@ -88,7 +89,7 @@ const TopSearch = () => {
         </div>
       </section>
       {visible && (
-        <SearchModal setVisible={setVisible} activeTab={number}></SearchModal>
+        <SearchModal setVisible={setVisible} activeTab={number} masters={masters}></SearchModal>
       )}
     </>
   );

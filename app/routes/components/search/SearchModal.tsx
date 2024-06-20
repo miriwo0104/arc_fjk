@@ -4,10 +4,17 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import LabelSelectable from "../LabelSelectable";
 import MediumButton from "../MediumButton";
 import LabelList from "../LabelList";
+import type {
+  SearchAreaCategory,
+  SearchAreaCategories,
+  SearchArea,
+  Masters,
+} from "~/types";
 
 type Props = {
   setVisible: Dispatch<React.SetStateAction<boolean>>;
   activeTab: number;
+  masters: Masters;
 };
 
 const SearchModal: React.FC<Props> = (props) => {
@@ -15,6 +22,16 @@ const SearchModal: React.FC<Props> = (props) => {
   function closeModal() {
     props.setVisible(false);
   }
+  const masters = props.masters;
+  const searchAreaCategories = masters.searchAreaCategories.reduce((acc: SearchAreaCategories, category: SearchAreaCategory) => {
+    acc[category.key] = category;
+    return acc;
+  }, {});
+  const searchAreas = masters.searchAreas;
+  const searchAreasForTokyo = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['tokyo']['id']);
+  const searchAreasForKanto = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['kanto']['id']);
+  const searchAreasForKansai = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['kansai']['id']);
+  const searchAreasForSearchAreaCategoryOther = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['search-area-category-other']['id']);
   return (
     <div className="fixed inset-0 overflow-auto z-50 animate-fadeIn">
       <div className="fixed inset-0 bg-black/10"></div>
@@ -806,155 +823,55 @@ const SearchModal: React.FC<Props> = (props) => {
             <TabPanel>
               <div>
                 <LabelList>
-                  <dt>東京都</dt>
+                  <dt>{ searchAreaCategories['tokyo']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="東京都全域"
                       labelColor="tertiary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="千代田区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="中央区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="港区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="新宿区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="文京区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="台東区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="墨田区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="江東区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="品川区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="目黒区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="大田区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="世田谷区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="渋谷区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="中野区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="杉並区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="豊島区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="北区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="荒川区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="板橋区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="練馬区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="足立区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="葛飾区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="江戸川区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="その他の東京エリア"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
+                    {searchAreasForTokyo.map((area) => (
+                      <LabelSelectable
+                        key={area.id}
+                        text={area.name}
+                        labelColor="tertiary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>関東</dt>
+                  <dt>{ searchAreaCategories['kanto']['name'] }</dt>
                   <dd>
-                    <LabelSelectable
-                      text="神奈川県"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="埼玉県"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="千葉県"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
+                    {searchAreasForKanto.map((area) => (
+                      <LabelSelectable
+                        key={area.id}
+                        text={area.name}
+                        labelColor="tertiary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>関西</dt>
+                  <dt>{ searchAreaCategories['kansai']['name'] }</dt>
                   <dd>
-                    <LabelSelectable
-                      text="大阪府"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="京都府"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="兵庫県"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="その他の関西エリア"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
+                    {searchAreasForKansai.map((area) => (
+                      <LabelSelectable
+                        key={area.id}
+                        text={area.name}
+                        labelColor="tertiary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>その他</dt>
+                  <dt>{ searchAreaCategories['search-area-category-other']['name'] }</dt>
                   <dd>
-                    <LabelSelectable
-                      text="その他の道県"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
+                    {searchAreasForSearchAreaCategoryOther.map((area) => (
+                      <LabelSelectable
+                        key={area.id}
+                        text={area.name}
+                        labelColor="terrestrial"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
               </div>

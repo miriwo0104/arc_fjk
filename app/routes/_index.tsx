@@ -19,9 +19,7 @@ import Loading from "./components/Loading";
 import { CSSTransition } from "react-transition-group";
 
 import { useLoaderData } from "@remix-run/react";
-import type {
-  Masters,
-} from "~/types";
+import type { Masters } from "~/types";
 
 export const meta: MetaFunction = () => {
   return [
@@ -97,7 +95,7 @@ export default function Index() {
       <Header page="top"></Header>
       <main>
         <KeyVisual></KeyVisual>
-        <TopSearch></TopSearch>
+        <TopSearch masters={masters}></TopSearch>
         <TopPickUp></TopPickUp>
         <Logos></Logos>
         <SearchByBiz></SearchByBiz>
