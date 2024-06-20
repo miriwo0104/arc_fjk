@@ -18,7 +18,7 @@ import Contact2 from "./components/top/Contact2";
 import Loading from "./components/Loading";
 import { CSSTransition } from "react-transition-group";
 
-import { loader } from "./loader";
+import { loader } from "./loaders/loader";
 export { loader };
 import { useLoaderData } from "@remix-run/react";
 
