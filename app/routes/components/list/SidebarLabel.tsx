@@ -20,7 +20,7 @@ const SidebarLabel: React.FC<Props> = (props) => {
       } hover:bg-primary-light hover:text-primary [&.selected]:text-primary`}
     >
       <div className="flex items-center py-1 px-2 text-xs font-medium leading-[1.4]">
-        <p className="flex-1">{props.text}</p>
+        <p className="w-[calc(100%_-_14px)]">{props.text}</p>
         <span className="inline-block ml-1 [&_svg]:fill-primary">
           <svg className="hidden w-2.5 h-2.5 group-hover:block group-[.selected]:hidden">
             <use xlinkHref="/symbol-defs.svg#icon-plus"></use>

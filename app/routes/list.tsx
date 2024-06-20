@@ -11,8 +11,8 @@ import ResultItem from "./components/list/ResultItem";
 import Pagination from "./components/list/Pagination";
 import ZeroFound from "./components/list/ZeroFound";
 import SpFixedArea from "./components/list/SpFixedArea";
-import MediumButton from "./components/MediumButton";
 import Contact2 from "./components/top/Contact2";
+import SpSearchButton from "./components/list/SpSearchButton";
 
 export const meta: MetaFunction = () => {
   return [
@@ -79,11 +79,8 @@ export default function Result() {
               <div className="my-8">
                 <SelectedArea></SelectedArea>
               </div>
-              <div className="md:hidden mt-8 mb-14 text-center [&_button]:w-[280px]">
-                <MediumButton
-                  text="検索条件を変更する"
-                  color="white"
-                ></MediumButton>
+              <div className="md:hidden flex justify-center mt-8 mb-14 [&>button]:w-[280px]">
+                <SpSearchButton></SpSearchButton>
               </div>
               <div className="flex items-center justify-between mt-8 mb-6">
                 <p className="text-sm font-bold leading-normal">
