@@ -1,0 +1,48 @@
+export interface SearchAreaCategory {
+  id: string;
+  key: string;
+  name: string;
+}
+
+export interface SearchAreaCategories {
+  [key: string]: SearchAreaCategory;
+}
+
+export interface SearchArea {
+  id: string;
+  name: string;
+  search_area_category_id: string;
+}
+
+export interface ServiceTypeCategory {
+  id: string;
+  key: string;
+  name: string;
+}
+
+export interface ServiceType {
+  id: string;
+  name: string;
+  service_type_category_id: string;
+}
+
+export interface OccupationTypeCategory {
+  id: string;
+  key: string;
+  name: string;
+}
+
+export interface OccupationType {
+  id: string;
+  name: string;
+  occupation_type_category_id: string;
+}
+
+export interface Masters {
+  searchAreaCategories: SearchAreaCategory[];
+  searchAreas: SearchArea[];
+  serviceTypeCategories: ServiceTypeCategory[];
+  serviceTypes: ServiceType[];
+  occupationTypeCategories: OccupationTypeCategory[];
+  occupationTypes: OccupationType[];
+}

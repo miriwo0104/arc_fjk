@@ -19,6 +19,9 @@ import Loading from "./components/Loading";
 import { CSSTransition } from "react-transition-group";
 
 import { useLoaderData } from "@remix-run/react";
+import type {
+  Masters,
+} from "~/types";
 
 export const meta: MetaFunction = () => {
   return [
@@ -74,51 +77,6 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
     console.error("Failed to load search_areas:", error);
     throw new Response("Internal Server Error", { status: 500 });
   }
-}
-
-interface SearchAreaCategory {
-  id: string;
-  key: string;
-  name: string;
-}
-
-interface SearchArea {
-  id: string;
-  name: string;
-  search_area_category_id: string;
-}
-
-interface ServiceTypeCategory {
-  id: string;
-  key: string;
-  name: string;
-}
-
-interface ServiceType {
-  id: string;
-  name: string;
-  service_type_category_id: string;
-}
-
-interface OccupationTypeCategory {
-  id: string;
-  key: string;
-  name: string;
-}
-
-interface OccupationType {
-  id: string;
-  name: string;
-  occupation_type_category_id: string;
-}
-
-interface Masters {
-  searchAreaCategory: SearchAreaCategory[];
-  searchAreas: SearchArea[];
-  serviceTypeCategory: ServiceTypeCategory[];
-  serviceTypes: ServiceType[];
-  occupationTypeCategory: OccupationTypeCategory[];
-  occupationTypes: OccupationType[];
 }
 
 export default function Index() {
