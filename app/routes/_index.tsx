@@ -66,16 +66,31 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
   }
 }
 
+interface SearchAreaCategory {
+  id: string;
+  name: string;
+}
+
 interface SearchArea {
   id: string;
   name: string;
   search_area_category_id: string;
 }
 
+interface ServiceTypeCategory {
+  id: string;
+  name: string;
+}
+
 interface ServiceType {
   id: string;
   name: string;
   service_type_category_id: string;
+}
+
+interface OccupationTypeCategory {
+  id: string;
+  name: string;
 }
 
 interface OccupationType {
@@ -85,8 +100,11 @@ interface OccupationType {
 }
 
 interface Masters {
+  searchAreaCategory: SearchAreaCategory;
   searchAreas: SearchArea[];
+  serviceTypeCategory: ServiceTypeCategory;
   serviceTypes: ServiceType[];
+  occupationTypeCategory: OccupationTypeCategory;
   occupationTypes: OccupationType[];
 }
 
