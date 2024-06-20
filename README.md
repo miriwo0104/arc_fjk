@@ -89,6 +89,24 @@ npm run local-migrate-reset-seed
 npm run dev
 ```
 
+### schema.prismaからマイグレーションファイルにクエリ記載
+
+```shellscript
+npx prisma migrate diff --from-empty --to-schema-datamodel ./prisma/schema.prisma --script --output migrations/直下のファイル名
+```
+
+### prismaクライアントを再生成
+
+```shellscript
+npx prisma generate
+```
+
+### wrangler.tomlの型ファイルを作成
+
+```shellscript
+npx wrangler types
+```
+
 ### デプロイ
 
 ```shellscript
