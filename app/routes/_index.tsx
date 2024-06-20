@@ -56,10 +56,20 @@ export const meta: MetaFunction = () => {
 
 export const loader = async ({ context }: LoaderFunctionArgs) => {
   try {
+    const searchAreaCategories = await context.db.search_area_categories.findMany();
     const searchAreas = await context.db.search_areas.findMany();
+    const serviceTypeCategories = await context.db.service_type_categories.findMany();
     const serviceTypes = await context.db.service_types.findMany();
+    const occupationTypeCategories = await context.db.occupation_type_categories.findMany();
     const occupationTypes = await context.db.occupation_types.findMany();
-    return { searchAreas, serviceTypes, occupationTypes };
+    return {
+      searchAreaCategories,
+      searchAreas,
+      serviceTypeCategories,
+      serviceTypes,
+      occupationTypeCategories,
+      occupationTypes,
+    };
   } catch (error) {
     console.error("Failed to load search_areas:", error);
     throw new Response("Internal Server Error", { status: 500 });
@@ -68,6 +78,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
 
 interface SearchAreaCategory {
   id: string;
+  key: string;
   name: string;
 }
 
@@ -79,6 +90,7 @@ interface SearchArea {
 
 interface ServiceTypeCategory {
   id: string;
+  key: string;
   name: string;
 }
 
@@ -90,6 +102,7 @@ interface ServiceType {
 
 interface OccupationTypeCategory {
   id: string;
+  key: string;
   name: string;
 }
 
@@ -100,11 +113,11 @@ interface OccupationType {
 }
 
 interface Masters {
-  searchAreaCategory: SearchAreaCategory;
+  searchAreaCategory: SearchAreaCategory[];
   searchAreas: SearchArea[];
-  serviceTypeCategory: ServiceTypeCategory;
+  serviceTypeCategory: ServiceTypeCategory[];
   serviceTypes: ServiceType[];
-  occupationTypeCategory: OccupationTypeCategory;
+  occupationTypeCategory: OccupationTypeCategory[];
   occupationTypes: OccupationType[];
 }
 
