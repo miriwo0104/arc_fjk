@@ -8,6 +8,9 @@ import type {
   SearchAreaCategory,
   SearchAreaCategories,
   SearchArea,
+  ServiceTypeCategory,
+  ServiceTypeCategories,
+  ServiceType,
   Masters,
 } from "~/types";
 
@@ -32,6 +35,25 @@ const SearchModal: React.FC<Props> = (props) => {
   const searchAreasForKanto = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['kanto']['id']);
   const searchAreasForKansai = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['kansai']['id']);
   const searchAreasForSearchAreaCategoryOther = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['search-area-category-other']['id']);
+
+  const serviceTypeCategories = masters.serviceTypeCategories.reduce((acc: ServiceTypeCategories, category: ServiceTypeCategory) => {
+    acc[category.key] = category;
+    return acc;
+  }, {});
+  const serviceTypes = masters.serviceTypes;
+  const serviceTypesForJapaneseCuisine = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['japanese-cuisine']['id']);
+  const serviceTypesForWesternCuisine = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['western-cuisine']['id']);
+  const serviceTypesForChineseCuisine = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['chinese-cuisine']['id']);
+  const serviceTypesForGrilledFriedHotpot = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['grilled-fried-hotpot']['id']);
+  const serviceTypesForAlcoholicBeverages = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['alcoholic-beverages']['id']);
+  const serviceTypesForSnacks = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['snacks']['id']);
+  const serviceTypesForEthnicCuisine = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['ethnic-cuisine']['id']);
+  const serviceTypesForNoodlesBowlsFastFood = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['noodles-bowls-fast-food']['id']);
+  const serviceTypesForFacilities = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['facilities']['id']);
+  const serviceTypesForFoodManufacturingSales = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['food-manufacturing-sales']['id']);
+  const serviceTypesForAmusement = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['amusement']['id']);
+  const serviceTypesForServiceTypeCategoryOther = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['service_type_category-other']['id']);
+
   return (
     <div className="fixed inset-0 overflow-auto z-50 animate-fadeIn">
       <div className="fixed inset-0 bg-black/10"></div>
@@ -120,391 +142,195 @@ const SearchModal: React.FC<Props> = (props) => {
             <TabPanel>
               <div>
                 <LabelList>
-                  <dt>和食</dt>
+                  <dt>{ serviceTypeCategories['japanese-cuisine']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="和食（割烹/懐石/会席）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="すし（低単価・回転/立ち）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="すし（高単価・カウンター）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="定食・食堂"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="鉄板焼き（高単価・肉/魚）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="鉄板焼き（低単価・お好み焼き/焼きそば/もんじゃ）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="おでん"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForJapaneseCuisine.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>西洋料理</dt>
+                  <dt>{ serviceTypeCategories['western-cuisine']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="フランス料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="イタリア料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="アメリカ料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="スペイン料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="フレンチビストロ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="イタリアンバル"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ピザ/パスタ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="洋食屋"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ステーキ/ハンバーグ（グリル/炉釜）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForWesternCuisine.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>中華料理</dt>
+                  <dt>{ serviceTypeCategories['chinese-cuisine']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="中華（高単価）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="中華（低単価）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForChineseCuisine.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>焼き物,揚げ物,鍋</dt>
+                  <dt>{ serviceTypeCategories['grilled-fried-hotpot']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="天ぷら"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="焼き鳥（高単価）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="串焼き"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="もつ焼き"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="串揚げ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="うなぎ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="とんかつ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="からあげ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="鍋（すき焼き/しゃぶしゃぶ）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="焼肉/ホルモン焼き"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForGrilledFriedHotpot.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>酒／アルコール</dt>
+                  <dt>{ serviceTypeCategories['alcoholic-beverages']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="居酒屋"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="立ち飲み"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="バー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForAlcoholicBeverages.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>軽食</dt>
+                  <dt>{ serviceTypeCategories['snacks']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="カフェ（フルサービス）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="カフェ（セルフサービス）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ベーカリー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForSnacks.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>エスニック／民族料理</dt>
+                  <dt>{ serviceTypeCategories['ethnic-cuisine']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="メキシコ料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="カレー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="韓国料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="タイ料理/ベトナム料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForEthnicCuisine.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>麺／丼／ファストフード</dt>
+                  <dt>{ serviceTypeCategories['noodles-bowls-fast-food']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="ラーメン/つけ麺"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ファストフード/丼ぶり"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ハンバーガー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="うどん"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="そば"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForNoodlesBowlsFastFood.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>施設</dt>
+                  <dt>{ serviceTypeCategories['facilities']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="ホテル/旅館"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ウェディング"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="温浴施設"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="給食（学校・保育）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="高齢者施設"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="病院"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="社員食堂"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForFacilities.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>食品製造・販売</dt>
+                  <dt>{ serviceTypeCategories['food-manufacturing-sales']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="セントラルキッチン"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="食品/飲料メーカー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="工場"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="精肉"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="鮮魚"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="パティスリー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="和菓子"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="たこ焼き/たい焼き"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="テイクアウト（惣菜/弁当）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="キッチンカー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ジューススタンド"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForFoodManufacturingSales.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>アミューズメント、娯楽</dt>
+                  <dt>{ serviceTypeCategories['amusement']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="アミューズメント（飲食）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="アミューズメント（娯楽）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="アミューズメント（レジャー）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForAmusement.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>その他</dt>
+                  <dt>{ serviceTypeCategories['service_type_category-other']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="ビュッフェ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ファミレス"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="デリバリー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="物販（お土産/百貨店）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="コンビニ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ケータリング（出張調理）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForServiceTypeCategoryOther.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
               </div>

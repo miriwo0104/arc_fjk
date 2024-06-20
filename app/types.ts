@@ -20,6 +20,10 @@ export interface ServiceTypeCategory {
   name: string;
 }
 
+export interface ServiceTypeCategories {
+  [key: string]: ServiceTypeCategory;
+}
+
 export interface ServiceType {
   id: string;
   name: string;
