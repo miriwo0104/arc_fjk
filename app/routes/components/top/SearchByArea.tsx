@@ -2,7 +2,10 @@ import LabelLink from "../LabelLink";
 import TopHeading from "./TopHeading";
 import LabelList from "../LabelList";
 
-const SearchByArea = () => {
+const SearchByArea = ({ masters }: { masters: any }) => {
+  const searchAreaCategories = masters.searchAreaCategories;
+  const searchAreas = masters.searchAreas;
+  console.log(searchAreaCategories);
   return (
     <section className="my-20 px-4 md:my-[104px] md:px-7">
       <div className="md:max-w-[1040px] md:mx-auto">

@@ -134,8 +134,6 @@ export default function Index() {
 
   const masters = useLoaderData<Masters>();
 
-  console.log(masters);
-
   return (
     <div>
       <Header page="top"></Header>
@@ -146,7 +144,7 @@ export default function Index() {
         <Logos></Logos>
         <SearchByBiz></SearchByBiz>
         <SearchByPosition></SearchByPosition>
-        <SearchByArea></SearchByArea>
+        <SearchByArea masters={masters}></SearchByArea>
         <Contact1></Contact1>
         <AboutUs></AboutUs>
         <Recommend></Recommend>
