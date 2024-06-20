@@ -16,6 +16,7 @@ datasource db {
 
 model search_area_categories {
   id Int @id @default(autoincrement())
+  key String
   name String
   search_areas search_areas[]
 }
@@ -29,6 +30,7 @@ model search_areas {
 
 model service_type_categories {
   id Int @id @default(autoincrement())
+  key String
   name String
   service_types service_types[]
 }
@@ -43,6 +45,7 @@ model service_types {
 
 model occupation_type_categories {
   id Int @id @default(autoincrement())
+  key String
   name String
   occupation_types occupation_types[]
 }
