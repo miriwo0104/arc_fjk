@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import TopSearchButton from "./TopSearchButton";
 import MediumButton from "../MediumButton";
 import LabelDeletable from "../LabelDeletable";
@@ -29,16 +29,29 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
     setNumber(2);
   };
 
-  const handleConditionChange = (type: keyof Condition, value: string|string[]) => {
+  const handleAddCondition = (type: keyof Condition, value: string|string[]) => {
     setSelectedConditions((prevConditions) => ({
       ...prevConditions,
       [type]: Array.isArray(value) ? [...prevConditions[type], ...value] : [...prevConditions[type], value]
     }));
   };
 
-  useEffect(() => {
-    console.log(selectedConditions);
-  }, [selectedConditions]);
+  const handleSubCondition = (type: keyof Condition, value: string|string[]) => {
+    setSelectedConditions((prevConditions) => {
+      const newValues = Array.isArray(value) ? value : [value];
+      return {
+        ...prevConditions,
+        [type]: prevConditions[type].filter((id) => !newValues.includes(id))
+      };
+    });
+  };
+
+  // selectedConditionsに変更があったときだけ実行
+  React.useEffect(() => {
+    console.log("selectedConditionsが変更されました:", selectedConditions.occupationTypeIds, selectedConditions.searchAreaIds, selectedConditions.serviceTypeIds);
+    // 必要に応じてhandleConditionChangeを呼び出す
+    // handleAddCondition("occupationTypeIds", ["newId1", "newId2"]);
+  }, [selectedConditions]); // selectedConditionsが変更されるたびに実行
 
   return (
     <>
@@ -109,7 +122,8 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
           setVisible={setVisible}
           activeTab={number}
           masters={masters}
-          onConditionChange={handleConditionChange}
+          handleAddCondition={handleAddCondition}
+          handleSubCondition={handleSubCondition}
         ></SearchModal>
       )}
     </>

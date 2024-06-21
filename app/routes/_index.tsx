@@ -58,11 +58,11 @@ export const meta: MetaFunction = () => {
 export const loader = async ({ context }: LoaderFunctionArgs) => {
   try {
     const [
-      searchAreaCategories, 
-      searchAreas, 
-      serviceTypeCategories, 
-      serviceTypes, 
-      occupationTypeCategories, 
+      searchAreaCategories,
+      searchAreas,
+      serviceTypeCategories,
+      serviceTypes,
+      occupationTypeCategories,
       occupationTypes
     ] = await Promise.all([
       context.db.search_area_categories.findMany(),

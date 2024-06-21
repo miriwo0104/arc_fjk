@@ -1,22 +1,32 @@
 import React from "react";
+import type {
+
+  Condition,
+} from "~/types";
 
 type Props = {
   text: string;
   labelColor: string /* primaryが職種、secondaryが業態、tertiaryがエリア */;
-  onClick: () => void;
+  handleAddCondition: (type: keyof Condition, value: string|string[]) => void;
+  handleSubCondition: (type: keyof Condition, value: string|string[]) => void;
+  type: keyof Condition;
+  value: string|string[];
 };
 
 const LabelSelectable: React.FC<Props> = (props) => {
   const [selected, setSelected] = React.useState(false);
   const stateToggle = () => {
-    setSelected(!selected);
+    const newSelected = !selected;
+    setSelected(newSelected);
+    if (newSelected) {
+      props.handleAddCondition(props.type, props.value);
+    } else {
+      props.handleSubCondition(props.type, props.value);
+    }
   };
   return (
     <div
-      onClick={() => {
-        stateToggle();
-        props.onClick();
-      }}
+      onClick={stateToggle}
       onKeyDown={stateToggle}
       role="button"
       tabIndex={0}
