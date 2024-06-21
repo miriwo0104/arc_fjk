@@ -3,6 +3,7 @@ import React from "react";
 type Props = {
   text: string;
   labelColor: string /* primaryが職種、secondaryが業態、tertiaryがエリア */;
+  onClick: () => void;
 };
 
 const LabelSelectable: React.FC<Props> = (props) => {
@@ -12,7 +13,10 @@ const LabelSelectable: React.FC<Props> = (props) => {
   };
   return (
     <div
-      onClick={stateToggle}
+      onClick={() => {
+        stateToggle();
+        props.onClick();
+      }}
       onKeyDown={stateToggle}
       role="button"
       tabIndex={0}

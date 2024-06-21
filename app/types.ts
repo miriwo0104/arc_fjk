@@ -54,3 +54,9 @@ export interface Masters {
   occupationTypeCategories: OccupationTypeCategory[];
   occupationTypes: OccupationType[];
 }
+
+export interface Condition {
+  occupationTypeIds: string[];
+  searchAreaIds: string[];
+  serviceTypeIds: string[];
+}

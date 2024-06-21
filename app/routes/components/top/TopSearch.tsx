@@ -1,13 +1,18 @@
-import React from "react";
+import React, { useEffect } from "react";
 import TopSearchButton from "./TopSearchButton";
 import MediumButton from "../MediumButton";
 import LabelDeletable from "../LabelDeletable";
 import SearchModal from "../search/SearchModal";
-import type { Masters } from "~/types";
+import type { Masters, Condition } from "~/types";
 
 const TopSearch = ({ masters }: { masters: Masters }) => {
   const [visible, setVisible] = React.useState(false);
   const [number, setNumber] = React.useState(0);
+  const [selectedConditions, setSelectedConditions] = React.useState<Condition>({
+    occupationTypeIds: [],
+    searchAreaIds: [],
+    serviceTypeIds: [],
+  });
 
   const stateToggle0 = () => {
     setVisible(!visible);
@@ -23,6 +28,17 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
     setVisible(!visible);
     setNumber(2);
   };
+
+  const handleConditionChange = (type: keyof Condition, value: string|string[]) => {
+    setSelectedConditions((prevConditions) => ({
+      ...prevConditions,
+      [type]: Array.isArray(value) ? [...prevConditions[type], ...value] : [...prevConditions[type], value]
+    }));
+  };
+
+  useEffect(() => {
+    console.log(selectedConditions);
+  }, [selectedConditions]);
 
   return (
     <>
@@ -89,7 +105,12 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
         </div>
       </section>
       {visible && (
-        <SearchModal setVisible={setVisible} activeTab={number} masters={masters}></SearchModal>
+        <SearchModal
+          setVisible={setVisible}
+          activeTab={number}
+          masters={masters}
+          onConditionChange={handleConditionChange}
+        ></SearchModal>
       )}
     </>
   );

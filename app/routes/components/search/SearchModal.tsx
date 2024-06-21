@@ -15,12 +15,14 @@ import type {
   OccupationTypeCategories,
   OccupationType,
   Masters,
+  Condition,
 } from "~/types";
 
 type Props = {
   setVisible: Dispatch<React.SetStateAction<boolean>>;
   activeTab: number;
   masters: Masters;
+  onConditionChange: (type: keyof Condition, value: string|string[]) => void;
 };
 
 const SearchModal: React.FC<Props> = (props) => {
@@ -28,6 +30,13 @@ const SearchModal: React.FC<Props> = (props) => {
   function closeModal() {
     props.setVisible(false);
   }
+  const onConditionChange = props.onConditionChange;
+
+  const handleClick = (type: keyof Condition, value: string|string[]) => {
+    console.log(`handleClick called with type: ${type}, value: ${value}`);
+    onConditionChange(type, value);
+  };
+
   const masters = props.masters;
   const searchAreaCategories = masters.searchAreaCategories.reduce((acc: SearchAreaCategories, category: SearchAreaCategory) => {
     acc[category.key] = category;
@@ -167,12 +176,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                      onClick={() => handleClick("serviceTypeIds", serviceTypesForJapaneseCuisine.map((type) => type.id))}
                     ></LabelSelectable>
                     {serviceTypesForJapaneseCuisine.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="secondary"
+                        onClick={() => handleClick("serviceTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -183,12 +194,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                      onClick={() => handleClick("serviceTypeIds", serviceTypesForWesternCuisine.map((type) => type.id))}
                     ></LabelSelectable>
                     {serviceTypesForWesternCuisine.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="secondary"
+                        onClick={() => handleClick("serviceTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -199,12 +212,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                      onClick={() => handleClick("serviceTypeIds", serviceTypesForChineseCuisine.map((type) => type.id))}
                     ></LabelSelectable>
                     {serviceTypesForChineseCuisine.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="secondary"
+                        onClick={() => handleClick("serviceTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -215,12 +230,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                      onClick={() => handleClick("serviceTypeIds", serviceTypesForGrilledFriedHotpot.map((type) => type.id))}
                     ></LabelSelectable>
                     {serviceTypesForGrilledFriedHotpot.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="secondary"
+                        onClick={() => handleClick("serviceTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -231,12 +248,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                      onClick={() => handleClick("serviceTypeIds", serviceTypesForAlcoholicBeverages.map((type) => type.id))}
                     ></LabelSelectable>
                     {serviceTypesForAlcoholicBeverages.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="secondary"
+                        onClick={() => handleClick("serviceTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -247,12 +266,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                      onClick={() => handleClick("serviceTypeIds", serviceTypesForSnacks.map((type) => type.id))}
                     ></LabelSelectable>
                     {serviceTypesForSnacks.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="secondary"
+                        onClick={() => handleClick("serviceTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -263,12 +284,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                      onClick={() => handleClick("serviceTypeIds", serviceTypesForEthnicCuisine.map((type) => type.id))}
                     ></LabelSelectable>
                     {serviceTypesForEthnicCuisine.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="secondary"
+                        onClick={() => handleClick("serviceTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -279,12 +302,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                      onClick={() => handleClick("serviceTypeIds", serviceTypesForNoodlesBowlsFastFood.map((type) => type.id))}
                     ></LabelSelectable>
                     {serviceTypesForNoodlesBowlsFastFood.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="secondary"
+                        onClick={() => handleClick("serviceTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -295,12 +320,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                      onClick={() => handleClick("serviceTypeIds", serviceTypesForFacilities.map((type) => type.id))}
                     ></LabelSelectable>
                     {serviceTypesForFacilities.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="secondary"
+                        onClick={() => handleClick("serviceTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -311,12 +338,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                      onClick={() => handleClick("serviceTypeIds", serviceTypesForFoodManufacturingSales.map((type) => type.id))}
                     ></LabelSelectable>
                     {serviceTypesForFoodManufacturingSales.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="secondary"
+                        onClick={() => handleClick("serviceTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -327,12 +356,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                      onClick={() => handleClick("serviceTypeIds", serviceTypesForAmusement.map((type) => type.id))}
                     ></LabelSelectable>
                     {serviceTypesForAmusement.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="secondary"
+                        onClick={() => handleClick("serviceTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -343,12 +374,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                      onClick={() => handleClick("serviceTypeIds", serviceTypesForServiceTypeCategoryOther.map((type) => type.id))}
                     ></LabelSelectable>
                     {serviceTypesForServiceTypeCategoryOther.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="secondary"
+                        onClick={() => handleClick("serviceTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -363,12 +396,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                      onClick={() => handleClick("occupationTypeIds", occupationTypesForStoreOperationsCustomerService.map((type) => type.id))}
                     ></LabelSelectable>
                     {occupationTypesForStoreOperationsCustomerService.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="primary"
+                        onClick={() => handleClick("occupationTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -379,12 +414,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                      onClick={() => handleClick("occupationTypeIds", occupationTypesForStoreOperationsCooking.map((type) => type.id))}
                     ></LabelSelectable>
                     {occupationTypesForStoreOperationsCooking.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="primary"
+                        onClick={() => handleClick("occupationTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -395,12 +432,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                      onClick={() => handleClick("occupationTypeIds", occupationTypesForStoreOperationsSpecialist.map((type) => type.id))}
                     ></LabelSelectable>
                     {occupationTypesForStoreOperationsSpecialist.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="primary"
+                        onClick={() => handleClick("occupationTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -411,12 +450,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                      onClick={() => handleClick("occupationTypeIds", occupationTypesForStoreOperationsOther.map((type) => type.id))}
                     ></LabelSelectable>
                     {occupationTypesForStoreOperationsOther.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="primary"
+                        onClick={() => handleClick("occupationTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -427,12 +468,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                      onClick={() => handleClick("occupationTypeIds", occupationTypesForFactoryCentralKitchen.map((type) => type.id))}
                     ></LabelSelectable>
                     {occupationTypesForFactoryCentralKitchen.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="primary"
+                        onClick={() => handleClick("occupationTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -443,12 +486,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                      onClick={() => handleClick("occupationTypeIds", occupationTypesForHeadquartersOperationsManagement.map((type) => type.id))}
                     ></LabelSelectable>
                     {occupationTypesForHeadquartersOperationsManagement.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="primary"
+                        onClick={() => handleClick("occupationTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -459,12 +504,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                      onClick={() => handleClick("occupationTypeIds", occupationTypesForHeadquartersDevelopment.map((type) => type.id))}
                     ></LabelSelectable>
                     {occupationTypesForHeadquartersDevelopment.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="primary"
+                        onClick={() => handleClick("occupationTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -475,12 +522,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                      onClick={() => handleClick("occupationTypeIds", occupationTypesForHeadquartersFoodProductManagement.map((type) => type.id))}
                     ></LabelSelectable>
                     {occupationTypesForHeadquartersFoodProductManagement.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="primary"
+                        onClick={() => handleClick("occupationTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -491,12 +540,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                      onClick={() => handleClick("occupationTypeIds", occupationTypesForHeadquartersTechnicalSpecialist.map((type) => type.id))}
                     ></LabelSelectable>
                     {occupationTypesForHeadquartersTechnicalSpecialist.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="primary"
+                        onClick={() => handleClick("occupationTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -507,12 +558,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                      onClick={() => handleClick("occupationTypeIds", occupationTypesForHeadquartersAdministrationBackOffice.map((type) => type.id))}
                     ></LabelSelectable>
                     {occupationTypesForHeadquartersAdministrationBackOffice.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="primary"
+                        onClick={() => handleClick("occupationTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -523,12 +576,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                      onClick={() => handleClick("occupationTypeIds", occupationTypesForExecutiveManagementSalesManagement.map((type) => type.id))}
                     ></LabelSelectable>
                     {occupationTypesForExecutiveManagementSalesManagement.map((type) => (
                       <LabelSelectable
                         key={type.id}
                         text={type.name}
                         labelColor="primary"
+                        onClick={() => handleClick("occupationTypeIds", type.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -543,12 +598,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <LabelSelectable
                       text="東京都全域"
                       labelColor="tertiary"
+                      onClick={() => handleClick("searchAreaIds", searchAreasForTokyo.map((area) => area.id))}
                     ></LabelSelectable>
                     {searchAreasForTokyo.map((area) => (
                       <LabelSelectable
                         key={area.id}
                         text={area.name}
                         labelColor="tertiary"
+                        onClick={() => handleClick("searchAreaIds", area.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -561,6 +618,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         key={area.id}
                         text={area.name}
                         labelColor="tertiary"
+                        onClick={() => handleClick("searchAreaIds", area.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -573,6 +631,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         key={area.id}
                         text={area.name}
                         labelColor="tertiary"
+                        onClick={() => handleClick("searchAreaIds", area.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -585,6 +644,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         key={area.id}
                         text={area.name}
                         labelColor="terrestrial"
+                        onClick={() => handleClick("searchAreaIds", area.id)}
                       ></LabelSelectable>
                     ))}
                   </dd>
