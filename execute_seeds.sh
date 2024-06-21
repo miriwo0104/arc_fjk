@@ -9,6 +9,7 @@ sql_files=(
     "./seeds/service_types_seed.sql"
     "./seeds/search_area_categories_seed.sql"
     "./seeds/search_areas_seed.sql"
+    "./seeds/prefectures_seed.sql"
 )
 
 # 各SQLファイルを実行
