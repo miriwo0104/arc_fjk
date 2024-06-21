@@ -53,12 +53,21 @@ export const meta: MetaFunction = () => {
 
 export const loader = async ({ context }: LoaderFunctionArgs) => {
   try {
-    const searchAreaCategories = await context.db.search_area_categories.findMany();
-    const searchAreas = await context.db.search_areas.findMany();
-    const serviceTypeCategories = await context.db.service_type_categories.findMany();
-    const serviceTypes = await context.db.service_types.findMany();
-    const occupationTypeCategories = await context.db.occupation_type_categories.findMany();
-    const occupationTypes = await context.db.occupation_types.findMany();
+    const [
+      searchAreaCategories, 
+      searchAreas, 
+      serviceTypeCategories, 
+      serviceTypes, 
+      occupationTypeCategories, 
+      occupationTypes
+    ] = await Promise.all([
+      context.db.search_area_categories.findMany(),
+      context.db.search_areas.findMany(),
+      context.db.service_type_categories.findMany(),
+      context.db.service_types.findMany(),
+      context.db.occupation_type_categories.findMany(),
+      context.db.occupation_types.findMany(),
+    ]);
     return {
       searchAreaCategories,
       searchAreas,
@@ -68,7 +77,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
       occupationTypes,
     };
   } catch (error) {
-    console.error("Failed to load search_areas:", error);
+    console.error("Failed to load masters:", error);
     throw new Response("Internal Server Error", { status: 500 });
   }
 }
