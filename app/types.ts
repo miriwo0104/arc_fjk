@@ -27,7 +27,6 @@ export interface ServiceTypeCategories {
 export interface ServiceType {
   id: string;
   name: string;
-  image_url: string;
   service_type_category_id: string;
 }
 
@@ -44,7 +43,6 @@ export interface OccupationTypeCategory {
 export interface OccupationType {
   id: string;
   name: string;
-  image_url: string;
   occupation_type_category_id: string;
 }
 

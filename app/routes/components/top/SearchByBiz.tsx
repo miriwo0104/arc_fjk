@@ -33,7 +33,7 @@ const SearchByBiz = ({ masters }: { masters: Masters }) => {
               <SearchItem
                 key={type.id}
                 linkUrl={`/list/${type.id}`}
-                imageUrl={type.image_url}
+                imageUrl={`/top/biz/biz-${type.id}.webp`}
                 text={type.name}
               ></SearchItem>
             ))}
