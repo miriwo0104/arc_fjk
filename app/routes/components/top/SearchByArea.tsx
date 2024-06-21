@@ -39,7 +39,7 @@ const SearchByArea = ({ masters }: { masters: Masters }) => {
               {searchAreasForTokyo.map((area: SearchArea) => (
                 <LabelLink
                   key={area.id}
-                  linkUrl="/list"
+                  linkUrl={`/list/?searchAreaIds=${area.id}`}
                   text={area.name}
                   labelColor="tertiary"
                 ></LabelLink>
@@ -52,7 +52,7 @@ const SearchByArea = ({ masters }: { masters: Masters }) => {
               {searchAreasForKanto.map((area: SearchArea) => (
                 <LabelLink
                   key={area.id}
-                  linkUrl="/list"
+                  linkUrl={`/list/?searchAreaIds=${area.id}`}
                   text={area.name}
                   labelColor="tertiary"
                 ></LabelLink>
@@ -65,7 +65,7 @@ const SearchByArea = ({ masters }: { masters: Masters }) => {
               {searchAreasForKansai.map((area: SearchArea) => (
                 <LabelLink
                   key={area.id}
-                  linkUrl="/list"
+                  linkUrl={`/list/?searchAreaIds=${area.id}`}
                   text={area.name}
                   labelColor="tertiary"
                 ></LabelLink>
@@ -78,7 +78,7 @@ const SearchByArea = ({ masters }: { masters: Masters }) => {
               {searchAreasForSearchAreaCategoryOther.map((area: SearchArea) => (
                 <LabelLink
                   key={area.id}
-                  linkUrl="/list"
+                  linkUrl={`/list/?searchAreaIds=${area.id}`}
                   text={area.name}
                   labelColor="terrestrial"
                 ></LabelLink>
