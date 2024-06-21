@@ -81,7 +81,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
       occupationTypes,
     };
   } catch (error) {
-    console.error("Failed to load search_areas:", error);
+    console.error("Failed to load masters:", error);
     throw new Response("Internal Server Error", { status: 500 });
   }
 }
