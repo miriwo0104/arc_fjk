@@ -5,14 +5,16 @@ import LabelDeletable from "../LabelDeletable";
 import SearchModal from "../search/SearchModal";
 import type { Masters, Condition } from "~/types";
 
+const initialState: Condition = {
+  occupationTypeIds: [],
+  searchAreaIds: [],
+  serviceTypeIds: [],
+};
+
 const TopSearch = ({ masters }: { masters: Masters }) => {
   const [visible, setVisible] = React.useState(false);
   const [number, setNumber] = React.useState(0);
-  const [selectedConditions, setSelectedConditions] = React.useState<Condition>({
-    occupationTypeIds: [],
-    searchAreaIds: [],
-    serviceTypeIds: [],
-  });
+  const [selectedConditions, setSelectedConditions] = React.useState<Condition>(initialState);
 
   const stateToggle0 = () => {
     setVisible(!visible);
@@ -29,6 +31,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
     setNumber(2);
   };
 
+  // 条件の追加
   const handleAddCondition = (type: keyof Condition, value: string|string[]) => {
     setSelectedConditions((prevConditions) => {
       const newValue = Array.isArray(value) ? value : [value];
@@ -40,6 +43,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
   });
   };
 
+  // 条件の削除
   const handleSubCondition = (type: keyof Condition, value: string|string[]) => {
     setSelectedConditions((prevConditions) => {
       const newValues = Array.isArray(value) ? value : [value];
@@ -48,6 +52,11 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
         [type]: prevConditions[type].filter((id) => !newValues.includes(id))
       };
     });
+  };
+
+  // 条件のリセット
+  const handleResetConditions = () => {
+    setSelectedConditions(initialState);
   };
 
   // selectedConditionsに変更があったときだけ実行
@@ -128,6 +137,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
           masters={masters}
           handleAddCondition={handleAddCondition}
           handleSubCondition={handleSubCondition}
+          handleResetConditions={handleResetConditions}
         ></SearchModal>
       )}
     </>

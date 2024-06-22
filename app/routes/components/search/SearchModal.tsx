@@ -24,12 +24,14 @@ type Props = {
   masters: Masters;
   handleAddCondition: (type: keyof Condition, value: string|string[]) => void;
   handleSubCondition: (type: keyof Condition, value: string|string[]) => void;
+  handleResetConditions: () => void;
 };
 
 const SearchModal: React.FC<Props> = (props) => {
   const [tabIndex, setTabIndex] = React.useState(props.activeTab);
   const handleAddCondition = props.handleAddCondition;
   const handleSubCondition = props.handleSubCondition;
+  const handleResetConditions = props.handleResetConditions;
 
   const masters = props.masters;
   const searchAreaCategories = masters.searchAreaCategories.reduce((acc: SearchAreaCategories, category: SearchAreaCategory) => {
@@ -803,7 +805,7 @@ const SearchModal: React.FC<Props> = (props) => {
       {/* 固定ボタン start */}
       <div className="fixed bottom-0 left-0 w-full bg-white">
         <div className="flex justify-center gap-3 w-full p-4 md:gap-6 sp:[&_button]:w-full sp:[&_button]:text-sm md:[&_button]:min-w-[327px]">
-          <MediumButton text="選択をクリア" color="gray"></MediumButton>
+          <MediumButton text="選択をクリア" color="gray" handler={handleResetConditions}></MediumButton>
           <MediumButton text="この条件を設定する"></MediumButton>
         </div>
       </div>
