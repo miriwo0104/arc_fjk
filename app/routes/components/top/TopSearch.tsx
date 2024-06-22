@@ -30,10 +30,14 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
   };
 
   const handleAddCondition = (type: keyof Condition, value: string|string[]) => {
-    setSelectedConditions((prevConditions) => ({
-      ...prevConditions,
-      [type]: Array.isArray(value) ? [...prevConditions[type], ...value] : [...prevConditions[type], value]
-    }));
+    setSelectedConditions((prevConditions) => {
+      const newValue = Array.isArray(value) ? value : [value];
+      const updateValue = newValue.filter((id) => !prevConditions[type].includes(id));
+      return {
+        ...prevConditions,
+        [type]: [...prevConditions[type], ...updateValue]
+      }
+  });
   };
 
   const handleSubCondition = (type: keyof Condition, value: string|string[]) => {
