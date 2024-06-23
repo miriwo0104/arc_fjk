@@ -6,8 +6,8 @@ type Props = {
 
 const PageTitle: React.FC<Props> = (props) => {
   return (
-    <div className="py-20 px-4 bg-gray-100 md:px-7">
-      <h2 className="text-3xl text-center font-bold leading-normal">
+    <div className="flex items-center justify-center w-full min-h-[166px] p-4 bg-primary bg-[url('/bg-pagetitle_sp.webp')] bg-center bg-no-repeat bg-[length:auto_100%] md:min-h-[300px] md:p-7 md:bg-[url('/bg-pagetitle_pc.webp')]">
+      <h2 className="text-center text-2xl text-white font-black leading-normal md:text-5xl md:leading-normal">
         {props.children}
       </h2>
     </div>

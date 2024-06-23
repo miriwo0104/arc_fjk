@@ -5,9 +5,8 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import PageTitle from "./components/PageTitle";
 import TopicPath from "./components/TopicPath";
-import InquiryHeading from "./components/inquiry/InquiryHeading";
 import InquiryCase from "./components/inquiry/InquiryCase";
-import LargeButton from "./components/LargeButton";
+import Contact2 from "./components/top/Contact2";
 
 export const meta: MetaFunction = () => {
   return [
@@ -49,14 +48,15 @@ export default function Result() {
     scrollToAnchor();
   }, [scrollToAnchor]);
 
-  const linkToForm = () => {
-    location.href = "/form";
-  };
-
   return (
     <div>
       <Header></Header>
-      <TopicPath text="求人に関するご相談・お問い合わせ"></TopicPath>
+      <TopicPath>
+        <li>
+          <a href="/">TOP</a>
+        </li>
+        <li>求人に関するご相談・お問い合わせ</li>
+      </TopicPath>
       <main>
         <PageTitle>
           求人に関する
@@ -65,58 +65,50 @@ export default function Result() {
         </PageTitle>
         <div className="px-4 md:px-7">
           <div className="md:max-w-[1040px] md:mx-auto">
-            <section className="my-20">
-              <InquiryHeading>この求人に問い合わせする</InquiryHeading>
+            <section className="my-14 md:my-20">
               <InquiryCase
                 company="株式会社サンプル屋"
                 caseTitle="【賞与年2回】海外リゾートをイメージしたレストランでキッチンスタッフを募集"
                 caseId="123456"
               ></InquiryCase>
             </section>
-            <section className="my-20">
-              <InquiryHeading>メールでのお問い合わせ</InquiryHeading>
-              <div className="max-w-[300px] mb-2">
-                <LargeButton
-                  handler={linkToForm}
-                  text="メールで連絡"
-                  icon="mail"
-                ></LargeButton>
+            <section className="my-14 md:mt-20 md:mb-[104px]">
+              <div className="bg-primary rounded-lg py-6 px-4 md:flex md:items-center md:justify-between md:py-8 md:px-10">
+                <h3 className="sp:mb-4 text-center text-xl text-white font-black leading-normal md:flex-1 md:pr-2 md:text-[32px]">
+                  メールでの
+                  <br className="md:hidden" />
+                  お問い合わせはこちら
+                </h3>
+                <div className="text-center md:w-[40%] md:max-w-[415px]">
+                  <a
+                    href="/form"
+                    className="inline-block w-full sp:max-w-[280px] py-2 rounded-full border-2 border-white text-base leading-normal text-center font-bold shadow-[4px_4px_0_0_rgba(51,51,51,0.25)] hover:bg-opacity-70 md:px-12 md:text-lg bg-white text-primary hover:bg-primary-light md:text-[22px] md:leading-normal"
+                  >
+                    <span className="flex items-center justify-center">
+                      <span className="flex-shrink-0 inline-block mr-2">
+                        <svg className="block w-6 h-6 fill-primary md:w-8 md:h-8">
+                          <use xlinkHref="/symbol-defs.svg#icon-mail"></use>
+                        </svg>
+                      </span>
+                      <span className="md:whitespace-nowrap">
+                        <strong className="text-[22px] leading-normal md:text-[28px] md:leading-normal">
+                          メール
+                        </strong>
+                        で連絡
+                      </span>
+                    </span>
+                  </a>
+                </div>
               </div>
-              <p>
+              <p className="mt-6 px-2 text-[15px] leading-[1.8] font-medium md:text-base md:leading-[1.8]">
                 担当のキャリアアドバイザーが内容を確認後、ご指定のメールアドレスまたは電話番号へ折り返しご連絡いたします。お問い合わせ頂いた求人情報に関しての詳しいご説明・類似の求人情報などをご案内をさせていただきます。お気軽にご相談ください。
                 <br />
                 ※返信までに数時間～数日かかる場合がございます。予めご了承ください。
               </p>
             </section>
-            <section className="my-20">
-              <InquiryHeading>お電話でのお問い合わせ</InquiryHeading>
-              <p>求人情報へのお問い合わせはお電話でも承っております。</p>
-              <dl className="my-2 p-4 bg-gray-100">
-                <dt className="mb-2 font-bold">
-                  『エフジョブ求人』転職サポート事務局
-                </dt>
-                <dd>
-                  <strong className="font-bold text-2xl">03-6825-7351</strong>
-                  <p>
-                    <small>
-                      平日 9：00～17：10 土日
-                      9：00～17：00（祝日・年末年始を除く）
-                    </small>
-                  </p>
-                </dd>
-              </dl>
-              <ul>
-                <li>
-                  ※土日は、お問い合わせ内容によっては一部お答えできない場合があります。
-                </li>
-                <li>
-                  ※ご利用の際には、電話番号をお間違えのないようご注意ください。
-                </li>
-                <li>※通話料はお客様負担となります。</li>
-              </ul>
-            </section>
           </div>
         </div>
+        <Contact2></Contact2>
       </main>
       <Footer></Footer>
     </div>

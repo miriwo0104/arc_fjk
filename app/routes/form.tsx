@@ -4,8 +4,8 @@ import { useScrollToAnchor } from "./components/useScrollToAnchor";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import PageTitle from "./components/PageTitle";
-import InquiryHeading from "./components/inquiry/InquiryHeading";
-import InquiryCaseForm from "./components/inquiry/InquiryCaseForm";
+import InquiryCase from "./components/inquiry/InquiryCase";
+import Contact2 from "./components/top/Contact2";
 
 export const meta: MetaFunction = () => {
   return [
@@ -87,18 +87,17 @@ export default function Result() {
         </PageTitle>
         <div className="px-4 md:px-7">
           <div className="md:max-w-[1040px] md:mx-auto">
-            <section className="my-20">
-              <p className="mb-6">
+            <section className="mt-10 mb-14 md:mt-20 md:mb-[104px]">
+              <p className="mb-10 text-[15px] leading-[1.8] font-medium md:mb-14 md:text-base md:leading-[1.8]">
                 メールでのお問い合わせはこちらのフォームからお願いいたします。
                 <br />
                 下記項目をご入力の上、「送信する」ボタンを押してください。
               </p>
-              <InquiryHeading>この求人に問い合わせする</InquiryHeading>
-              <InquiryCaseForm
+              <InquiryCase
                 company="株式会社サンプル屋"
                 caseTitle="【賞与年2回】海外リゾートをイメージしたレストランでキッチンスタッフを募集"
                 caseId="123456"
-              ></InquiryCaseForm>
+              ></InquiryCase>
 
               <div className="mt-10">
                 <iframe title="お問い合わせフォーム"></iframe>
@@ -106,6 +105,7 @@ export default function Result() {
             </section>
           </div>
         </div>
+        <Contact2></Contact2>
       </main>
       <Footer></Footer>
     </div>
