@@ -25,6 +25,7 @@ type Props = {
   handleAddCondition: (type: keyof Condition, value: string|string[]) => void;
   handleSubCondition: (type: keyof Condition, value: string|string[]) => void;
   handleResetConditions: () => void;
+  handleVisibleToFalse: () => void;
 };
 
 const SearchModal: React.FC<Props> = (props) => {
@@ -32,6 +33,7 @@ const SearchModal: React.FC<Props> = (props) => {
   const handleAddCondition = props.handleAddCondition;
   const handleSubCondition = props.handleSubCondition;
   const handleResetConditions = props.handleResetConditions;
+  const handleVisibleToFalse = props.handleVisibleToFalse;
 
   const masters = props.masters;
   const searchAreaCategories = masters.searchAreaCategories.reduce((acc: SearchAreaCategories, category: SearchAreaCategory) => {
@@ -91,7 +93,17 @@ const SearchModal: React.FC<Props> = (props) => {
               <svg className="block w-4 h-4 mx-auto fill-white">
                 <use xlinkHref="/symbol-defs.svg#icon-delete"></use>
               </svg>
-              <span className="block mt-2 text-white text-[10px] font-bold tracking-none leading-none">
+              <span
+                className="block mt-2 text-white text-[10px] font-bold tracking-none leading-none"
+                onClick={handleVisibleToFalse}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    handleVisibleToFalse();
+                  }
+                }}
+              >
                 閉じる
               </span>
             </span>
@@ -806,7 +818,7 @@ const SearchModal: React.FC<Props> = (props) => {
       <div className="fixed bottom-0 left-0 w-full bg-white">
         <div className="flex justify-center gap-3 w-full p-4 md:gap-6 sp:[&_button]:w-full sp:[&_button]:text-sm md:[&_button]:min-w-[327px]">
           <MediumButton text="選択をクリア" color="gray" handler={handleResetConditions}></MediumButton>
-          <MediumButton text="この条件を設定する"></MediumButton>
+          <MediumButton text="この条件を設定する" handler={handleVisibleToFalse}></MediumButton>
         </div>
       </div>
       {/* 固定ボタン end */}

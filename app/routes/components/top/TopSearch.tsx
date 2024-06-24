@@ -31,6 +31,10 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
     setNumber(2);
   };
 
+  const handleVisibleToFalse = () => {
+    setVisible(false);
+  };
+
   // 検索条件の追加
   const handleAddCondition = (type: keyof Condition, value: string|string[]) => {
     setSelectedConditions((prevConditions) => {
@@ -59,12 +63,17 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
     setSelectedConditions(initialState);
   };
 
+  // TODO: 下記はpreviewマージ前に削除
   // selectedConditionsに変更があったときだけ実行
   React.useEffect(() => {
     console.log("selectedConditionsが変更されました:", selectedConditions.occupationTypeIds, selectedConditions.searchAreaIds, selectedConditions.serviceTypeIds);
-    // 必要に応じてhandleConditionChangeを呼び出す
-    // handleAddCondition("occupationTypeIds", ["newId1", "newId2"]);
   }, [selectedConditions]); // selectedConditionsが変更されるたびに実行
+
+  // TODO: 下記はpreviewマージ前に削除
+  // visibleに変更があったときだけ実行
+  React.useEffect(() => {
+    console.log("visibleが変更されました:", visible);
+  }, [visible]); // visibleが変更されるたびに実行
 
   return (
     <>
@@ -138,6 +147,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
           handleAddCondition={handleAddCondition}
           handleSubCondition={handleSubCondition}
           handleResetConditions={handleResetConditions}
+          handleVisibleToFalse={handleVisibleToFalse}
         ></SearchModal>
       )}
     </>
