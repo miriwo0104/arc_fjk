@@ -31,7 +31,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
     setNumber(2);
   };
 
-  // 条件の追加
+  // 検索条件の追加
   const handleAddCondition = (type: keyof Condition, value: string|string[]) => {
     setSelectedConditions((prevConditions) => {
       const newValue = Array.isArray(value) ? value : [value];
@@ -43,7 +43,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
   });
   };
 
-  // 条件の削除
+  // 検索条件の削除
   const handleSubCondition = (type: keyof Condition, value: string|string[]) => {
     setSelectedConditions((prevConditions) => {
       const newValues = Array.isArray(value) ? value : [value];
@@ -54,7 +54,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
     });
   };
 
-  // 条件のリセット
+  // 検索条件のリセット
   const handleResetConditions = () => {
     setSelectedConditions(initialState);
   };
