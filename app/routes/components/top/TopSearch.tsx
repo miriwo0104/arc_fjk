@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import TopSearchButton from "./TopSearchButton";
 import MediumButton from "../MediumButton";
 import LabelDeletable from "../LabelDeletable";
@@ -15,6 +16,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
   const [visible, setVisible] = React.useState(false);
   const [number, setNumber] = React.useState(0);
   const [selectedConditions, setSelectedConditions] = React.useState<Condition>(initialState);
+  const navigate = useNavigate(); // useNavigate フックを使用
 
   const stateToggle0 = () => {
     setVisible(!visible);
@@ -61,6 +63,11 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
   // 検索条件のリセット
   const handleResetConditions = () => {
     setSelectedConditions(initialState);
+  };
+
+  const handleSearchClick = () => {
+    console.log('hogehoge')
+    navigate('/list'); // /list への遷移
   };
 
   // TODO: 下記はpreviewマージ前に削除
@@ -131,7 +138,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
               </dd>
             </dl>
             <div className="mt-4 text-center max-w-[280px] mx-auto [&_button]:w-full">
-              <MediumButton text="この条件で検索する"></MediumButton>
+              <MediumButton text="この条件で検索する" handler={handleSearchClick}></MediumButton>
             </div>
           </div>
         </div>
