@@ -66,7 +66,6 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
   };
 
   const handleSearchClick = () => {
-    console.log('hogehoge')
     navigate('/list'); // /list への遷移
   };
 
