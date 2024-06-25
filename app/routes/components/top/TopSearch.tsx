@@ -139,18 +139,28 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
                 選択した条件
               </dt>
               <dd className="[&>div]:m-2 md:[&>div]:m-1">
-                <LabelDeletable
-                  text="ラーメン/つけ麺"
-                  labelColor="secondary"
-                ></LabelDeletable>
-                <LabelDeletable
-                  text="店長候補"
-                  labelColor="primary"
-                ></LabelDeletable>
-                <LabelDeletable
-                  text="東京都全域"
-                  labelColor="tertiary"
-                ></LabelDeletable>
+                {Object.keys(selectedConditions).map((key) => {
+                  const labelColor = key === 'occupationTypeIds' ? 'primary' :
+                                     key === 'serviceTypeIds' ? 'secondary' :
+                                     key === 'searchAreaIds' ? 'tertiary' : 'default';
+                  return selectedConditions[key as keyof Condition].map((id) => {
+                    let text = id;
+                    if (key === 'occupationTypeIds') {
+                      text = masters.occupationTypes.find((item) => item.id === id)?.name || id;
+                    } else if (key === 'serviceTypeIds') {
+                      text = masters.serviceTypes.find((item) => item.id === id)?.name || id;
+                    } else if (key === 'searchAreaIds') {
+                      text = masters.searchAreas.find((item) => item.id === id)?.name || id;
+                    }
+                    return (
+                      <LabelDeletable
+                        key={id}
+                        text={text}
+                        labelColor={labelColor}
+                      />
+                    );
+                  });
+                })}
               </dd>
             </dl>
             <div className="mt-4 text-center max-w-[280px] mx-auto [&_button]:w-full">
