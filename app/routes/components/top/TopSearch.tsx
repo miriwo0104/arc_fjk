@@ -65,8 +65,25 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
     setSelectedConditions(initialState);
   };
 
+  // クエリパラメーターを生成
+  const generateQueryParams = (conditions: Condition) => {
+    const params = new URLSearchParams();
+    Object.keys(conditions).forEach((key) => {
+      const value = conditions[key as keyof Condition];
+      if (value.length > 0) {
+        params.append(key, value.join(','));
+      }
+    });
+    return params.toString();
+  };
+
+  // 検索ボタンをクリックしたときの処理
   const handleSearchClick = () => {
-    navigate('/list'); // /list への遷移
+    const queryParams = JSON.stringify(selectedConditions) === JSON.stringify(initialState)
+    ? ''
+    : `?${generateQueryParams(selectedConditions)}`;
+  
+    navigate(`/list${queryParams}`);
   };
 
   // TODO: 下記はpreviewマージ前に削除
