@@ -1,5 +1,5 @@
 import type { MetaFunction } from "@remix-run/cloudflare";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useScrollToAnchor } from "./components/useScrollToAnchor";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -15,6 +15,8 @@ import AboutUs from "./components/top/AboutUs";
 import Recommend from "./components/top/Recommend";
 import Flow from "./components/top/Flow";
 import Contact2 from "./components/top/Contact2";
+import Loading from "./components/Loading";
+import { CSSTransition } from "react-transition-group";
 
 import { loader } from "./loader";
 export { loader };
@@ -39,14 +41,14 @@ export const meta: MetaFunction = () => {
       property: "og:type",
       content: "website",
     },
-    // {
-    //   property: "og:image",
-    //   content: "/ogimage.png"
-    // },
-    // {
-    //   property: "og:url",
-    //   content: "urlが入る"
-    // },
+    {
+      property: "og:image",
+      content: "/ogimage.png",
+    },
+    {
+      property: "og:url",
+      content: "https://jobsearch.fs-job.net",
+    },
     {
       name: "twitter:card",
       content: "summary_large_image",
@@ -61,6 +63,11 @@ interface SearchArea {
 }
 
 export default function Index() {
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    setLoading(false);
+  }, []);
+
   const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
   useEffect(() => {
     scrollToAnchor();
@@ -88,6 +95,9 @@ export default function Index() {
         <Contact2></Contact2>
       </main>
       <Footer></Footer>
+      <CSSTransition in={loading} timeout={500} unmountOnExit>
+        <Loading></Loading>
+      </CSSTransition>
     </div>
   );
 }

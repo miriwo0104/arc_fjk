@@ -7,12 +7,12 @@ type Props = {
 
 const DetailSubHeading: React.FC<Props> = (props) => {
   return (
-    <h3
+    <h4
       id={props.id}
-      className="my-6 border-l-4 border-black pl-2 text-xl font-bold scroll-mt-20"
+      className="mt-14 mb-2 border-l-4 border-primary pl-4 text-xl leading-normal font-bold scroll-mt-[88px] md:scroll-mt-[112px] md:mt-20 md:mb-4 md:text-2xl md:leading-normal first:mt-0"
     >
       {props.text}
-    </h3>
+    </h4>
   );
 };
 

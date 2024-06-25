@@ -27,7 +27,7 @@ export default {
         gray: "#7B7B7B",
         "gray-hover": "#DCDCDC",
         "gray-light": "#F7F7F7",
-        "brown": "#975200",
+        brown: "#975200",
         muted: "#CCC7C1",
         "muted-dark": "#bbbbbb",
       },

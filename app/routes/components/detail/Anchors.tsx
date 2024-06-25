@@ -3,8 +3,14 @@
 }
 const Pagination = () => {
   return (
-    <nav className="hidden md:block sticky top-0" aria-label="ページ内リンク">
-      <ul>
+    <nav
+      className="hidden md:block sticky top-[88px] md:top-[112px]"
+      aria-label="ページ内リンク"
+    >
+      <ul
+        id="tocList"
+        className="font-bold [&_li_a]:mb-2 [&>li]:mb-4 [&>li]:text-lg [&>li]:leading-[1.8] [&>li>a]:text-default [&_li_a:hover]:text-primary [&>li_li]:text-[15px] [&>li_li>a]:text-gray"
+      >
         <li>
           <a href="#sect-profile">会社概要</a>
           <ul>
