@@ -1,20 +1,20 @@
 import React from "react";
-import type {
-
-  Condition,
-} from "~/types";
+import type { Condition } from "~/types";
 
 type Props = {
   text: string;
-  labelColor: string /* primaryが職種、secondaryが業態、tertiaryがエリア */;
+  labelColor: string; /* primaryが職種、secondaryが業態、tertiaryがエリア */
   handleAddCondition: (type: keyof Condition, value: string|string[]) => void;
   handleSubCondition: (type: keyof Condition, value: string|string[]) => void;
   type: keyof Condition;
   value: string|string[];
+  selectedConditions: Condition; // 追加
 };
 
 const LabelSelectable: React.FC<Props> = (props) => {
-  const [selected, setSelected] = React.useState(false);
+  const isSelected = props.selectedConditions[props.type].includes(props.value as string);
+  const [selected, setSelected] = React.useState(isSelected);
+
   const stateToggle = () => {
     const newSelected = !selected;
     setSelected(newSelected);
@@ -24,6 +24,11 @@ const LabelSelectable: React.FC<Props> = (props) => {
       props.handleSubCondition(props.type, props.value);
     }
   };
+
+  React.useEffect(() => {
+    setSelected(isSelected);
+  }, [props.selectedConditions, isSelected]);
+
   return (
     <div
       onClick={stateToggle}

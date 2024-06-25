@@ -26,6 +26,7 @@ type Props = {
   handleSubCondition: (type: keyof Condition, value: string|string[]) => void;
   handleResetConditions: () => void;
   handleVisibleToFalse: () => void;
+  selectedConditions: Condition;
 };
 
 const SearchModal: React.FC<Props> = (props) => {
@@ -34,6 +35,7 @@ const SearchModal: React.FC<Props> = (props) => {
   const handleSubCondition = props.handleSubCondition;
   const handleResetConditions = props.handleResetConditions;
   const handleVisibleToFalse = props.handleVisibleToFalse;
+  const selectedConditions = props.selectedConditions;
 
   const masters = props.masters;
   const searchAreaCategories = masters.searchAreaCategories.reduce((acc: SearchAreaCategories, category: SearchAreaCategory) => {
@@ -187,6 +189,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={serviceTypesForJapaneseCuisine.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForJapaneseCuisine.map((type) => (
                       <LabelSelectable
@@ -197,6 +200,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -211,6 +215,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={serviceTypesForWesternCuisine.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForWesternCuisine.map((type) => (
                       <LabelSelectable
@@ -221,6 +226,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -235,6 +241,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={serviceTypesForChineseCuisine.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForChineseCuisine.map((type) => (
                       <LabelSelectable
@@ -245,6 +252,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -259,6 +267,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={serviceTypesForGrilledFriedHotpot.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForGrilledFriedHotpot.map((type) => (
                       <LabelSelectable
@@ -269,6 +278,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -283,6 +293,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={serviceTypesForAlcoholicBeverages.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForAlcoholicBeverages.map((type) => (
                       <LabelSelectable
@@ -293,6 +304,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -307,6 +319,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={serviceTypesForSnacks.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForSnacks.map((type) => (
                       <LabelSelectable
@@ -317,6 +330,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -331,6 +345,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={serviceTypesForEthnicCuisine.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForEthnicCuisine.map((type) => (
                       <LabelSelectable
@@ -341,6 +356,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -355,6 +371,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={serviceTypesForNoodlesBowlsFastFood.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForNoodlesBowlsFastFood.map((type) => (
                       <LabelSelectable
@@ -365,6 +382,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -379,6 +397,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={serviceTypesForFacilities.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForFacilities.map((type) => (
                       <LabelSelectable
@@ -389,6 +408,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -403,6 +423,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={serviceTypesForFoodManufacturingSales.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForFoodManufacturingSales.map((type) => (
                       <LabelSelectable
@@ -413,6 +434,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -427,6 +449,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={serviceTypesForAmusement.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForAmusement.map((type) => (
                       <LabelSelectable
@@ -437,6 +460,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -451,6 +475,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={serviceTypesForServiceTypeCategoryOther.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForServiceTypeCategoryOther.map((type) => (
                       <LabelSelectable
@@ -461,6 +486,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="serviceTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -479,6 +505,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={occupationTypesForStoreOperationsCustomerService.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForStoreOperationsCustomerService.map((type) => (
                       <LabelSelectable
@@ -489,6 +516,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -503,6 +531,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={occupationTypesForStoreOperationsCooking.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForStoreOperationsCooking.map((type) => (
                       <LabelSelectable
@@ -513,6 +542,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -527,6 +557,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={occupationTypesForStoreOperationsSpecialist.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForStoreOperationsSpecialist.map((type) => (
                       <LabelSelectable
@@ -537,6 +568,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -551,6 +583,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={occupationTypesForStoreOperationsOther.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForStoreOperationsOther.map((type) => (
                       <LabelSelectable
@@ -561,6 +594,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -575,6 +609,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={occupationTypesForFactoryCentralKitchen.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForFactoryCentralKitchen.map((type) => (
                       <LabelSelectable
@@ -585,6 +620,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -599,6 +635,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={occupationTypesForHeadquartersOperationsManagement.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForHeadquartersOperationsManagement.map((type) => (
                       <LabelSelectable
@@ -609,6 +646,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -623,6 +661,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={occupationTypesForHeadquartersDevelopment.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForHeadquartersDevelopment.map((type) => (
                       <LabelSelectable
@@ -633,6 +672,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -647,6 +687,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={occupationTypesForHeadquartersFoodProductManagement.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForHeadquartersFoodProductManagement.map((type) => (
                       <LabelSelectable
@@ -657,6 +698,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -671,6 +713,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={occupationTypesForHeadquartersTechnicalSpecialist.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForHeadquartersTechnicalSpecialist.map((type) => (
                       <LabelSelectable
@@ -681,6 +724,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -695,6 +739,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={occupationTypesForHeadquartersAdministrationBackOffice.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForHeadquartersAdministrationBackOffice.map((type) => (
                       <LabelSelectable
@@ -705,6 +750,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -719,6 +765,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={occupationTypesForExecutiveManagementSalesManagement.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForExecutiveManagementSalesManagement.map((type) => (
                       <LabelSelectable
@@ -729,6 +776,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="occupationTypeIds"
                         value={type.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -747,6 +795,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="searchAreaIds"
                         value={searchAreasForTokyo.map((area) => area.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {searchAreasForTokyo.map((area) => (
                       <LabelSelectable
@@ -757,6 +806,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="searchAreaIds"
                         value={area.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -773,6 +823,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="searchAreaIds"
                         value={area.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -789,6 +840,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="searchAreaIds"
                         value={area.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
@@ -805,6 +857,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         handleSubCondition={handleSubCondition}
                         type="searchAreaIds"
                         value={area.id}
+                        selectedConditions={selectedConditions}
                       ></LabelSelectable>
                     ))}
                   </dd>
