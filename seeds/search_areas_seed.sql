@@ -22,7 +22,7 @@ INSERT INTO "search_areas" ("name", "search_area_category_id") VALUES ("練馬�
 INSERT INTO "search_areas" ("name", "search_area_category_id") VALUES ("足立区", 1);
 INSERT INTO "search_areas" ("name", "search_area_category_id") VALUES ("葛飾区", 1);
 INSERT INTO "search_areas" ("name", "search_area_category_id") VALUES ("江戸川区", 1);
-INSERT INTO "search_areas" ("name", "search_area_category_id") VALUES ("その他東京都", 1);
+INSERT INTO "search_areas" ("name", "search_area_category_id") VALUES ("その他の東京エリア", 1);
 INSERT INTO "search_areas" ("name", "search_area_category_id") VALUES ("神奈川県", 2);
 INSERT INTO "search_areas" ("name", "search_area_category_id") VALUES ("埼玉県", 2);
 INSERT INTO "search_areas" ("name", "search_area_category_id") VALUES ("千葉県", 2);
