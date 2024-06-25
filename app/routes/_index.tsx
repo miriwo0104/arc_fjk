@@ -1,4 +1,4 @@
-import type { MetaFunction } from "@remix-run/cloudflare";
+import type { MetaFunction, LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { useState, useEffect } from "react";
 import { useScrollToAnchor } from "./components/useScrollToAnchor";
 import Header from "./components/Header";
@@ -18,8 +18,6 @@ import Contact2 from "./components/top/Contact2";
 import Loading from "./components/Loading";
 import { CSSTransition } from "react-transition-group";
 
-import { loader } from "./loaders/search-areas-loader";
-export { loader };
 import { useLoaderData } from "@remix-run/react";
 
 export const meta: MetaFunction = () => {
@@ -56,10 +54,40 @@ export const meta: MetaFunction = () => {
   ];
 };
 
+export const loader = async ({ context }: LoaderFunctionArgs) => {
+  try {
+    const searchAreas = await context.db.search_areas.findMany();
+    const serviceTypes = await context.db.service_types.findMany();
+    const occupationTypes = await context.db.occupation_types.findMany();
+    return { searchAreas, serviceTypes, occupationTypes };
+  } catch (error) {
+    console.error("Failed to load search_areas:", error);
+    throw new Response("Internal Server Error", { status: 500 });
+  }
+}
+
 interface SearchArea {
   id: string;
   name: string;
   search_area_category_id: string;
+}
+
+interface ServiceType {
+  id: string;
+  name: string;
+  service_type_category_id: string;
+}
+
+interface OccupationType {
+  id: string;
+  name: string;
+  occupation_type_category_id: string;
+}
+
+interface Masters {
+  searchAreas: SearchArea[];
+  serviceTypes: ServiceType[];
+  occupationTypes: OccupationType[];
 }
 
 export default function Index() {
@@ -73,9 +101,9 @@ export default function Index() {
     scrollToAnchor();
   }, [scrollToAnchor]);
 
-  const searchAreas = useLoaderData<SearchArea[]>();
+  const masters = useLoaderData<Masters>();
 
-  console.log(searchAreas);
+  console.log(masters);
 
   return (
     <div>
