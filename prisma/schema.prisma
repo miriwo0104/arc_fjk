@@ -24,6 +24,7 @@ model search_area_categories {
 model search_areas {
   id Int @id @default(autoincrement())
   name String
+  display_order Int
   search_area_category_id Int
   search_area_categories search_area_categories @relation(fields: [search_area_category_id], references: [id])
   jobs jobs[]
@@ -39,6 +40,8 @@ model service_type_categories {
 model service_types {
   id Int @id @default(autoincrement())
   name String
+  display_order Int
+  is_searchable Int
   service_type_category_id Int
   service_type_categories service_type_categories @relation(fields: [service_type_category_id], references: [id])
   job_service_types job_service_types[]
@@ -54,6 +57,7 @@ model occupation_type_categories {
 model occupation_types {
   id Int @id @default(autoincrement())
   name String
+  display_order Int
   occupation_type_category_id Int
   occupation_type_categories occupation_type_categories @relation(fields: [occupation_type_category_id], references: [id])
   jobs jobs[]
