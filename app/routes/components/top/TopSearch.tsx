@@ -157,6 +157,9 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
                         key={id}
                         text={text}
                         labelColor={labelColor}
+                        handleSubCondition={handleSubCondition}
+                        type={key as keyof Condition}
+                        value={id}
                       />
                     );
                   });
