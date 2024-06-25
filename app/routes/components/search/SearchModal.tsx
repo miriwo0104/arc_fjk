@@ -800,7 +800,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       <LabelSelectable
                         key={area.id}
                         text={area.name}
-                        labelColor="terrestrial"
+                        labelColor="tertiary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
                         type="searchAreaIds"
