@@ -27,10 +27,10 @@ export const meta: MetaFunction = () => {
       property: "og:type",
       content: "article",
     },
-    // {
-    //   property: "og:image",
-    //   content: "/ogimage.png"
-    // },
+    {
+      property: "og:image",
+      content: "/ogimage.png",
+    },
     // {
     //   property: "og:url",
     //   content: "urlが入る"
