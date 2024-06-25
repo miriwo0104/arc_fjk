@@ -37,10 +37,10 @@ export const meta: MetaFunction = () => {
       property: "og:image",
       content: "/ogimage.png",
     },
-    // {
-    //   property: "og:url",
-    //   content: "urlが入る"
-    // },
+    {
+      property: "og:url",
+      content: "https://jobsearch.fs-job.net",
+    },
     {
       name: "twitter:card",
       content: "summary_large_image",
