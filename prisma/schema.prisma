@@ -42,7 +42,6 @@ model service_types {
   name String
   key String
   display_order Int
-  is_searchable Int
   service_type_category_id Int
   service_type_categories service_type_categories @relation(fields: [service_type_category_id], references: [id])
   job_service_types job_service_types[]
