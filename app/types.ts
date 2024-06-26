@@ -56,7 +56,7 @@ export interface Masters {
 }
 
 export interface Condition {
-  occupationTypeIds: string[];
-  searchAreaIds: string[];
-  serviceTypeIds: string[];
+  occupation_type_ids: string[];
+  search_area_ids: string[];
+  service_type_ids: string[];
 }

@@ -7,9 +7,9 @@ import SearchModal from "../search/SearchModal";
 import type { Masters, Condition } from "~/types";
 
 const initialState: Condition = {
-  occupationTypeIds: [],
-  searchAreaIds: [],
-  serviceTypeIds: [],
+  occupation_type_ids: [],
+  search_area_ids: [],
+  service_type_ids: [],
 };
 
 const TopSearch = ({ masters }: { masters: Masters }) => {
@@ -129,16 +129,16 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
                 </dt>
                 <dd className="[&>div]:m-2 md:[&>div]:m-1">
                   {Object.keys(selectedConditions).map((key) => {
-                    const labelColor = key === 'occupationTypeIds' ? 'primary' :
-                                       key === 'serviceTypeIds' ? 'secondary' :
-                                       key === 'searchAreaIds' ? 'tertiary' : 'default';
+                    const labelColor = key === 'occupation_type_ids' ? 'primary' :
+                                       key === 'service_type_ids' ? 'secondary' :
+                                       key === 'search_area_ids' ? 'tertiary' : 'default';
                     return selectedConditions[key as keyof Condition].map((id) => {
                       let text = id;
-                      if (key === 'occupationTypeIds') {
+                      if (key === 'occupation_type_ids') {
                         text = masters.occupationTypes.find((item) => item.id === id)?.name || id;
-                      } else if (key === 'serviceTypeIds') {
+                      } else if (key === 'service_type_ids') {
                         text = masters.serviceTypes.find((item) => item.id === id)?.name || id;
-                      } else if (key === 'searchAreaIds') {
+                      } else if (key === 'search_area_ids') {
                         text = masters.searchAreas.find((item) => item.id === id)?.name || id;
                       }
                       return (

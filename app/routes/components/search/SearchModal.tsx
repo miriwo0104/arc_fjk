@@ -187,7 +187,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={serviceTypesForJapaneseCuisine.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -198,7 +198,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -213,7 +213,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={serviceTypesForWesternCuisine.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -224,7 +224,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -239,7 +239,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={serviceTypesForChineseCuisine.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -250,7 +250,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -265,7 +265,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={serviceTypesForGrilledFriedHotpot.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -276,7 +276,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -291,7 +291,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={serviceTypesForAlcoholicBeverages.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -302,7 +302,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -317,7 +317,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={serviceTypesForSnacks.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -328,7 +328,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -343,7 +343,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={serviceTypesForEthnicCuisine.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -354,7 +354,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -369,7 +369,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={serviceTypesForNoodlesBowlsFastFood.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -380,7 +380,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -395,7 +395,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={serviceTypesForFacilities.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -406,7 +406,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -421,7 +421,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={serviceTypesForFoodManufacturingSales.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -432,7 +432,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -447,7 +447,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={serviceTypesForAmusement.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -458,7 +458,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -473,7 +473,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={serviceTypesForServiceTypeCategoryOther.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -484,7 +484,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="secondary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="serviceTypeIds"
+                        type="service_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -503,7 +503,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={occupationTypesForStoreOperationsCustomerService.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -514,7 +514,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -529,7 +529,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={occupationTypesForStoreOperationsCooking.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -540,7 +540,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -555,7 +555,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={occupationTypesForStoreOperationsSpecialist.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -566,7 +566,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -581,7 +581,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={occupationTypesForStoreOperationsOther.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -592,7 +592,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -607,7 +607,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={occupationTypesForFactoryCentralKitchen.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -618,7 +618,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -633,7 +633,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={occupationTypesForHeadquartersOperationsManagement.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -644,7 +644,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -659,7 +659,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={occupationTypesForHeadquartersDevelopment.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -670,7 +670,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -685,7 +685,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={occupationTypesForHeadquartersFoodProductManagement.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -696,7 +696,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -711,7 +711,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={occupationTypesForHeadquartersTechnicalSpecialist.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -722,7 +722,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -737,7 +737,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={occupationTypesForHeadquartersAdministrationBackOffice.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -748,7 +748,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -763,7 +763,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={occupationTypesForExecutiveManagementSalesManagement.map((type) => type.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -774,7 +774,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="primary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="occupationTypeIds"
+                        type="occupation_type_ids"
                         value={type.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -793,7 +793,7 @@ const SearchModal: React.FC<Props> = (props) => {
                       labelColor="tertiary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="searchAreaIds"
+                        type="search_area_ids"
                         value={searchAreasForTokyo.map((area) => area.id)}
                         selectedConditions={selectedConditions}
                     ></LabelSelectable>
@@ -804,7 +804,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="tertiary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="searchAreaIds"
+                        type="search_area_ids"
                         value={area.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -821,7 +821,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="tertiary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="searchAreaIds"
+                        type="search_area_ids"
                         value={area.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -838,7 +838,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="tertiary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="searchAreaIds"
+                        type="search_area_ids"
                         value={area.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
@@ -855,7 +855,7 @@ const SearchModal: React.FC<Props> = (props) => {
                         labelColor="tertiary"
                         handleAddCondition={handleAddCondition}
                         handleSubCondition={handleSubCondition}
-                        type="searchAreaIds"
+                        type="search_area_ids"
                         value={area.id}
                         selectedConditions={selectedConditions}
                       ></LabelSelectable>
