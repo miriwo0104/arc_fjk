@@ -16,12 +16,12 @@ CREATE TABLE "jobs" (
     "salary_min" INTEGER NOT NULL,
     "salary_max" INTEGER NOT NULL,
     "salary_display_type" INTEGER NOT NULL,
-    "location_pref_id" INTEGER NOT NULL,
+    "prefectures_id" INTEGER NOT NULL,
     "location_city" TEXT NOT NULL,
     "location_area_id" INTEGER NOT NULL,
     "job_description" TEXT NOT NULL,
     "holiday_schedule" TEXT NOT NULL,
     "created_at" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT "jobs_occupation_type_id_fkey" FOREIGN KEY ("occupation_type_id") REFERENCES "occupation_types" ("id") ON DELETE RESTRICT ON UPDATE CASCADE,
-    CONSTRAINT "jobs_location_pref_id_fkey" FOREIGN KEY ("location_pref_id") REFERENCES "prefectures" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
+    CONSTRAINT "jobs_prefectures_id_fkey" FOREIGN KEY ("prefectures_id") REFERENCES "prefectures" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
 );
