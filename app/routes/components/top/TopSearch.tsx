@@ -86,18 +86,6 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
     navigate(`/list${queryParams}`);
   };
 
-  // TODO: 下記はpreviewマージ前に削除
-  // selectedConditionsに変更があったときだけ実行
-  React.useEffect(() => {
-    console.log("selectedConditionsが変更されました:", selectedConditions.occupationTypeIds, selectedConditions.searchAreaIds, selectedConditions.serviceTypeIds);
-  }, [selectedConditions]); // selectedConditionsが変更されるたびに実行
-
-  // TODO: 下記はpreviewマージ前に削除
-  // visibleに変更があったときだけ実行
-  React.useEffect(() => {
-    console.log("visibleが変更されました:", visible);
-  }, [visible]); // visibleが変更されるたびに実行
-
   return (
     <>
       <section className="relative z-10 -mt-4 mb-16 px-4 drop-shadow-lg md:mt-[-68px] md:mb-18 md:px-7">
@@ -134,38 +122,40 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
                 handler={stateToggle2}
               ></TopSearchButton>
             </div>
-            <dl className="mt-4 pt-4 px-2 pb-2 text-center rounded-lg bg-white shadow-[2px_2px_6px_0_rgba(51,51,51,0.25)] md:pt-2 md:pb-3">
-              <dt className="mb-2 font-bold text-base text-primary leading-[1.8] md:mb-1 md:text-lg md:leading-[1.8]">
-                選択した条件
-              </dt>
-              <dd className="[&>div]:m-2 md:[&>div]:m-1">
-                {Object.keys(selectedConditions).map((key) => {
-                  const labelColor = key === 'occupationTypeIds' ? 'primary' :
-                                     key === 'serviceTypeIds' ? 'secondary' :
-                                     key === 'searchAreaIds' ? 'tertiary' : 'default';
-                  return selectedConditions[key as keyof Condition].map((id) => {
-                    let text = id;
-                    if (key === 'occupationTypeIds') {
-                      text = masters.occupationTypes.find((item) => item.id === id)?.name || id;
-                    } else if (key === 'serviceTypeIds') {
-                      text = masters.serviceTypes.find((item) => item.id === id)?.name || id;
-                    } else if (key === 'searchAreaIds') {
-                      text = masters.searchAreas.find((item) => item.id === id)?.name || id;
-                    }
-                    return (
-                      <LabelDeletable
-                        key={id}
-                        text={text}
-                        labelColor={labelColor}
-                        handleSubCondition={handleSubCondition}
-                        type={key as keyof Condition}
-                        value={id}
-                      />
-                    );
-                  });
-                })}
-              </dd>
-            </dl>
+            {Object.keys(selectedConditions).some(key => selectedConditions[key as keyof Condition].length > 0) && (
+              <dl className="mt-4 pt-4 px-2 pb-2 text-center rounded-lg bg-white shadow-[2px_2px_6px_0_rgba(51,51,51,0.25)] md:pt-2 md:pb-3">
+                <dt className="mb-2 font-bold text-base text-primary leading-[1.8] md:mb-1 md:text-lg md:leading-[1.8]">
+                  選択した条件
+                </dt>
+                <dd className="[&>div]:m-2 md:[&>div]:m-1">
+                  {Object.keys(selectedConditions).map((key) => {
+                    const labelColor = key === 'occupationTypeIds' ? 'primary' :
+                                       key === 'serviceTypeIds' ? 'secondary' :
+                                       key === 'searchAreaIds' ? 'tertiary' : 'default';
+                    return selectedConditions[key as keyof Condition].map((id) => {
+                      let text = id;
+                      if (key === 'occupationTypeIds') {
+                        text = masters.occupationTypes.find((item) => item.id === id)?.name || id;
+                      } else if (key === 'serviceTypeIds') {
+                        text = masters.serviceTypes.find((item) => item.id === id)?.name || id;
+                      } else if (key === 'searchAreaIds') {
+                        text = masters.searchAreas.find((item) => item.id === id)?.name || id;
+                      }
+                      return (
+                        <LabelDeletable
+                          key={id}
+                          text={text}
+                          labelColor={labelColor}
+                          handleSubCondition={handleSubCondition}
+                          type={key as keyof Condition}
+                          value={id}
+                        />
+                      );
+                    });
+                  })}
+                </dd>
+              </dl>
+            )}
             <div className="mt-4 text-center max-w-[280px] mx-auto [&_button]:w-full">
               <MediumButton text="この条件で検索する" handler={handleSearchClick}></MediumButton>
             </div>
