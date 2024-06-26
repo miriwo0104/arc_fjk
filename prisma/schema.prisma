@@ -55,6 +55,13 @@ model occupation_types {
   name String
   occupation_type_category_id Int
   occupation_type_categories occupation_type_categories @relation(fields: [occupation_type_category_id], references: [id])
+  jobs jobs[]
+}
+
+model prefectures {
+    id Int @id
+    name String
+    jobs jobs[]
 }
 
 model jobs {
@@ -81,6 +88,8 @@ model jobs {
   holiday_schedule String
   created_at DateTime @default(now())
   job_service_types job_service_types[]
+  occupation_types occupation_types @relation(fields: [occupation_type_id], references: [id])
+  prefectures prefectures @relation(fields: [location_pref_id], references: [id])
 }
 
 model job_service_types {
