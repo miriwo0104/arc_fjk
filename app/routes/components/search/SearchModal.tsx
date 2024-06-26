@@ -22,8 +22,8 @@ type Props = {
   setVisible: Dispatch<React.SetStateAction<boolean>>;
   activeTab: number;
   masters: Masters;
-  handleAddCondition: (type: keyof Condition, value: string|string[]) => void;
-  handleSubCondition: (type: keyof Condition, value: string|string[]) => void;
+  handleAddCondition: (type: keyof Condition, value: string | string[]) => void;
+  handleSubCondition: (type: keyof Condition, value: string | string[]) => void;
   handleResetConditions: () => void;
   handleVisibleToFalse: () => void;
   selectedConditions: Condition;
@@ -38,58 +38,176 @@ const SearchModal: React.FC<Props> = (props) => {
   const selectedConditions = props.selectedConditions;
 
   const masters = props.masters;
-  const searchAreaCategories = masters.searchAreaCategories.reduce((acc: SearchAreaCategories, category: SearchAreaCategory) => {
-    acc[category.key] = category;
-    return acc;
-  }, {});
+  const searchAreaCategories = masters.searchAreaCategories.reduce(
+    (acc: SearchAreaCategories, category: SearchAreaCategory) => {
+      acc[category.key] = category;
+      return acc;
+    },
+    {}
+  );
   const searchAreas = masters.searchAreas;
-  const searchAreasForTokyo = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['tokyo']['id']);
-  const searchAreasForKanto = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['kanto']['id']);
-  const searchAreasForKansai = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['kansai']['id']);
-  const searchAreasForSearchAreaCategoryOther = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['search-area-category-other']['id']);
+  const searchAreasForTokyo = searchAreas.filter(
+    (area: SearchArea) =>
+      area.search_area_category_id === searchAreaCategories["tokyo"]["id"]
+  );
+  const searchAreasForKanto = searchAreas.filter(
+    (area: SearchArea) =>
+      area.search_area_category_id === searchAreaCategories["kanto"]["id"]
+  );
+  const searchAreasForKansai = searchAreas.filter(
+    (area: SearchArea) =>
+      area.search_area_category_id === searchAreaCategories["kansai"]["id"]
+  );
+  const searchAreasForSearchAreaCategoryOther = searchAreas.filter(
+    (area: SearchArea) =>
+      area.search_area_category_id ===
+      searchAreaCategories["search-area-category-other"]["id"]
+  );
 
-  const serviceTypeCategories = masters.serviceTypeCategories.reduce((acc: ServiceTypeCategories, category: ServiceTypeCategory) => {
-    acc[category.key] = category;
-    return acc;
-  }, {});
+  const serviceTypeCategories = masters.serviceTypeCategories.reduce(
+    (acc: ServiceTypeCategories, category: ServiceTypeCategory) => {
+      acc[category.key] = category;
+      return acc;
+    },
+    {}
+  );
   const serviceTypes = masters.serviceTypes;
-  const serviceTypesForJapaneseCuisine = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['japanese-cuisine']['id']);
-  const serviceTypesForWesternCuisine = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['western-cuisine']['id']);
-  const serviceTypesForChineseCuisine = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['chinese-cuisine']['id']);
-  const serviceTypesForGrilledFriedHotpot = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['grilled-fried-hotpot']['id']);
-  const serviceTypesForAlcoholicBeverages = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['alcoholic-beverages']['id']);
-  const serviceTypesForSnacks = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['snacks']['id']);
-  const serviceTypesForEthnicCuisine = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['ethnic-cuisine']['id']);
-  const serviceTypesForNoodlesBowlsFastFood = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['noodles-bowls-fast-food']['id']);
-  const serviceTypesForFacilities = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['facilities']['id']);
-  const serviceTypesForFoodManufacturingSales = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['food-manufacturing-sales']['id']);
-  const serviceTypesForAmusement = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['amusement']['id']);
-  const serviceTypesForServiceTypeCategoryOther = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['service-type-category-other']['id']);
+  const serviceTypesForJapaneseCuisine = serviceTypes.filter(
+    (type: ServiceType) =>
+      type.service_type_category_id ===
+      serviceTypeCategories["japanese-cuisine"]["id"]
+  );
+  const serviceTypesForWesternCuisine = serviceTypes.filter(
+    (type: ServiceType) =>
+      type.service_type_category_id ===
+      serviceTypeCategories["western-cuisine"]["id"]
+  );
+  const serviceTypesForChineseCuisine = serviceTypes.filter(
+    (type: ServiceType) =>
+      type.service_type_category_id ===
+      serviceTypeCategories["chinese-cuisine"]["id"]
+  );
+  const serviceTypesForGrilledFriedHotpot = serviceTypes.filter(
+    (type: ServiceType) =>
+      type.service_type_category_id ===
+      serviceTypeCategories["grilled-fried-hotpot"]["id"]
+  );
+  const serviceTypesForAlcoholicBeverages = serviceTypes.filter(
+    (type: ServiceType) =>
+      type.service_type_category_id ===
+      serviceTypeCategories["alcoholic-beverages"]["id"]
+  );
+  const serviceTypesForSnacks = serviceTypes.filter(
+    (type: ServiceType) =>
+      type.service_type_category_id === serviceTypeCategories["snacks"]["id"]
+  );
+  const serviceTypesForEthnicCuisine = serviceTypes.filter(
+    (type: ServiceType) =>
+      type.service_type_category_id ===
+      serviceTypeCategories["ethnic-cuisine"]["id"]
+  );
+  const serviceTypesForNoodlesBowlsFastFood = serviceTypes.filter(
+    (type: ServiceType) =>
+      type.service_type_category_id ===
+      serviceTypeCategories["noodles-bowls-fast-food"]["id"]
+  );
+  const serviceTypesForFacilities = serviceTypes.filter(
+    (type: ServiceType) =>
+      type.service_type_category_id ===
+      serviceTypeCategories["facilities"]["id"]
+  );
+  const serviceTypesForFoodManufacturingSales = serviceTypes.filter(
+    (type: ServiceType) =>
+      type.service_type_category_id ===
+      serviceTypeCategories["food-manufacturing-sales"]["id"]
+  );
+  const serviceTypesForAmusement = serviceTypes.filter(
+    (type: ServiceType) =>
+      type.service_type_category_id === serviceTypeCategories["amusement"]["id"]
+  );
+  const serviceTypesForServiceTypeCategoryOther = serviceTypes.filter(
+    (type: ServiceType) =>
+      type.service_type_category_id ===
+      serviceTypeCategories["service-type-category-other"]["id"]
+  );
 
-  const occupationTypeCategories = masters.occupationTypeCategories.reduce((acc: OccupationTypeCategories, category: OccupationTypeCategory) => {
-    acc[category.key] = category;
-    return acc;
-  }, {});
+  const occupationTypeCategories = masters.occupationTypeCategories.reduce(
+    (acc: OccupationTypeCategories, category: OccupationTypeCategory) => {
+      acc[category.key] = category;
+      return acc;
+    },
+    {}
+  );
   const occupationTypes = masters.occupationTypes;
-  const occupationTypesForStoreOperationsCustomerService = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['store-operations-customer-service']['id']);
-  const occupationTypesForStoreOperationsCooking = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['store-operations-cooking']['id']);
-  const occupationTypesForStoreOperationsSpecialist = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['store-operations-specialist']['id']);
-  const occupationTypesForStoreOperationsOther = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['store-operations-other']['id']);
-  const occupationTypesForFactoryCentralKitchen = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['factory-central-kitchen']['id']);
-  const occupationTypesForHeadquartersOperationsManagement = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-operations-management']['id']);
-  const occupationTypesForHeadquartersDevelopment = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-development']['id']);
-  const occupationTypesForHeadquartersFoodProductManagement = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-food-product-management']['id']);
-  const occupationTypesForHeadquartersTechnicalSpecialist = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-technical-specialist']['id']);
-  const occupationTypesForHeadquartersAdministrationBackOffice = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-administration-back-office']['id']);
-  const occupationTypesForExecutiveManagementSalesManagement = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['executive-management-sales-management']['id']);
+  const occupationTypesForStoreOperationsCustomerService =
+    occupationTypes.filter(
+      (type: OccupationType) =>
+        type.occupation_type_category_id ===
+        occupationTypeCategories["store-operations-customer-service"]["id"]
+    );
+  const occupationTypesForStoreOperationsCooking = occupationTypes.filter(
+    (type: OccupationType) =>
+      type.occupation_type_category_id ===
+      occupationTypeCategories["store-operations-cooking"]["id"]
+  );
+  const occupationTypesForStoreOperationsSpecialist = occupationTypes.filter(
+    (type: OccupationType) =>
+      type.occupation_type_category_id ===
+      occupationTypeCategories["store-operations-specialist"]["id"]
+  );
+  const occupationTypesForStoreOperationsOther = occupationTypes.filter(
+    (type: OccupationType) =>
+      type.occupation_type_category_id ===
+      occupationTypeCategories["store-operations-other"]["id"]
+  );
+  const occupationTypesForFactoryCentralKitchen = occupationTypes.filter(
+    (type: OccupationType) =>
+      type.occupation_type_category_id ===
+      occupationTypeCategories["factory-central-kitchen"]["id"]
+  );
+  const occupationTypesForHeadquartersOperationsManagement =
+    occupationTypes.filter(
+      (type: OccupationType) =>
+        type.occupation_type_category_id ===
+        occupationTypeCategories["headquarters-operations-management"]["id"]
+    );
+  const occupationTypesForHeadquartersDevelopment = occupationTypes.filter(
+    (type: OccupationType) =>
+      type.occupation_type_category_id ===
+      occupationTypeCategories["headquarters-development"]["id"]
+  );
+  const occupationTypesForHeadquartersFoodProductManagement =
+    occupationTypes.filter(
+      (type: OccupationType) =>
+        type.occupation_type_category_id ===
+        occupationTypeCategories["headquarters-food-product-management"]["id"]
+    );
+  const occupationTypesForHeadquartersTechnicalSpecialist =
+    occupationTypes.filter(
+      (type: OccupationType) =>
+        type.occupation_type_category_id ===
+        occupationTypeCategories["headquarters-technical-specialist"]["id"]
+    );
+  const occupationTypesForHeadquartersAdministrationBackOffice =
+    occupationTypes.filter(
+      (type: OccupationType) =>
+        type.occupation_type_category_id ===
+        occupationTypeCategories["headquarters-administration-back-office"][
+          "id"
+        ]
+    );
+  const occupationTypesForExecutiveManagementSalesManagement =
+    occupationTypes.filter(
+      (type: OccupationType) =>
+        type.occupation_type_category_id ===
+        occupationTypeCategories["executive-management-sales-management"]["id"]
+    );
 
   return (
-    <div className="fixed inset-0 overflow-auto z-50 animate-fadeIn">
+    <div className="fixed inset-0 overflow-auto z-50 opacity-0 transition-opacity duration-500 group-[&.entered]:opacity-100">
       <div className="fixed inset-0 bg-black/10"></div>
       <div className="relative bg-white">
-        <button
-          className="fixed top-2 right-2 md:top-4 lg:right-14 z-10"
-        >
+        <button className="fixed top-2 right-2 md:top-4 lg:right-14 z-10">
           <span className="flex items-center justify-center rounded-full bg-primary w-[72px] aspect-square md:w-20">
             <span className="block">
               <svg className="block w-4 h-4 mx-auto fill-white">
@@ -101,7 +219,7 @@ const SearchModal: React.FC<Props> = (props) => {
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
+                  if (e.key === "Enter" || e.key === " ") {
                     handleVisibleToFalse();
                   }
                 }}
@@ -180,16 +298,18 @@ const SearchModal: React.FC<Props> = (props) => {
             <TabPanel>
               <div>
                 <LabelList>
-                  <dt>{ serviceTypeCategories['japanese-cuisine']['name'] }</dt>
+                  <dt>{serviceTypeCategories["japanese-cuisine"]["name"]}</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="service_type_ids"
-                        value={serviceTypesForJapaneseCuisine.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="service_type_ids"
+                      value={serviceTypesForJapaneseCuisine.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForJapaneseCuisine.map((type) => (
                       <LabelSelectable
@@ -206,16 +326,18 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ serviceTypeCategories['western-cuisine']['name'] }</dt>
+                  <dt>{serviceTypeCategories["western-cuisine"]["name"]}</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="service_type_ids"
-                        value={serviceTypesForWesternCuisine.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="service_type_ids"
+                      value={serviceTypesForWesternCuisine.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForWesternCuisine.map((type) => (
                       <LabelSelectable
@@ -232,16 +354,18 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ serviceTypeCategories['chinese-cuisine']['name'] }</dt>
+                  <dt>{serviceTypeCategories["chinese-cuisine"]["name"]}</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="service_type_ids"
-                        value={serviceTypesForChineseCuisine.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="service_type_ids"
+                      value={serviceTypesForChineseCuisine.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForChineseCuisine.map((type) => (
                       <LabelSelectable
@@ -258,16 +382,20 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ serviceTypeCategories['grilled-fried-hotpot']['name'] }</dt>
+                  <dt>
+                    {serviceTypeCategories["grilled-fried-hotpot"]["name"]}
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="service_type_ids"
-                        value={serviceTypesForGrilledFriedHotpot.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="service_type_ids"
+                      value={serviceTypesForGrilledFriedHotpot.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForGrilledFriedHotpot.map((type) => (
                       <LabelSelectable
@@ -284,16 +412,20 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ serviceTypeCategories['alcoholic-beverages']['name'] }</dt>
+                  <dt>
+                    {serviceTypeCategories["alcoholic-beverages"]["name"]}
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="service_type_ids"
-                        value={serviceTypesForAlcoholicBeverages.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="service_type_ids"
+                      value={serviceTypesForAlcoholicBeverages.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForAlcoholicBeverages.map((type) => (
                       <LabelSelectable
@@ -310,16 +442,16 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ serviceTypeCategories['snacks']['name'] }</dt>
+                  <dt>{serviceTypeCategories["snacks"]["name"]}</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="service_type_ids"
-                        value={serviceTypesForSnacks.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="service_type_ids"
+                      value={serviceTypesForSnacks.map((type) => type.id)}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForSnacks.map((type) => (
                       <LabelSelectable
@@ -336,16 +468,18 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ serviceTypeCategories['ethnic-cuisine']['name'] }</dt>
+                  <dt>{serviceTypeCategories["ethnic-cuisine"]["name"]}</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="service_type_ids"
-                        value={serviceTypesForEthnicCuisine.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="service_type_ids"
+                      value={serviceTypesForEthnicCuisine.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForEthnicCuisine.map((type) => (
                       <LabelSelectable
@@ -362,16 +496,20 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ serviceTypeCategories['noodles-bowls-fast-food']['name'] }</dt>
+                  <dt>
+                    {serviceTypeCategories["noodles-bowls-fast-food"]["name"]}
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="service_type_ids"
-                        value={serviceTypesForNoodlesBowlsFastFood.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="service_type_ids"
+                      value={serviceTypesForNoodlesBowlsFastFood.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForNoodlesBowlsFastFood.map((type) => (
                       <LabelSelectable
@@ -388,16 +526,16 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ serviceTypeCategories['facilities']['name'] }</dt>
+                  <dt>{serviceTypeCategories["facilities"]["name"]}</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="service_type_ids"
-                        value={serviceTypesForFacilities.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="service_type_ids"
+                      value={serviceTypesForFacilities.map((type) => type.id)}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForFacilities.map((type) => (
                       <LabelSelectable
@@ -414,16 +552,20 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ serviceTypeCategories['food-manufacturing-sales']['name'] }</dt>
+                  <dt>
+                    {serviceTypeCategories["food-manufacturing-sales"]["name"]}
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="service_type_ids"
-                        value={serviceTypesForFoodManufacturingSales.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="service_type_ids"
+                      value={serviceTypesForFoodManufacturingSales.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForFoodManufacturingSales.map((type) => (
                       <LabelSelectable
@@ -440,16 +582,16 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ serviceTypeCategories['amusement']['name'] }</dt>
+                  <dt>{serviceTypeCategories["amusement"]["name"]}</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="service_type_ids"
-                        value={serviceTypesForAmusement.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="service_type_ids"
+                      value={serviceTypesForAmusement.map((type) => type.id)}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForAmusement.map((type) => (
                       <LabelSelectable
@@ -466,16 +608,24 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ serviceTypeCategories['service-type-category-other']['name'] }</dt>
+                  <dt>
+                    {
+                      serviceTypeCategories["service-type-category-other"][
+                        "name"
+                      ]
+                    }
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="service_type_ids"
-                        value={serviceTypesForServiceTypeCategoryOther.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="service_type_ids"
+                      value={serviceTypesForServiceTypeCategoryOther.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {serviceTypesForServiceTypeCategoryOther.map((type) => (
                       <LabelSelectable
@@ -496,42 +646,60 @@ const SearchModal: React.FC<Props> = (props) => {
             <TabPanel>
               <div>
                 <LabelList>
-                  <dt>{ occupationTypeCategories['store-operations-customer-service']['name'] }</dt>
+                  <dt>
+                    {
+                      occupationTypeCategories[
+                        "store-operations-customer-service"
+                      ]["name"]
+                    }
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={occupationTypesForStoreOperationsCustomerService.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="occupation_type_ids"
+                      value={occupationTypesForStoreOperationsCustomerService.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    {occupationTypesForStoreOperationsCustomerService.map((type) => (
-                      <LabelSelectable
-                        key={type.id}
-                        text={type.name}
-                        labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={type.id}
-                        selectedConditions={selectedConditions}
-                      ></LabelSelectable>
-                    ))}
+                    {occupationTypesForStoreOperationsCustomerService.map(
+                      (type) => (
+                        <LabelSelectable
+                          key={type.id}
+                          text={type.name}
+                          labelColor="primary"
+                          handleAddCondition={handleAddCondition}
+                          handleSubCondition={handleSubCondition}
+                          type="occupation_type_ids"
+                          value={type.id}
+                          selectedConditions={selectedConditions}
+                        ></LabelSelectable>
+                      )
+                    )}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ occupationTypeCategories['store-operations-cooking']['name'] }</dt>
+                  <dt>
+                    {
+                      occupationTypeCategories["store-operations-cooking"][
+                        "name"
+                      ]
+                    }
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={occupationTypesForStoreOperationsCooking.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="occupation_type_ids"
+                      value={occupationTypesForStoreOperationsCooking.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForStoreOperationsCooking.map((type) => (
                       <LabelSelectable
@@ -548,16 +716,24 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ occupationTypeCategories['store-operations-specialist']['name'] }</dt>
+                  <dt>
+                    {
+                      occupationTypeCategories["store-operations-specialist"][
+                        "name"
+                      ]
+                    }
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={occupationTypesForStoreOperationsSpecialist.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="occupation_type_ids"
+                      value={occupationTypesForStoreOperationsSpecialist.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForStoreOperationsSpecialist.map((type) => (
                       <LabelSelectable
@@ -574,16 +750,20 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ occupationTypeCategories['store-operations-other']['name'] }</dt>
+                  <dt>
+                    {occupationTypeCategories["store-operations-other"]["name"]}
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={occupationTypesForStoreOperationsOther.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="occupation_type_ids"
+                      value={occupationTypesForStoreOperationsOther.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForStoreOperationsOther.map((type) => (
                       <LabelSelectable
@@ -600,16 +780,24 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ occupationTypeCategories['factory-central-kitchen']['name'] }</dt>
+                  <dt>
+                    {
+                      occupationTypeCategories["factory-central-kitchen"][
+                        "name"
+                      ]
+                    }
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={occupationTypesForFactoryCentralKitchen.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="occupation_type_ids"
+                      value={occupationTypesForFactoryCentralKitchen.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForFactoryCentralKitchen.map((type) => (
                       <LabelSelectable
@@ -626,42 +814,60 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ occupationTypeCategories['headquarters-operations-management']['name'] }</dt>
+                  <dt>
+                    {
+                      occupationTypeCategories[
+                        "headquarters-operations-management"
+                      ]["name"]
+                    }
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={occupationTypesForHeadquartersOperationsManagement.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="occupation_type_ids"
+                      value={occupationTypesForHeadquartersOperationsManagement.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    {occupationTypesForHeadquartersOperationsManagement.map((type) => (
-                      <LabelSelectable
-                        key={type.id}
-                        text={type.name}
-                        labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={type.id}
-                        selectedConditions={selectedConditions}
-                      ></LabelSelectable>
-                    ))}
+                    {occupationTypesForHeadquartersOperationsManagement.map(
+                      (type) => (
+                        <LabelSelectable
+                          key={type.id}
+                          text={type.name}
+                          labelColor="primary"
+                          handleAddCondition={handleAddCondition}
+                          handleSubCondition={handleSubCondition}
+                          type="occupation_type_ids"
+                          value={type.id}
+                          selectedConditions={selectedConditions}
+                        ></LabelSelectable>
+                      )
+                    )}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ occupationTypeCategories['headquarters-development']['name'] }</dt>
+                  <dt>
+                    {
+                      occupationTypeCategories["headquarters-development"][
+                        "name"
+                      ]
+                    }
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={occupationTypesForHeadquartersDevelopment.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="occupation_type_ids"
+                      value={occupationTypesForHeadquartersDevelopment.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {occupationTypesForHeadquartersDevelopment.map((type) => (
                       <LabelSelectable
@@ -678,107 +884,147 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ occupationTypeCategories['headquarters-food-product-management']['name'] }</dt>
+                  <dt>
+                    {
+                      occupationTypeCategories[
+                        "headquarters-food-product-management"
+                      ]["name"]
+                    }
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={occupationTypesForHeadquartersFoodProductManagement.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="occupation_type_ids"
+                      value={occupationTypesForHeadquartersFoodProductManagement.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    {occupationTypesForHeadquartersFoodProductManagement.map((type) => (
-                      <LabelSelectable
-                        key={type.id}
-                        text={type.name}
-                        labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={type.id}
-                        selectedConditions={selectedConditions}
-                      ></LabelSelectable>
-                    ))}
+                    {occupationTypesForHeadquartersFoodProductManagement.map(
+                      (type) => (
+                        <LabelSelectable
+                          key={type.id}
+                          text={type.name}
+                          labelColor="primary"
+                          handleAddCondition={handleAddCondition}
+                          handleSubCondition={handleSubCondition}
+                          type="occupation_type_ids"
+                          value={type.id}
+                          selectedConditions={selectedConditions}
+                        ></LabelSelectable>
+                      )
+                    )}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ occupationTypeCategories['headquarters-technical-specialist']['name'] }</dt>
+                  <dt>
+                    {
+                      occupationTypeCategories[
+                        "headquarters-technical-specialist"
+                      ]["name"]
+                    }
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={occupationTypesForHeadquartersTechnicalSpecialist.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="occupation_type_ids"
+                      value={occupationTypesForHeadquartersTechnicalSpecialist.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    {occupationTypesForHeadquartersTechnicalSpecialist.map((type) => (
-                      <LabelSelectable
-                        key={type.id}
-                        text={type.name}
-                        labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={type.id}
-                        selectedConditions={selectedConditions}
-                      ></LabelSelectable>
-                    ))}
+                    {occupationTypesForHeadquartersTechnicalSpecialist.map(
+                      (type) => (
+                        <LabelSelectable
+                          key={type.id}
+                          text={type.name}
+                          labelColor="primary"
+                          handleAddCondition={handleAddCondition}
+                          handleSubCondition={handleSubCondition}
+                          type="occupation_type_ids"
+                          value={type.id}
+                          selectedConditions={selectedConditions}
+                        ></LabelSelectable>
+                      )
+                    )}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ occupationTypeCategories['headquarters-administration-back-office']['name'] }</dt>
+                  <dt>
+                    {
+                      occupationTypeCategories[
+                        "headquarters-administration-back-office"
+                      ]["name"]
+                    }
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={occupationTypesForHeadquartersAdministrationBackOffice.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="occupation_type_ids"
+                      value={occupationTypesForHeadquartersAdministrationBackOffice.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    {occupationTypesForHeadquartersAdministrationBackOffice.map((type) => (
-                      <LabelSelectable
-                        key={type.id}
-                        text={type.name}
-                        labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={type.id}
-                        selectedConditions={selectedConditions}
-                      ></LabelSelectable>
-                    ))}
+                    {occupationTypesForHeadquartersAdministrationBackOffice.map(
+                      (type) => (
+                        <LabelSelectable
+                          key={type.id}
+                          text={type.name}
+                          labelColor="primary"
+                          handleAddCondition={handleAddCondition}
+                          handleSubCondition={handleSubCondition}
+                          type="occupation_type_ids"
+                          value={type.id}
+                          selectedConditions={selectedConditions}
+                        ></LabelSelectable>
+                      )
+                    )}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ occupationTypeCategories['executive-management-sales-management']['name'] }</dt>
+                  <dt>
+                    {
+                      occupationTypeCategories[
+                        "executive-management-sales-management"
+                      ]["name"]
+                    }
+                  </dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={occupationTypesForExecutiveManagementSalesManagement.map((type) => type.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="occupation_type_ids"
+                      value={occupationTypesForExecutiveManagementSalesManagement.map(
+                        (type) => type.id
+                      )}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    {occupationTypesForExecutiveManagementSalesManagement.map((type) => (
-                      <LabelSelectable
-                        key={type.id}
-                        text={type.name}
-                        labelColor="primary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="occupation_type_ids"
-                        value={type.id}
-                        selectedConditions={selectedConditions}
-                      ></LabelSelectable>
-                    ))}
+                    {occupationTypesForExecutiveManagementSalesManagement.map(
+                      (type) => (
+                        <LabelSelectable
+                          key={type.id}
+                          text={type.name}
+                          labelColor="primary"
+                          handleAddCondition={handleAddCondition}
+                          handleSubCondition={handleSubCondition}
+                          type="occupation_type_ids"
+                          value={type.id}
+                          selectedConditions={selectedConditions}
+                        ></LabelSelectable>
+                      )
+                    )}
                   </dd>
                 </LabelList>
               </div>
@@ -786,16 +1032,16 @@ const SearchModal: React.FC<Props> = (props) => {
             <TabPanel>
               <div>
                 <LabelList>
-                  <dt>{ searchAreaCategories['tokyo']['name'] }</dt>
+                  <dt>{searchAreaCategories["tokyo"]["name"]}</dt>
                   <dd>
                     <LabelSelectable
                       text="東京都全域"
                       labelColor="tertiary"
-                        handleAddCondition={handleAddCondition}
-                        handleSubCondition={handleSubCondition}
-                        type="search_area_ids"
-                        value={searchAreasForTokyo.map((area) => area.id)}
-                        selectedConditions={selectedConditions}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      type="search_area_ids"
+                      value={searchAreasForTokyo.map((area) => area.id)}
+                      selectedConditions={selectedConditions}
                     ></LabelSelectable>
                     {searchAreasForTokyo.map((area) => (
                       <LabelSelectable
@@ -812,7 +1058,7 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ searchAreaCategories['kanto']['name'] }</dt>
+                  <dt>{searchAreaCategories["kanto"]["name"]}</dt>
                   <dd>
                     {searchAreasForKanto.map((area) => (
                       <LabelSelectable
@@ -829,7 +1075,7 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ searchAreaCategories['kansai']['name'] }</dt>
+                  <dt>{searchAreaCategories["kansai"]["name"]}</dt>
                   <dd>
                     {searchAreasForKansai.map((area) => (
                       <LabelSelectable
@@ -846,7 +1092,9 @@ const SearchModal: React.FC<Props> = (props) => {
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>{ searchAreaCategories['search-area-category-other']['name'] }</dt>
+                  <dt>
+                    {searchAreaCategories["search-area-category-other"]["name"]}
+                  </dt>
                   <dd>
                     {searchAreasForSearchAreaCategoryOther.map((area) => (
                       <LabelSelectable
@@ -870,8 +1118,15 @@ const SearchModal: React.FC<Props> = (props) => {
       {/* 固定ボタン start */}
       <div className="fixed bottom-0 left-0 w-full bg-white">
         <div className="flex justify-center gap-3 w-full p-4 md:gap-6 sp:[&_button]:w-full sp:[&_button]:text-sm md:[&_button]:min-w-[327px]">
-          <MediumButton text="選択をクリア" color="gray" handler={handleResetConditions}></MediumButton>
-          <MediumButton text="この条件を設定する" handler={handleVisibleToFalse}></MediumButton>
+          <MediumButton
+            text="選択をクリア"
+            color="gray"
+            handler={handleResetConditions}
+          ></MediumButton>
+          <MediumButton
+            text="この条件を設定する"
+            handler={handleVisibleToFalse}
+          ></MediumButton>
         </div>
       </div>
       {/* 固定ボタン end */}
