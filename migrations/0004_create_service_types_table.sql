@@ -2,6 +2,7 @@
 CREATE TABLE "service_types" (
     "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     "name" TEXT NOT NULL,
+    "key" TEXT NOT NULL,
     "display_order" INTEGER NOT NULL,
     "is_searchable" INTEGER NOT NULL,
     "service_type_category_id" INTEGER NOT NULL,
