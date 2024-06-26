@@ -20,5 +20,6 @@ CREATE TABLE "jobs" (
     "location_city" TEXT NOT NULL,
     "location_area_id" INTEGER NOT NULL,
     "job_description" TEXT NOT NULL,
+    "holiday_schedule" TEXT NOT NULL,
     "created_at" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

@@ -78,6 +78,7 @@ model jobs {
   location_city String
   location_area_id Int
   job_description String
+  holiday_schedule String
   created_at DateTime @default(now())
   job_service_types job_service_types[]
 }
