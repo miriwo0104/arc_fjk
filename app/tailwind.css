@@ -41,14 +41,33 @@ select {
 }
 
 #pickupSlider .swiper {
+  padding-top: 12px;
   padding-bottom: 92px;
+}
+
+#pickupSlider .swiper-slide {
+  height: auto;
 }
 
 #pickupSlider .swiper-pagination {
   width: calc(100% - 190px);
   margin: 0 auto;
-  padding: 0 0 28px 24px;
+  padding: 0 0 24px 20px;
   text-align: left;
+}
+
+#pickupSlider .swiper-horizontal > .swiper-pagination-bullets,
+#pickupSlider .swiper-pagination-bullets.swiper-pagination-horizontal {
+  bottom: 0;
+}
+
+#pickupSlider .swiper-pagination-bullet {
+  background: #dedede;
+  opacity: 1;
+}
+
+#pickupSlider .swiper-pagination-bullet-active {
+  background: #f08300;
 }
 
 #pickupSlider .swiper-button-prev,
@@ -92,6 +111,57 @@ select {
 
 #pickupSlider .swiper-button-next {
   right: 24px;
+}
+
+@media (min-width: 768px) {
+  #pickupSlider .swiper {
+    padding-bottom: 112px;
+  }
+
+  #pickupSlider .swiper-pagination {
+    width: 50%;
+    padding: 0 0 30px 0;
+  }
+
+  #pickupSlider .swiper-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    margin: 6px;
+  }
+
+  #pickupSlider .swiper-button-prev,
+  #pickupSlider .swiper-button-next {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1095px) {
+  #pickupSlider .swiper-pagination {
+    left: 22px;
+  }
+
+  #pickupSlider .swiper-button-prev {
+    right: 132px;
+  }
+
+  #pickupSlider .swiper-button-next {
+    right: 28px;
+  }
+}
+
+@media (min-width: 1096px) {
+  #pickupSlider .swiper-pagination {
+    left: calc(50% - 520px);
+  }
+
+  #pickupSlider .swiper-button-prev {
+    right: calc(50% - 520px + 104px);
+  }
+
+  #pickupSlider .swiper-button-next {
+    right: calc(50% - 520px);
+  }
 }
 
 .pagination {
