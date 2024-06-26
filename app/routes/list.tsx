@@ -15,7 +15,7 @@ import Contact2 from "./components/top/Contact2";
 import SpSearchButton from "./components/list/SpSearchButton";
 
 import { useLoaderData } from "@remix-run/react";
-import type { Masters } from "~/types";
+import type { Masters, MastersAndJobs } from "~/types";
 
 export const meta: MetaFunction = () => {
   return [
@@ -59,7 +59,8 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
       serviceTypeCategories,
       serviceTypes,
       occupationTypeCategories,
-      occupationTypes
+      occupationTypes,
+      jobs
     ] = await Promise.all([
       context.db.search_area_categories.findMany(),
       context.db.search_areas.findMany({
@@ -82,6 +83,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
           { display_order: 'asc' }
         ]
       }),
+      context.db.jobs.findMany(),
     ]);
     return {
       searchAreaCategories,
@@ -90,6 +92,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
       serviceTypes,
       occupationTypeCategories,
       occupationTypes,
+      jobs,
     };
   } catch (error) {
     console.error("Failed to load masters:", error);
@@ -109,7 +112,9 @@ export default function Result() {
     threshold: 0,
   });
 
-  const masters = useLoaderData<Masters>();
+  const mastersAndJobs = useLoaderData<MastersAndJobs>();
+  const masters = mastersAndJobs.masters;
+  const jobs = mastersAndJobs.jobs;
 
   return (
     <div>
@@ -155,258 +160,22 @@ export default function Result() {
                 </div>
               </div>
               <div className="grid grid-cols-1 gap-6">
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                {/* 検索結果0件の時 */}
-                <ZeroFound></ZeroFound>
+                {jobs.map((job) => (
+                  <ResultItem
+                    key={job.id}
+                    // is_company_not_publicが1の場合企業名非公開
+                    company={job.is_company_not_public ? "企業名非公開" : job.company_name}
+                    title={job.title}
+                    // salary_display_typeが1の場合範囲表示 2の場合最低額表示
+                    payment={job.salary_display_type === 1 ? job.salary_min + "万~" + job.salary_max + "万" : job.salary_min + "万~"}
+                    location="東京都世田谷区"
+                    holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
+                    linkUrl="/detail"
+                  >
+                    <li>店長候補</li>
+                    <li>ラーメン / つけ麺</li>
+                  </ResultItem>
+                ))}
               </div>
               <Pagination></Pagination>
             </section>

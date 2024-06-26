@@ -65,3 +65,20 @@ export interface Condition {
   search_area_ids: string[];
   service_type_ids: string[];
 }
+
+export interface Job {
+  id: string;
+  job_id: string;
+  job_key: string;
+  title: string;
+  is_company_not_public: number;
+  company_name: string;
+  salary_min: number;
+  salary_max: number;
+  salary_display_type: number;
+}
+
+export interface MastersAndJobs {
+  masters: Masters;
+  jobs: Job[];
+}
