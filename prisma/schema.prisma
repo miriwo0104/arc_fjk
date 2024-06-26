@@ -101,10 +101,10 @@ model jobs {
 
 model job_service_types {
   id Int @id @default(autoincrement())
-  job_id            Int
-  service_type_id    Int
+  job_id Int
+  service_type_id Int
   created_at DateTime @default(now())
-  jobs              jobs              @relation(fields: [job_id], references: [id])
+  jobs jobs @relation(fields: [job_id], references: [id])
   service_types      service_types      @relation(fields: [service_type_id], references: [id])
 
   @@unique([job_id, service_type_id])
