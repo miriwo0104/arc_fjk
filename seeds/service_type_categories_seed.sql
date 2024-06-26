@@ -10,4 +10,4 @@ INSERT INTO "service_type_categories" ("name", "key") VALUES ("麺・丼・フ�
 INSERT INTO "service_type_categories" ("name", "key") VALUES ("施設", "facilities");
 INSERT INTO "service_type_categories" ("name", "key") VALUES ("食品製造・販売", "food-manufacturing-sales");
 INSERT INTO "service_type_categories" ("name", "key") VALUES ("アミューズメント", "amusement");
-INSERT INTO "service_type_categories" ("name", "key") VALUES ("その他", "service_type_category-other");
+INSERT INTO "service_type_categories" ("name", "key") VALUES ("その他", "service-type-category-other");

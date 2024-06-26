@@ -4,23 +4,90 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import LabelSelectable from "../LabelSelectable";
 import MediumButton from "../MediumButton";
 import LabelList from "../LabelList";
+import type {
+  SearchAreaCategory,
+  SearchAreaCategories,
+  SearchArea,
+  ServiceTypeCategory,
+  ServiceTypeCategories,
+  ServiceType,
+  OccupationTypeCategory,
+  OccupationTypeCategories,
+  OccupationType,
+  Masters,
+  Condition,
+} from "~/types";
 
 type Props = {
   setVisible: Dispatch<React.SetStateAction<boolean>>;
   activeTab: number;
+  masters: Masters;
+  handleAddCondition: (type: keyof Condition, value: string|string[]) => void;
+  handleSubCondition: (type: keyof Condition, value: string|string[]) => void;
+  handleResetConditions: () => void;
+  handleVisibleToFalse: () => void;
+  selectedConditions: Condition;
 };
 
 const SearchModal: React.FC<Props> = (props) => {
   const [tabIndex, setTabIndex] = React.useState(props.activeTab);
-  function closeModal() {
-    props.setVisible(false);
-  }
+  const handleAddCondition = props.handleAddCondition;
+  const handleSubCondition = props.handleSubCondition;
+  const handleResetConditions = props.handleResetConditions;
+  const handleVisibleToFalse = props.handleVisibleToFalse;
+  const selectedConditions = props.selectedConditions;
+
+  const masters = props.masters;
+  const searchAreaCategories = masters.searchAreaCategories.reduce((acc: SearchAreaCategories, category: SearchAreaCategory) => {
+    acc[category.key] = category;
+    return acc;
+  }, {});
+  const searchAreas = masters.searchAreas;
+  const searchAreasForTokyo = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['tokyo']['id']);
+  const searchAreasForKanto = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['kanto']['id']);
+  const searchAreasForKansai = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['kansai']['id']);
+  const searchAreasForSearchAreaCategoryOther = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['search-area-category-other']['id']);
+
+  const serviceTypeCategories = masters.serviceTypeCategories.reduce((acc: ServiceTypeCategories, category: ServiceTypeCategory) => {
+    acc[category.key] = category;
+    return acc;
+  }, {});
+  const serviceTypes = masters.serviceTypes;
+  const serviceTypesForJapaneseCuisine = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['japanese-cuisine']['id']);
+  const serviceTypesForWesternCuisine = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['western-cuisine']['id']);
+  const serviceTypesForChineseCuisine = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['chinese-cuisine']['id']);
+  const serviceTypesForGrilledFriedHotpot = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['grilled-fried-hotpot']['id']);
+  const serviceTypesForAlcoholicBeverages = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['alcoholic-beverages']['id']);
+  const serviceTypesForSnacks = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['snacks']['id']);
+  const serviceTypesForEthnicCuisine = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['ethnic-cuisine']['id']);
+  const serviceTypesForNoodlesBowlsFastFood = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['noodles-bowls-fast-food']['id']);
+  const serviceTypesForFacilities = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['facilities']['id']);
+  const serviceTypesForFoodManufacturingSales = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['food-manufacturing-sales']['id']);
+  const serviceTypesForAmusement = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['amusement']['id']);
+  const serviceTypesForServiceTypeCategoryOther = serviceTypes.filter((type: ServiceType) => type.service_type_category_id === serviceTypeCategories['service-type-category-other']['id']);
+
+  const occupationTypeCategories = masters.occupationTypeCategories.reduce((acc: OccupationTypeCategories, category: OccupationTypeCategory) => {
+    acc[category.key] = category;
+    return acc;
+  }, {});
+  const occupationTypes = masters.occupationTypes;
+  const occupationTypesForStoreOperationsCustomerService = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['store-operations-customer-service']['id']);
+  const occupationTypesForStoreOperationsCooking = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['store-operations-cooking']['id']);
+  const occupationTypesForStoreOperationsSpecialist = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['store-operations-specialist']['id']);
+  const occupationTypesForStoreOperationsOther = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['store-operations-other']['id']);
+  const occupationTypesForFactoryCentralKitchen = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['factory-central-kitchen']['id']);
+  const occupationTypesForHeadquartersOperationsManagement = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-operations-management']['id']);
+  const occupationTypesForHeadquartersDevelopment = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-development']['id']);
+  const occupationTypesForHeadquartersFoodProductManagement = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-food-product-management']['id']);
+  const occupationTypesForHeadquartersTechnicalSpecialist = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-technical-specialist']['id']);
+  const occupationTypesForHeadquartersAdministrationBackOffice = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-administration-back-office']['id']);
+  const occupationTypesForExecutiveManagementSalesManagement = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['executive-management-sales-management']['id']);
+
   return (
     <div className="fixed inset-0 overflow-auto z-50 animate-fadeIn">
       <div className="fixed inset-0 bg-black/10"></div>
       <div className="relative bg-white">
         <button
-          onClick={closeModal}
           className="fixed top-2 right-2 md:top-4 lg:right-14 z-10"
         >
           <span className="flex items-center justify-center rounded-full bg-primary w-[72px] aspect-square md:w-20">
@@ -28,7 +95,17 @@ const SearchModal: React.FC<Props> = (props) => {
               <svg className="block w-4 h-4 mx-auto fill-white">
                 <use xlinkHref="/symbol-defs.svg#icon-delete"></use>
               </svg>
-              <span className="block mt-2 text-white text-[10px] font-bold tracking-none leading-none">
+              <span
+                className="block mt-2 text-white text-[10px] font-bold tracking-none leading-none"
+                onClick={handleVisibleToFalse}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    handleVisibleToFalse();
+                  }
+                }}
+              >
                 閉じる
               </span>
             </span>
@@ -103,391 +180,315 @@ const SearchModal: React.FC<Props> = (props) => {
             <TabPanel>
               <div>
                 <LabelList>
-                  <dt>和食</dt>
+                  <dt>{ serviceTypeCategories['japanese-cuisine']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={serviceTypesForJapaneseCuisine.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="和食（割烹/懐石/会席）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="すし（低単価・回転/立ち）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="すし（高単価・カウンター）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="定食・食堂"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="鉄板焼き（高単価・肉/魚）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="鉄板焼き（低単価・お好み焼き/焼きそば/もんじゃ）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="おでん"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForJapaneseCuisine.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>西洋料理</dt>
+                  <dt>{ serviceTypeCategories['western-cuisine']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={serviceTypesForWesternCuisine.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="フランス料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="イタリア料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="アメリカ料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="スペイン料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="フレンチビストロ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="イタリアンバル"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ピザ/パスタ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="洋食屋"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ステーキ/ハンバーグ（グリル/炉釜）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForWesternCuisine.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>中華料理</dt>
+                  <dt>{ serviceTypeCategories['chinese-cuisine']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={serviceTypesForChineseCuisine.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="中華（高単価）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="中華（低単価）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForChineseCuisine.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>焼き物,揚げ物,鍋</dt>
+                  <dt>{ serviceTypeCategories['grilled-fried-hotpot']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={serviceTypesForGrilledFriedHotpot.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="天ぷら"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="焼き鳥（高単価）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="串焼き"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="もつ焼き"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="串揚げ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="うなぎ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="とんかつ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="からあげ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="鍋（すき焼き/しゃぶしゃぶ）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="焼肉/ホルモン焼き"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForGrilledFriedHotpot.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>酒／アルコール</dt>
+                  <dt>{ serviceTypeCategories['alcoholic-beverages']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={serviceTypesForAlcoholicBeverages.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="居酒屋"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="立ち飲み"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="バー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForAlcoholicBeverages.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>軽食</dt>
+                  <dt>{ serviceTypeCategories['snacks']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={serviceTypesForSnacks.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="カフェ（フルサービス）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="カフェ（セルフサービス）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ベーカリー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForSnacks.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>エスニック／民族料理</dt>
+                  <dt>{ serviceTypeCategories['ethnic-cuisine']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={serviceTypesForEthnicCuisine.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="メキシコ料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="カレー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="韓国料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="タイ料理/ベトナム料理"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForEthnicCuisine.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>麺／丼／ファストフード</dt>
+                  <dt>{ serviceTypeCategories['noodles-bowls-fast-food']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={serviceTypesForNoodlesBowlsFastFood.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="ラーメン/つけ麺"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ファストフード/丼ぶり"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ハンバーガー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="うどん"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="そば"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForNoodlesBowlsFastFood.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>施設</dt>
+                  <dt>{ serviceTypeCategories['facilities']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={serviceTypesForFacilities.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="ホテル/旅館"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ウェディング"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="温浴施設"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="給食（学校・保育）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="高齢者施設"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="病院"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="社員食堂"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForFacilities.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>食品製造・販売</dt>
+                  <dt>{ serviceTypeCategories['food-manufacturing-sales']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={serviceTypesForFoodManufacturingSales.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="セントラルキッチン"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="食品/飲料メーカー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="工場"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="精肉"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="鮮魚"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="パティスリー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="和菓子"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="たこ焼き/たい焼き"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="テイクアウト（惣菜/弁当）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="キッチンカー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ジューススタンド"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForFoodManufacturingSales.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>アミューズメント、娯楽</dt>
+                  <dt>{ serviceTypeCategories['amusement']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={serviceTypesForAmusement.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="アミューズメント（飲食）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="アミューズメント（娯楽）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="アミューズメント（レジャー）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForAmusement.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>その他</dt>
+                  <dt>{ serviceTypeCategories['service-type-category-other']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={serviceTypesForServiceTypeCategoryOther.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="ビュッフェ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ファミレス"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="デリバリー"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="物販（お土産/百貨店）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="コンビニ"
-                      labelColor="secondary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ケータリング（出張調理）"
-                      labelColor="secondary"
-                    ></LabelSelectable>
+                    {serviceTypesForServiceTypeCategoryOther.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="secondary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="service_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
               </div>
@@ -495,310 +496,289 @@ const SearchModal: React.FC<Props> = (props) => {
             <TabPanel>
               <div>
                 <LabelList>
-                  <dt>店舗運営／接客</dt>
+                  <dt>{ occupationTypeCategories['store-operations-customer-service']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={occupationTypesForStoreOperationsCustomerService.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="ホール"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="店長"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="販売スタッフ"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="個人オーナー"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="委託オーナー"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForStoreOperationsCustomerService.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>店舗運営／調理</dt>
+                  <dt>{ occupationTypeCategories['store-operations-cooking']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={occupationTypesForStoreOperationsCooking.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="キッチン"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="料理長"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForStoreOperationsCooking.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>店舗運営／専門職</dt>
+                  <dt>{ occupationTypeCategories['store-operations-specialist']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={occupationTypesForStoreOperationsSpecialist.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="ソムリエ"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="バーテンダー"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="バリスタ"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="パティシエ"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ブーランジェ"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="和菓子職人"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ピッツァイオーロ"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForStoreOperationsSpecialist.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>店舗運営／その他</dt>
+                  <dt>{ occupationTypeCategories['store-operations-other']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={occupationTypesForStoreOperationsOther.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="レセプション/フロント"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ウエディングプランナー"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="栄養士"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="管理栄養士"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForStoreOperationsOther.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>工場／セントラルキッチン</dt>
+                  <dt>{ occupationTypeCategories['factory-central-kitchen']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={occupationTypesForFactoryCentralKitchen.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="製造（工場/セントラル）"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="精肉加工"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="鮮魚加工"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="ブッチャー"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForFactoryCentralKitchen.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>本部／運営・マネジメント</dt>
+                  <dt>{ occupationTypeCategories['headquarters-operations-management']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={occupationTypesForHeadquartersOperationsManagement.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="AM（直営）"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="SV（FC）"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="支配人（ホテル等）"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="工場長"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="教育/トレーナー"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForHeadquartersOperationsManagement.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>本部／開発</dt>
+                  <dt>{ occupationTypeCategories['headquarters-development']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={occupationTypesForHeadquartersDevelopment.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="加盟店開発（FC）"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="業態開発"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="商品企画/開発"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="物件開発"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="営業"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForHeadquartersDevelopment.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>本部／食品・商品管理</dt>
+                  <dt>{ occupationTypeCategories['headquarters-food-product-management']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={occupationTypesForHeadquartersFoodProductManagement.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="品質保証/食品表示"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="生産管理"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="購買/物流"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="衛生管理"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForHeadquartersFoodProductManagement.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>本部／技術職／専門職</dt>
+                  <dt>{ occupationTypeCategories['headquarters-technical-specialist']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={occupationTypesForHeadquartersTechnicalSpecialist.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="施工管理"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="意匠設計・内装設計"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="販促・マーケティング"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="社内SE"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForHeadquartersTechnicalSpecialist.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>本部／管理（バックオフィス）</dt>
+                  <dt>{ occupationTypeCategories['headquarters-administration-back-office']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={occupationTypesForHeadquartersAdministrationBackOffice.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="内部監査"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="経理/財務"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="広報"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="採用"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="労務"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="総務/事務"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="経営企画"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="バックオフィス全般"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForHeadquartersAdministrationBackOffice.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>経営幹部／営業幹部</dt>
+                  <dt>{ occupationTypeCategories['executive-management-sales-management']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="全て選択"
                       labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={occupationTypesForExecutiveManagementSalesManagement.map((type) => type.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="CFO"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="CEO"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="営業部長"
-                      labelColor="primary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="管理部長"
-                      labelColor="primary"
-                    ></LabelSelectable>
+                    {occupationTypesForExecutiveManagementSalesManagement.map((type) => (
+                      <LabelSelectable
+                        key={type.id}
+                        text={type.name}
+                        labelColor="primary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="occupation_type_ids"
+                        value={type.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
               </div>
@@ -806,155 +786,80 @@ const SearchModal: React.FC<Props> = (props) => {
             <TabPanel>
               <div>
                 <LabelList>
-                  <dt>東京都</dt>
+                  <dt>{ searchAreaCategories['tokyo']['name'] }</dt>
                   <dd>
                     <LabelSelectable
                       text="東京都全域"
                       labelColor="tertiary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="search_area_ids"
+                        value={searchAreasForTokyo.map((area) => area.id)}
+                        selectedConditions={selectedConditions}
                     ></LabelSelectable>
-                    <LabelSelectable
-                      text="千代田区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="中央区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="港区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="新宿区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="文京区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="台東区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="墨田区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="江東区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="品川区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="目黒区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="大田区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="世田谷区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="渋谷区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="中野区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="杉並区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="豊島区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="北区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="荒川区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="板橋区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="練馬区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="足立区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="葛飾区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="江戸川区"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="その他の東京エリア"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
+                    {searchAreasForTokyo.map((area) => (
+                      <LabelSelectable
+                        key={area.id}
+                        text={area.name}
+                        labelColor="tertiary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="search_area_ids"
+                        value={area.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>関東</dt>
+                  <dt>{ searchAreaCategories['kanto']['name'] }</dt>
                   <dd>
-                    <LabelSelectable
-                      text="神奈川県"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="埼玉県"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="千葉県"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
+                    {searchAreasForKanto.map((area) => (
+                      <LabelSelectable
+                        key={area.id}
+                        text={area.name}
+                        labelColor="tertiary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="search_area_ids"
+                        value={area.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>関西</dt>
+                  <dt>{ searchAreaCategories['kansai']['name'] }</dt>
                   <dd>
-                    <LabelSelectable
-                      text="大阪府"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="京都府"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="兵庫県"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
-                    <LabelSelectable
-                      text="その他の関西エリア"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
+                    {searchAreasForKansai.map((area) => (
+                      <LabelSelectable
+                        key={area.id}
+                        text={area.name}
+                        labelColor="tertiary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="search_area_ids"
+                        value={area.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
                 <LabelList>
-                  <dt>その他</dt>
+                  <dt>{ searchAreaCategories['search-area-category-other']['name'] }</dt>
                   <dd>
-                    <LabelSelectable
-                      text="その他の道県"
-                      labelColor="tertiary"
-                    ></LabelSelectable>
+                    {searchAreasForSearchAreaCategoryOther.map((area) => (
+                      <LabelSelectable
+                        key={area.id}
+                        text={area.name}
+                        labelColor="tertiary"
+                        handleAddCondition={handleAddCondition}
+                        handleSubCondition={handleSubCondition}
+                        type="search_area_ids"
+                        value={area.id}
+                        selectedConditions={selectedConditions}
+                      ></LabelSelectable>
+                    ))}
                   </dd>
                 </LabelList>
               </div>
@@ -965,8 +870,8 @@ const SearchModal: React.FC<Props> = (props) => {
       {/* 固定ボタン start */}
       <div className="fixed bottom-0 left-0 w-full bg-white">
         <div className="flex justify-center gap-3 w-full p-4 md:gap-6 sp:[&_button]:w-full sp:[&_button]:text-sm md:[&_button]:min-w-[327px]">
-          <MediumButton text="選択をクリア" color="gray"></MediumButton>
-          <MediumButton text="この条件を設定する"></MediumButton>
+          <MediumButton text="選択をクリア" color="gray" handler={handleResetConditions}></MediumButton>
+          <MediumButton text="この条件を設定する" handler={handleVisibleToFalse}></MediumButton>
         </div>
       </div>
       {/* 固定ボタン end */}

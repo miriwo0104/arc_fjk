@@ -1,4 +1,4 @@
-import type { MetaFunction } from "@remix-run/cloudflare";
+import type { MetaFunction, LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { useEffect } from "react";
 import { useScrollToAnchor } from "./components/useScrollToAnchor";
 import { useInView } from "react-intersection-observer";
@@ -13,6 +13,9 @@ import ZeroFound from "./components/list/ZeroFound";
 import SpFixedArea from "./components/list/SpFixedArea";
 import Contact2 from "./components/top/Contact2";
 import SpSearchButton from "./components/list/SpSearchButton";
+
+import { useLoaderData } from "@remix-run/react";
+import type { Masters } from "~/types";
 
 export const meta: MetaFunction = () => {
   return [
@@ -48,6 +51,37 @@ export const meta: MetaFunction = () => {
   ];
 };
 
+export const loader = async ({ context }: LoaderFunctionArgs) => {
+  try {
+    const [
+      searchAreaCategories,
+      searchAreas,
+      serviceTypeCategories,
+      serviceTypes,
+      occupationTypeCategories,
+      occupationTypes
+    ] = await Promise.all([
+      context.db.search_area_categories.findMany(),
+      context.db.search_areas.findMany(),
+      context.db.service_type_categories.findMany(),
+      context.db.service_types.findMany(),
+      context.db.occupation_type_categories.findMany(),
+      context.db.occupation_types.findMany(),
+    ]);
+    return {
+      searchAreaCategories,
+      searchAreas,
+      serviceTypeCategories,
+      serviceTypes,
+      occupationTypeCategories,
+      occupationTypes,
+    };
+  } catch (error) {
+    console.error("Failed to load masters:", error);
+    throw new Response("Internal Server Error", { status: 500 });
+  }
+}
+
 export default function Result() {
   const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
   useEffect(() => {
@@ -59,6 +93,8 @@ export default function Result() {
     rootMargin: "-1% 0% -99% 0%",
     threshold: 0,
   });
+
+  const masters = useLoaderData<Masters>();
 
   return (
     <div>
@@ -362,7 +398,7 @@ export default function Result() {
               <Pagination></Pagination>
             </section>
             <aside>
-              <Sidebar></Sidebar>
+              <Sidebar masters={masters}></Sidebar>
             </aside>
           </div>
         </div>

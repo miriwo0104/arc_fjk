@@ -1,4 +1,4 @@
-import type { MetaFunction } from "@remix-run/cloudflare";
+import type { MetaFunction, LoaderFunctionArgs } from "@remix-run/cloudflare";
 import { useState, useEffect } from "react";
 import { useScrollToAnchor } from "./components/useScrollToAnchor";
 import Header from "./components/Header";
@@ -18,9 +18,8 @@ import Contact2 from "./components/top/Contact2";
 import Loading from "./components/Loading";
 import { CSSTransition } from "react-transition-group";
 
-import { loader } from "./loader";
-export { loader };
 import { useLoaderData } from "@remix-run/react";
+import type { Masters } from "~/types";
 
 export const meta: MetaFunction = () => {
   return [
@@ -56,10 +55,35 @@ export const meta: MetaFunction = () => {
   ];
 };
 
-interface SearchArea {
-  id: string;
-  name: string;
-  search_area_category_id: string;
+export const loader = async ({ context }: LoaderFunctionArgs) => {
+  try {
+    const [
+      searchAreaCategories,
+      searchAreas,
+      serviceTypeCategories,
+      serviceTypes,
+      occupationTypeCategories,
+      occupationTypes
+    ] = await Promise.all([
+      context.db.search_area_categories.findMany(),
+      context.db.search_areas.findMany(),
+      context.db.service_type_categories.findMany(),
+      context.db.service_types.findMany(),
+      context.db.occupation_type_categories.findMany(),
+      context.db.occupation_types.findMany(),
+    ]);
+    return {
+      searchAreaCategories,
+      searchAreas,
+      serviceTypeCategories,
+      serviceTypes,
+      occupationTypeCategories,
+      occupationTypes,
+    };
+  } catch (error) {
+    console.error("Failed to load masters:", error);
+    throw new Response("Internal Server Error", { status: 500 });
+  }
 }
 
 export default function Index() {
@@ -73,21 +97,19 @@ export default function Index() {
     scrollToAnchor();
   }, [scrollToAnchor]);
 
-  const searchAreas = useLoaderData<SearchArea[]>();
-
-  console.log(searchAreas);
+  const masters = useLoaderData<Masters>();
 
   return (
     <div>
       <Header page="top"></Header>
       <main>
         <KeyVisual></KeyVisual>
-        <TopSearch></TopSearch>
+        <TopSearch masters={masters}></TopSearch>
         <TopPickUp></TopPickUp>
         <Logos></Logos>
-        <SearchByBiz></SearchByBiz>
-        <SearchByPosition></SearchByPosition>
-        <SearchByArea></SearchByArea>
+        <SearchByBiz masters={masters}></SearchByBiz>
+        <SearchByPosition masters={masters}></SearchByPosition>
+        <SearchByArea masters={masters}></SearchByArea>
         <Contact1></Contact1>
         <AboutUs></AboutUs>
         <Recommend></Recommend>
