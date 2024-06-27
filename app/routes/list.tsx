@@ -83,7 +83,14 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
           { display_order: 'asc' }
         ]
       }),
-      context.db.jobs.findMany(),
+      context.db.jobs.findMany({
+        orderBy: [
+          { last_update_datetime: 'desc' }
+        ],
+      include: {
+        prefectures: true
+      }
+      }),
     ]);
     return {
       searchAreaCategories,
@@ -168,8 +175,8 @@ export default function Result() {
                     title={job.title}
                     // salary_display_typeが1の場合範囲表示 2の場合最低額表示
                     payment={job.salary_display_type === 1 ? job.salary_min + "万~" + job.salary_max + "万" : job.salary_min + "万~"}
-                    location="東京都世田谷区"
-                    holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
+                    location={job.location_city === null ? job.prefectures.name : job.prefectures.name + job.location_city}
+                    holiday={job.holiday_schedule === null ? "" : job.holiday_schedule}
                     linkUrl="/detail"
                   >
                     <li>店長候補</li>

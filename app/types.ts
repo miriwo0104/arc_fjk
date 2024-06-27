@@ -66,6 +66,11 @@ export interface Condition {
   service_type_ids: string[];
 }
 
+export interface Prefecture {
+  id: string;
+  name: string;
+}
+
 export interface Job {
   id: string;
   job_id: string;
@@ -76,6 +81,7 @@ export interface Job {
   salary_min: number;
   salary_max: number;
   salary_display_type: number;
+  prefectures: Prefecture;
 }
 
 export interface MastersAndJobs {
