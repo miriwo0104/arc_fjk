@@ -29,12 +29,12 @@ const SearchByBiz = ({ masters }: { masters: Masters }) => {
           scrollableNodeProps={{ ref: scrollableNodeRef }}
         >
           <div className="grid gap-4 sp:grid-cols-[repeat(auto-fill,minmax(146px,1fr))] sp:w-[calc(((146px_+16px)_*_36)_+_16px)] sp:px-4 sp:pb-8 sp:[&_a]:flex-shrink-0 sp:[&_a]:w-[146px] md:grid-cols-[repeat(auto-fill,minmax(195px,1fr))]">
-            {serviceTypes.map((type: ServiceType) => (
+            {serviceTypes.map((serviceType: ServiceType) => (
               <SearchItem
-                key={type.id}
-                linkUrl={`/list/?service_type_ids=${type.id}`}
-                imageUrl={`/top/biz/biz-${type.id}.webp`}
-                text={type.name}
+                key={serviceType.id}
+                linkUrl={`/list/?serviceTypeIds=${serviceType.id}`}
+                imageUrl={`/top/biz/biz-${serviceType.key}.webp`}
+                text={serviceType.name}
               ></SearchItem>
             ))}
           </div>
