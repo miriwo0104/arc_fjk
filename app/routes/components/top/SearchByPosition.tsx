@@ -9,7 +9,6 @@ const SearchByPosition = ({ masters }: { masters: Masters }) => {
   const scrollableNodeRef = React.createRef();
   const occupationTypes = masters.occupationTypes;
 
-  console.log(occupationTypes);
   return (
     <section className="my-20 md:my-[104px] md:px-7">
       <div className="md:max-w-[1040px] md:mx-auto">
@@ -30,7 +29,7 @@ const SearchByPosition = ({ masters }: { masters: Masters }) => {
             {occupationTypes.map((occupationType: OccupationType) => (
               <SearchItem
                 key={occupationType.id}
-                linkUrl={`/list?occupationTypeIds=${occupationType.id}`}
+                linkUrl={`/list?occupation_type_ids=${occupationType.id}`}
                 imageUrl={`/top/position/position-${occupationType.key}.webp`}
                 text={occupationType.name}
               ></SearchItem>
