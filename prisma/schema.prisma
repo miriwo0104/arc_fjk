@@ -24,8 +24,10 @@ model search_area_categories {
 model search_areas {
   id Int @id @default(autoincrement())
   name String
+  display_order Int
   search_area_category_id Int
   search_area_categories search_area_categories @relation(fields: [search_area_category_id], references: [id])
+  jobs jobs[]
 }
 
 model prefectures {
@@ -43,6 +45,8 @@ model service_type_categories {
 model service_types {
   id Int @id @default(autoincrement())
   name String
+  key String
+  display_order Int
   service_type_category_id Int
   service_type_categories service_type_categories @relation(fields: [service_type_category_id], references: [id])
   job_service_types job_service_types[]
@@ -58,8 +62,17 @@ model occupation_type_categories {
 model occupation_types {
   id Int @id @default(autoincrement())
   name String
+  key String
+  display_order Int
   occupation_type_category_id Int
   occupation_type_categories occupation_type_categories @relation(fields: [occupation_type_category_id], references: [id])
+  jobs jobs[]
+}
+
+model prefectures {
+    id Int @id
+    name String
+    jobs jobs[]
 }
 
 model jobs {
@@ -79,12 +92,16 @@ model jobs {
   salary_min Int
   salary_max Int
   salary_display_type Int
-  location_pref_id Int
+  prefectures_id Int
   location_city String
-  location_area_id Int
+  search_area_id Int
   job_description String
+  holiday_schedule String
   created_at DateTime @default(now())
   job_service_types job_service_types[]
+  occupation_types occupation_types @relation(fields: [occupation_type_id], references: [id])
+  prefectures prefectures @relation(fields: [prefectures_id], references: [id])
+  search_areas search_areas @relation(fields: [search_area_id], references: [id])
 }
 
 model job_service_types {

@@ -21,7 +21,7 @@ const FlowItem: React.FC<Props> = (props) => {
           </p>
         </div>
         <dl className="pt-10 px-3 pb-3 border-[3px] border-primary rounded bg-white sp:mt-[-34px] md:flex-1 md:py-6 md:pr-8 md:pl-[85px]">
-          <dt className="mb-1 text-2xl text-primary text-center font-bold md:mb-2 md:text-left md:text-[32px] md:leading-[1.8]">
+          <dt className="mb-1 text-2xl text-primary text-center font-black md:mb-2 md:text-left md:text-[32px] md:leading-[1.8]">
             {props.stepTitle}
           </dt>
           <dd className="text-sm leading-[1.8] md:text-base md:leading-[1.8]">

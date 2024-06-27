@@ -1,8 +1,24 @@
 import LabelLink from "../LabelLink";
 import TopHeading from "./TopHeading";
 import LabelList from "../LabelList";
+import type {
+  SearchAreaCategory,
+  SearchAreaCategories,
+  SearchArea,
+  Masters,
+} from "~/types";
 
-const SearchByArea = () => {
+const SearchByArea = ({ masters }: { masters: Masters }) => {
+  const searchAreaCategories = masters.searchAreaCategories.reduce((acc: SearchAreaCategories, category: SearchAreaCategory) => {
+    acc[category.key] = category;
+    return acc;
+  }, {});
+  const searchAreas = masters.searchAreas;
+  const searchAreasForTokyo = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['tokyo']['id']);
+  const searchAreasForKanto = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['kanto']['id']);
+  const searchAreasForKansai = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['kansai']['id']);
+  const searchAreasForSearchAreaCategoryOther = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['search-area-category-other']['id']);
+
   return (
     <section className="my-20 px-4 md:my-[104px] md:px-7">
       <div className="md:max-w-[1040px] md:mx-auto">
@@ -13,188 +29,60 @@ const SearchByArea = () => {
         ></TopHeading>
         <div>
           <LabelList>
-            <dt>東京都</dt>
+            <dt>{ searchAreaCategories['tokyo']['name'] }</dt>
             <dd>
               <LabelLink
                 linkUrl="/list"
                 text="東京都全域"
                 labelColor="tertiary"
               ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="千代田区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="中央区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="港区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="新宿区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="文京区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="台東区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="墨田区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="江東区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="品川区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="目黒区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="大田区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="世田谷区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="渋谷区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="中野区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="杉並区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="豊島区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="北区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="荒川区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="板橋区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="練馬区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="足立区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="葛飾区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="江戸川区"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="その他の東京エリア"
-                labelColor="tertiary"
-              ></LabelLink>
+              {searchAreasForTokyo.map((area: SearchArea) => (
+                <LabelLink
+                  key={area.id}
+                  linkUrl={`/list/?search_area_ids=${area.id}`}
+                  text={area.name}
+                  labelColor="tertiary"
+                ></LabelLink>
+              ))}
             </dd>
           </LabelList>
           <LabelList>
-            <dt>関東</dt>
+            <dt>{ searchAreaCategories['kanto']['name'] }</dt>
             <dd>
-              <LabelLink
-                linkUrl="/list"
-                text="神奈川県"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="埼玉県"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="千葉県"
-                labelColor="tertiary"
-              ></LabelLink>
+              {searchAreasForKanto.map((area: SearchArea) => (
+                <LabelLink
+                  key={area.id}
+                  linkUrl={`/list/?search_area_ids=${area.id}`}
+                  text={area.name}
+                  labelColor="tertiary"
+                ></LabelLink>
+              ))}
             </dd>
           </LabelList>
           <LabelList>
-            <dt>関西</dt>
+            <dt>{ searchAreaCategories['kansai']['name'] }</dt>
             <dd>
-              <LabelLink
-                linkUrl="/list"
-                text="大阪府"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="京都府"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="兵庫県"
-                labelColor="tertiary"
-              ></LabelLink>
-              <LabelLink
-                linkUrl="/list"
-                text="その他の関西エリア"
-                labelColor="tertiary"
-              ></LabelLink>
+              {searchAreasForKansai.map((area: SearchArea) => (
+                <LabelLink
+                  key={area.id}
+                  linkUrl={`/list/?search_area_ids=${area.id}`}
+                  text={area.name}
+                  labelColor="tertiary"
+                ></LabelLink>
+              ))}
             </dd>
           </LabelList>
           <LabelList>
-            <dt>その他</dt>
+            <dt>{ searchAreaCategories['search-area-category-other']['name'] }</dt>
             <dd>
-              <LabelLink
-                linkUrl="/list"
-                text="その他の道県"
-                labelColor="tertiary"
-              ></LabelLink>
+              {searchAreasForSearchAreaCategoryOther.map((area: SearchArea) => (
+                <LabelLink
+                  key={area.id}
+                  linkUrl={`/list/?search_area_ids=${area.id}`}
+                  text={area.name}
+                  labelColor="tertiary"
+                ></LabelLink>
+              ))}
             </dd>
           </LabelList>
         </div>

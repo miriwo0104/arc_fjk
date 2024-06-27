@@ -78,7 +78,7 @@ npm run local-migrate-reset
 ### テーブル削除 + マイグレーション + seed実行
 
 ```shellscript
-npm run local-migrate-reset-seed
+npm run local-migrate-reset-and-seed
 ```
 
 ## その他

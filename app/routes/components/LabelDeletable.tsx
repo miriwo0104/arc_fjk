@@ -1,14 +1,19 @@
 import React from "react";
+import type { Condition } from "~/types";
 
 type Props = {
   text: string;
   labelColor: string /* primaryが職種、secondaryが業態、tertiaryがエリア */;
+  handleSubCondition: (type: keyof Condition, value: string | string[]) => void;
+  type: keyof Condition;
+  value: string | string[];
 };
 
 const LabelDeletable: React.FC<Props> = (props) => {
   const [deleted, setDeleted] = React.useState(false);
   const stateToggle = () => {
     setDeleted(!deleted);
+    props.handleSubCondition(props.type, props.value);
   };
   return (
     <div
@@ -16,7 +21,7 @@ const LabelDeletable: React.FC<Props> = (props) => {
       onKeyDown={stateToggle}
       role="button"
       tabIndex={0}
-      className={`group relative inline-block px-3 py-2.5 rounded-full text-xs leading-[1.3] font-bold md:py-1 md:text-sm md:leading-[1.8] ${
+      className={`group relative inline-block px-3 py-2.5 rounded-full text-xs leading-[1.35] font-bold md:py-1 md:text-sm md:leading-[1.8] ${
         deleted ? "deleted" : ""
       } [&.deleted]:hidden ${
         props.labelColor

@@ -65,7 +65,7 @@ const Footer = () => {
           </div>
           <div className="md:mt-10 lg:mt-0">
             <dl>
-              <dt className="sp:hidden md:text-base md:font-medium md:leading-normal md:mb-2">
+              <dt className="sp:hidden md:text-base md:font-bold md:leading-normal md:mb-2">
                 求人検索
               </dt>
               <dd className="sp:grid sp:grid-cols-1 sp:gap-3 sp:max-w-[280px] sp:mx-auto md:flex md:max-w-[648px] md:gap-3 xl:gap-6 md:[&_button]:w-[200px]">
@@ -121,7 +121,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="mt-10 pt-8 border-t border-primary md:flex md:justify-between md:items-end md:mt-16">
-          <ul className="text-xs font-bold leading-normal sp:grid sp:grid-cols-1 sp:gap-6 md:flex md:items-end md:gap-10 md:text-sm md:leading-normal [&_a:hover]:text-primary">
+          <ul className="text-xs font-medium leading-normal sp:grid sp:grid-cols-1 sp:gap-6 md:flex md:items-end md:gap-10 md:text-sm md:leading-normal [&_a:hover]:text-primary">
             <li>
               <a
                 href="https://www.maproperties.co.jp/about?_gl=1*y6ys71*_ga*MzA5MzgzODMxLjE3MTE2ODIxODI.*_ga_KHB19H4MY5*MTcxODI2NDA4Ni41My4xLjE3MTgyNjQyNDUuNjAuMC4w"
@@ -160,7 +160,7 @@ const Footer = () => {
               </a>
             </li>
           </ul>
-          <small className="block text-xs leading-normal text-[#707070] sp:mt-8">
+          <small className="block text-xs leading-normal text-[#707070] font-medium sp:mt-8">
             © ️2024 エフジョブ求人 All rights reserved.
           </small>
         </div>
