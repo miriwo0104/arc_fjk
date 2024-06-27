@@ -3,16 +3,18 @@ import type { Condition } from "~/types";
 
 type Props = {
   text: string;
-  labelColor: string; /* primaryが職種、secondaryが業態、tertiaryがエリア */
-  handleAddCondition: (type: keyof Condition, value: string|string[]) => void;
-  handleSubCondition: (type: keyof Condition, value: string|string[]) => void;
+  labelColor: string /* primaryが職種、secondaryが業態、tertiaryがエリア */;
+  handleAddCondition: (type: keyof Condition, value: string | string[]) => void;
+  handleSubCondition: (type: keyof Condition, value: string | string[]) => void;
   type: keyof Condition;
-  value: string|string[];
+  value: string | string[];
   selectedConditions: Condition; // 追加
 };
 
 const LabelSelectable: React.FC<Props> = (props) => {
-  const isSelected = props.selectedConditions[props.type].includes(props.value as string);
+  const isSelected = props.selectedConditions[props.type].includes(
+    props.value as string
+  );
   const [selected, setSelected] = React.useState(isSelected);
 
   const stateToggle = () => {
@@ -35,7 +37,7 @@ const LabelSelectable: React.FC<Props> = (props) => {
       onKeyDown={stateToggle}
       role="button"
       tabIndex={0}
-      className={`inline-block px-3 py-1 rounded-full leading-snug text-sm font-bold border border-white ${
+      className={`inline-block px-3 py-2.5 rounded-full text-xs leading-[1.35] font-bold md:py-1 md:text-sm md:leading-[1.8] border border-white ${
         selected ? "selected" : ""
       } ${
         props.labelColor

@@ -1117,7 +1117,7 @@ const SearchModal: React.FC<Props> = (props) => {
       </div>
       {/* 固定ボタン start */}
       <div className="fixed bottom-0 left-0 w-full bg-white">
-        <div className="flex justify-center gap-3 w-full p-4 md:gap-6 sp:[&_button]:w-full sp:[&_button]:text-sm md:[&_button]:min-w-[327px]">
+        <div className="flex justify-center gap-3 w-full p-4 md:gap-6 [&_button]:py-3.5 sp:[&_button]:w-full sp:[&_button]:text-sm md:[&_button]:min-w-[280px]">
           <MediumButton
             text="選択をクリア"
             color="gray"
