@@ -88,7 +88,8 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
           { last_update_datetime: 'desc' }
         ],
       include: {
-        prefectures: true
+        prefectures: true,
+        occupation_types: true
       }
       }),
     ]);
@@ -179,7 +180,7 @@ export default function Result() {
                     holiday={job.holiday_schedule === null ? "" : job.holiday_schedule}
                     linkUrl="/detail"
                   >
-                    <li>店長候補</li>
+                    <li>{job.occupation_types.name}</li>
                     <li>ラーメン / つけ麺</li>
                   </ResultItem>
                 ))}
