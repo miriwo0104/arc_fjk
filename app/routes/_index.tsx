@@ -66,11 +66,26 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
       occupationTypes
     ] = await Promise.all([
       context.db.search_area_categories.findMany(),
-      context.db.search_areas.findMany(),
+      context.db.search_areas.findMany({
+        orderBy: [
+          { search_area_category_id: 'asc' },
+          { display_order: 'asc' }
+        ]
+      }),
       context.db.service_type_categories.findMany(),
-      context.db.service_types.findMany(),
+      context.db.service_types.findMany({
+        orderBy: [
+          { service_type_category_id: 'asc' },
+          { display_order: 'asc' }
+        ]
+      }),
       context.db.occupation_type_categories.findMany(),
-      context.db.occupation_types.findMany(),
+      context.db.occupation_types.findMany({
+        orderBy: [
+          { occupation_type_category_id: 'asc' },
+          { display_order: 'asc' }
+        ]
+      }),
     ]);
     return {
       searchAreaCategories,

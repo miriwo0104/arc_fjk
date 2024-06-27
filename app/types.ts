@@ -11,6 +11,7 @@ export interface SearchAreaCategories {
 export interface SearchArea {
   id: string;
   name: string;
+  display_order: number;
   search_area_category_id: string;
 }
 
@@ -27,6 +28,8 @@ export interface ServiceTypeCategories {
 export interface ServiceType {
   id: string;
   name: string;
+  key: string;
+  display_order: number;
   service_type_category_id: string;
 }
 
@@ -43,6 +46,8 @@ export interface OccupationTypeCategory {
 export interface OccupationType {
   id: string;
   name: string;
+  key: string;
+  display_order: number;
   occupation_type_category_id: string;
 }
 

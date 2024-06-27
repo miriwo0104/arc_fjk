@@ -12,6 +12,7 @@ const SearchByPosition = ({ masters }: { masters: Masters }) => {
   const scrollableNodeRef = React.createRef();
   const occupationTypes = masters.occupationTypes;
 
+  console.log(occupationTypes);
   return (
     <section className="my-20 md:my-[104px] md:px-7">
       <div className="md:max-w-[1040px] md:mx-auto">
@@ -29,12 +30,12 @@ const SearchByPosition = ({ masters }: { masters: Masters }) => {
           scrollableNodeProps={{ ref: scrollableNodeRef }}
         >
           <div className="grid gap-4 sp:grid-cols-[repeat(auto-fill,minmax(146px,1fr))] sp:w-[calc(((146px_+16px)_*_26)_+_16px)] sp:px-4 sp:pb-8 sp:[&_a]:flex-shrink-0 sp:[&_a]:w-[146px] md:grid-cols-[repeat(auto-fill,minmax(195px,1fr))]">
-            {occupationTypes.map((type: OccupationType) => (
+            {occupationTypes.map((occupationType: OccupationType) => (
               <SearchItem
-                key={type.id}
-                linkUrl={`/list?occupation_type_ids=${type.id}`}
-                imageUrl={`/top/position/position-${type.id}.webp`}
-                text={type.name}
+                key={occupationType.id}
+                linkUrl={`/list?occupationTypeIds=${occupationType.id}`}
+                imageUrl={`/top/position/position-${occupationType.key}.webp`}
+                text={occupationType.name}
               ></SearchItem>
             ))}
           </div>
