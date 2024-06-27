@@ -80,7 +80,7 @@ const SearchByArea = ({ masters }: { masters: Masters }) => {
                   key={area.id}
                   linkUrl={`/list/?search_area_ids=${area.id}`}
                   text={area.name}
-                  labelColor="terrestrial"
+                  labelColor="tertiary"
                 ></LabelLink>
               ))}
             </dd>
