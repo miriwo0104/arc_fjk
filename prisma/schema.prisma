@@ -28,6 +28,11 @@ model search_areas {
   search_area_categories search_area_categories @relation(fields: [search_area_category_id], references: [id])
 }
 
+model prefectures {
+  id Int @id
+  name String
+}
+
 model service_type_categories {
   id Int @id @default(autoincrement())
   key String
