@@ -29,7 +29,7 @@ const SearchByPosition = ({ masters }: { masters: Masters }) => {
             {occupationTypes.map((occupationType: OccupationType) => (
               <SearchItem
                 key={occupationType.id}
-                linkUrl={`/list?occupationTypeIds=${occupationType.id}`}
+                linkUrl={`/list?occupation_type_ids=${occupationType.id}`}
                 imageUrl={`/top/position/position-${occupationType.key}.webp`}
                 text={occupationType.name}
               ></SearchItem>

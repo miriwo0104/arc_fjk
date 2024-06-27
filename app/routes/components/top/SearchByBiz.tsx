@@ -32,7 +32,7 @@ const SearchByBiz = ({ masters }: { masters: Masters }) => {
             {serviceTypes.map((serviceType: ServiceType) => (
               <SearchItem
                 key={serviceType.id}
-                linkUrl={`/list/?serviceTypeIds=${serviceType.id}`}
+                linkUrl={`/list/?service_type_ids=${serviceType.id}`}
                 imageUrl={`/top/biz/biz-${serviceType.key}.webp`}
                 text={serviceType.name}
               ></SearchItem>
