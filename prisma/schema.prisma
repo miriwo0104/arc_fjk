@@ -87,7 +87,7 @@ model jobs {
   salary_min Int
   salary_max Int
   salary_display_type Int
-  prefectures_id Int
+  prefecture_id Int
   location_city String
   search_area_id Int
   job_description String
@@ -95,7 +95,7 @@ model jobs {
   created_at DateTime @default(now())
   job_service_types job_service_types[]
   occupation_types occupation_types @relation(fields: [occupation_type_id], references: [id])
-  prefectures prefectures @relation(fields: [prefectures_id], references: [id])
+  prefectures prefectures @relation(fields: [prefecture_id], references: [id])
   search_areas search_areas @relation(fields: [search_area_id], references: [id])
 }
 
