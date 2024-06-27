@@ -83,6 +83,7 @@ export interface Job {
   salary_display_type: number;
   prefectures: Prefecture;
   occupation_type: OccupationType;
+  job_service_types: ServiceType[];
 }
 
 export interface MastersAndJobs {

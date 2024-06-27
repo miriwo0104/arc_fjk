@@ -89,7 +89,12 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
         ],
       include: {
         prefectures: true,
-        occupation_types: true
+        occupation_types: true,
+        job_service_types: {
+          include: {
+            service_types: true
+          }
+        }
       }
       }),
     ]);
@@ -181,7 +186,9 @@ export default function Result() {
                     linkUrl="/detail"
                   >
                     <li>{job.occupation_types.name}</li>
-                    <li>ラーメン / つけ麺</li>
+                    {job.job_service_types.map(serviceType => (
+                      <li key={serviceType.id}>{serviceType.service_types.name}</li>
+                    ))}
                   </ResultItem>
                 ))}
               </div>
