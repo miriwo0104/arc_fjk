@@ -217,6 +217,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
             handleResetConditions={handleResetConditions}
             handleVisibleToFalse={handleVisibleToFalse}
             selectedConditions={selectedConditions}
+            setSelectedConditions={setSelectedConditions} 
           ></SearchModal>
         )}
       </div>

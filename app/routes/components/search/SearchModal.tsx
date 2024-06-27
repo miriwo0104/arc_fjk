@@ -27,17 +27,24 @@ type Props = {
   handleResetConditions: () => void;
   handleVisibleToFalse: () => void;
   selectedConditions: Condition;
+  setSelectedConditions: Dispatch<React.SetStateAction<Condition>>;
 };
 
 const SearchModal: React.FC<Props> = (props) => {
   const [tabIndex, setTabIndex] = React.useState(props.activeTab);
+  const [initialConditions] = React.useState<Condition>(props.selectedConditions);
   const handleAddCondition = props.handleAddCondition;
   const handleSubCondition = props.handleSubCondition;
   const handleResetConditions = props.handleResetConditions;
   const handleVisibleToFalse = props.handleVisibleToFalse;
   const selectedConditions = props.selectedConditions;
-
   const masters = props.masters;
+
+  const handleClose = () => {
+    props.setSelectedConditions(initialConditions);
+    handleVisibleToFalse();
+  };
+
   const searchAreaCategories = masters.searchAreaCategories.reduce(
     (acc: SearchAreaCategories, category: SearchAreaCategory) => {
       acc[category.key] = category;
@@ -207,15 +214,15 @@ const SearchModal: React.FC<Props> = (props) => {
     <div className="fixed inset-0 overflow-auto z-50 opacity-0 transition-opacity duration-500 group-[&.entered]:opacity-100">
       <div className="fixed inset-0 bg-black/10"></div>
       <div className="relative bg-white">
-        <button className="fixed top-2 right-2 md:top-4 lg:right-14 z-10">
+      <button className="fixed top-2 right-2 md:top-4 lg:right-14 z-10">
           <span
             className="flex items-center justify-center rounded-full bg-primary w-[72px] aspect-square md:w-20"
-            onClick={handleVisibleToFalse}
+            onClick={handleClose}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
-                handleVisibleToFalse();
+                handleClose();
               }
             }}
           >
