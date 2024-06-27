@@ -23,12 +23,12 @@ const SearchByBiz = ({ masters }: { masters: Masters }) => {
           ></TopHeading>
         </div>
         <SimpleBar
-          className="sp:max-w-full sp:overflow-y-hidden sp:[&_.simplebar-scrollbar:before]:inset-0 sp:[&_.simplebar-scrollbar.simplebar-visible:before]:opacity-100 sp:[&_.simplebar-scrollbar:before]:bg-primary sp:[&_.simplebar-track.simplebar-horizontal]:mx-4 sp:[&_.simplebar-track.simplebar-horizontal]:h-1 sp:[&_.simplebar-track.simplebar-horizontal]:rounded sp:[&_.simplebar-track.simplebar-horizontal]:bg-gray-200 md:[&_div]:!overflow-visible"
+          className="sp:max-w-full sp:overflow-y-hidden sp:[&_.simplebar-scrollbar:before]:inset-0 sp:[&_.simplebar-scrollbar.simplebar-visible:before]:opacity-100 sp:[&_.simplebar-scrollbar:before]:bg-primary sp:[&_.simplebar-track.simplebar-horizontal]:mx-4 sp:[&_.simplebar-track.simplebar-horizontal]:h-1 sp:[&_.simplebar-track.simplebar-horizontal]:rounded sp:[&_.simplebar-track.simplebar-horizontal]:bg-gray/25 md:[&_div]:!overflow-visible"
           forceVisible="x"
           autoHide={false}
           scrollableNodeProps={{ ref: scrollableNodeRef }}
         >
-          <div className="grid gap-4 sp:grid-cols-[repeat(auto-fill,minmax(146px,1fr))] sp:w-[calc(((146px_+16px)_*_35)_+_16px)] sp:px-4 sp:pb-8 sp:[&_a]:flex-shrink-0 sp:[&_a]:w-[146px] md:grid-cols-[repeat(auto-fill,minmax(195px,1fr))]">
+          <div className="grid gap-4 sp:grid-cols-[repeat(auto-fill,minmax(146px,1fr))] sp:w-[calc(((146px_+16px)_*_36)_+_16px)] sp:px-4 sp:pb-8 sp:[&_a]:flex-shrink-0 sp:[&_a]:w-[146px] md:grid-cols-[repeat(auto-fill,minmax(195px,1fr))]">
             {serviceTypes.map((type: ServiceType) => (
               <SearchItem
                 key={type.id}
