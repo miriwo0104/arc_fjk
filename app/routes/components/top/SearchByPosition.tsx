@@ -9,7 +9,6 @@ const SearchByPosition = ({ masters }: { masters: Masters }) => {
   const scrollableNodeRef = React.createRef();
   const occupationTypes = masters.occupationTypes;
 
-  console.log(occupationTypes);
   return (
     <section className="my-20 md:my-[104px] md:px-7">
       <div className="md:max-w-[1040px] md:mx-auto">
