@@ -32,24 +32,13 @@ const TopPickUp = () => {
             320: {
               slidesPerView: 1.3,
               spaceBetween: 16,
+              centeredSlides: true,
             },
-            640: {
-              slidesPerView: 2.3,
-              spaceBetween: 16,
-              initialSlide: 1,
-            },
-            1040: {
-              slidesPerView: 3.3,
+            768: {
+              slidesPerView: 3,
               spaceBetween: 24,
-              initialSlide: 1,
-            },
-            1440: {
-              slidesPerView: 4,
-              spaceBetween: 24,
-              initialSlide: 1,
             },
           }}
-          centeredSlides={true}
           onSlideChange={() => console.log("slide change")}
           onSwiper={(swiper) => console.log(swiper)}
         >
