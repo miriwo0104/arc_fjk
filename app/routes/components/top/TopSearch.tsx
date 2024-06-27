@@ -4,6 +4,7 @@ import TopSearchButton from "./TopSearchButton";
 import MediumButton from "../MediumButton";
 import LabelDeletable from "../LabelDeletable";
 import SearchModal from "../search/SearchModal";
+import { useTransition } from "react-transition-state";
 import type { Masters, Condition } from "~/types";
 
 const initialState: Condition = {
@@ -15,47 +16,67 @@ const initialState: Condition = {
 const TopSearch = ({ masters }: { masters: Masters }) => {
   const [visible, setVisible] = React.useState(false);
   const [number, setNumber] = React.useState(0);
-  const [selectedConditions, setSelectedConditions] = React.useState<Condition>(initialState);
+  const [selectedConditions, setSelectedConditions] =
+    React.useState<Condition>(initialState);
   const navigate = useNavigate(); // useNavigate フックを使用
+
+  // モーダル開閉アニメーション用
+  const [{ status }, transitionToggle] = useTransition({
+    timeout: 1,
+  });
 
   const stateToggle0 = () => {
     setVisible(!visible);
     setNumber(0);
+    transitionToggle(true);
   };
 
   const stateToggle1 = () => {
     setVisible(!visible);
     setNumber(1);
+    transitionToggle(true);
   };
 
   const stateToggle2 = () => {
     setVisible(!visible);
     setNumber(2);
+    transitionToggle(true);
   };
 
   const handleVisibleToFalse = () => {
-    setVisible(false);
+    transitionToggle(false);
+    setTimeout(() => {
+      setVisible(false);
+    }, 1000);
   };
 
   // 検索条件の追加
-  const handleAddCondition = (type: keyof Condition, value: string|string[]) => {
+  const handleAddCondition = (
+    type: keyof Condition,
+    value: string | string[]
+  ) => {
     setSelectedConditions((prevConditions) => {
       const newValue = Array.isArray(value) ? value : [value];
-      const updateValue = newValue.filter((id) => !prevConditions[type].includes(id));
+      const updateValue = newValue.filter(
+        (id) => !prevConditions[type].includes(id)
+      );
       return {
         ...prevConditions,
-        [type]: [...prevConditions[type], ...updateValue]
-      }
-  });
+        [type]: [...prevConditions[type], ...updateValue],
+      };
+    });
   };
 
   // 検索条件の削除
-  const handleSubCondition = (type: keyof Condition, value: string|string[]) => {
+  const handleSubCondition = (
+    type: keyof Condition,
+    value: string | string[]
+  ) => {
     setSelectedConditions((prevConditions) => {
       const newValues = Array.isArray(value) ? value : [value];
       return {
         ...prevConditions,
-        [type]: prevConditions[type].filter((id) => !newValues.includes(id))
+        [type]: prevConditions[type].filter((id) => !newValues.includes(id)),
       };
     });
   };
@@ -71,7 +92,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
     Object.keys(conditions).forEach((key) => {
       const value = conditions[key as keyof Condition];
       if (value.length > 0) {
-        params.append(key, value.join(','));
+        params.append(key, value.join(","));
       }
     });
     return params.toString();
@@ -79,10 +100,11 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
 
   // 検索ボタンをクリックしたときの処理
   const handleSearchClick = () => {
-    const queryParams = JSON.stringify(selectedConditions) === JSON.stringify(initialState)
-    ? ''
-    : `?${generateQueryParams(selectedConditions)}`;
-  
+    const queryParams =
+      JSON.stringify(selectedConditions) === JSON.stringify(initialState)
+        ? ""
+        : `?${generateQueryParams(selectedConditions)}`;
+
     navigate(`/list${queryParams}`);
   };
 
@@ -122,42 +144,61 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
                 handler={stateToggle2}
               ></TopSearchButton>
             </div>
-            {Object.keys(selectedConditions).some(key => selectedConditions[key as keyof Condition].length > 0) && (
+            {Object.keys(selectedConditions).some(
+              (key) => selectedConditions[key as keyof Condition].length > 0
+            ) && (
               <dl className="mt-4 pt-4 px-2 pb-2 text-center rounded-lg bg-white shadow-[2px_2px_6px_0_rgba(51,51,51,0.25)] md:pt-2 md:pb-3">
                 <dt className="mb-2 font-bold text-base text-primary leading-[1.8] md:mb-1 md:text-lg md:leading-[1.8]">
                   選択した条件
                 </dt>
                 <dd className="[&>div]:m-2 md:[&>div]:m-1">
                   {Object.keys(selectedConditions).map((key) => {
-                    const labelColor = key === 'occupation_type_ids' ? 'primary' :
-                                       key === 'service_type_ids' ? 'secondary' :
-                                       key === 'search_area_ids' ? 'tertiary' : 'default';
-                    return selectedConditions[key as keyof Condition].map((id) => {
-                      let text = id;
-                      if (key === 'occupation_type_ids') {
-                        text = masters.occupationTypes.find((item) => item.id === id)?.name || id;
-                      } else if (key === 'service_type_ids') {
-                        text = masters.serviceTypes.find((item) => item.id === id)?.name || id;
-                      } else if (key === 'search_area_ids') {
-                        text = masters.searchAreas.find((item) => item.id === id)?.name || id;
+                    const labelColor =
+                      key === "occupation_type_ids"
+                        ? "primary"
+                        : key === "service_type_ids"
+                        ? "secondary"
+                        : key === "search_area_ids"
+                        ? "tertiary"
+                        : "default";
+                    return selectedConditions[key as keyof Condition].map(
+                      (id) => {
+                        let text = id;
+                        if (key === "occupation_type_ids") {
+                          text =
+                            masters.occupationTypes.find(
+                              (item) => item.id === id
+                            )?.name || id;
+                        } else if (key === "service_type_ids") {
+                          text =
+                            masters.serviceTypes.find((item) => item.id === id)
+                              ?.name || id;
+                        } else if (key === "search_area_ids") {
+                          text =
+                            masters.searchAreas.find((item) => item.id === id)
+                              ?.name || id;
+                        }
+                        return (
+                          <LabelDeletable
+                            key={id}
+                            text={text}
+                            labelColor={labelColor}
+                            handleSubCondition={handleSubCondition}
+                            type={key as keyof Condition}
+                            value={id}
+                          />
+                        );
                       }
-                      return (
-                        <LabelDeletable
-                          key={id}
-                          text={text}
-                          labelColor={labelColor}
-                          handleSubCondition={handleSubCondition}
-                          type={key as keyof Condition}
-                          value={id}
-                        />
-                      );
-                    });
+                    );
                   })}
                 </dd>
               </dl>
             )}
             <div className="mt-4 text-center max-w-[280px] mx-auto [&_button]:w-full">
-              <MediumButton text="この条件で検索する" handler={handleSearchClick}></MediumButton>
+              <MediumButton
+                text="この条件で検索する"
+                handler={handleSearchClick}
+              ></MediumButton>
             </div>
           </div>
         </div>
@@ -165,18 +206,20 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
           <div className="bg-white h-3 translate-y-[-6px] rounded-md md:translate-y-[-8px]"></div>
         </div>
       </section>
-      {visible && (
-        <SearchModal
-          setVisible={setVisible}
-          activeTab={number}
-          masters={masters}
-          handleAddCondition={handleAddCondition}
-          handleSubCondition={handleSubCondition}
-          handleResetConditions={handleResetConditions}
-          handleVisibleToFalse={handleVisibleToFalse}
-          selectedConditions={selectedConditions}
-        ></SearchModal>
-      )}
+      <div className={`group ${status}`}>
+        {visible && (
+          <SearchModal
+            setVisible={setVisible}
+            activeTab={number}
+            masters={masters}
+            handleAddCondition={handleAddCondition}
+            handleSubCondition={handleSubCondition}
+            handleResetConditions={handleResetConditions}
+            handleVisibleToFalse={handleVisibleToFalse}
+            selectedConditions={selectedConditions}
+          ></SearchModal>
+        )}
+      </div>
     </>
   );
 };

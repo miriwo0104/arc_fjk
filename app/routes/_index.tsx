@@ -1,5 +1,5 @@
 import type { MetaFunction, LoaderFunctionArgs } from "@remix-run/cloudflare";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useScrollToAnchor } from "./components/useScrollToAnchor";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -16,7 +16,6 @@ import Recommend from "./components/top/Recommend";
 import Flow from "./components/top/Flow";
 import Contact2 from "./components/top/Contact2";
 import Loading from "./components/Loading";
-import { CSSTransition } from "react-transition-group";
 
 import { useLoaderData } from "@remix-run/react";
 import type { Masters } from "~/types";
@@ -63,7 +62,7 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
       serviceTypeCategories,
       serviceTypes,
       occupationTypeCategories,
-      occupationTypes
+      occupationTypes,
     ] = await Promise.all([
       context.db.search_area_categories.findMany(),
       context.db.search_areas.findMany({
@@ -99,14 +98,9 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
     console.error("Failed to load masters:", error);
     throw new Response("Internal Server Error", { status: 500 });
   }
-}
+};
 
 export default function Index() {
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    setLoading(false);
-  }, []);
-
   const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
   useEffect(() => {
     scrollToAnchor();
@@ -132,9 +126,7 @@ export default function Index() {
         <Contact2></Contact2>
       </main>
       <Footer></Footer>
-      <CSSTransition in={loading} timeout={500} unmountOnExit>
-        <Loading></Loading>
-      </CSSTransition>
+      <Loading></Loading>
     </div>
   );
 }

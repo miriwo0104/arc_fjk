@@ -3,10 +3,7 @@ import SimpleBar from "simplebar-react";
 import "simplebar-react/dist/simplebar.min.css";
 import SearchItem from "./SearchItem";
 import TopHeading from "./TopHeading";
-import type {
-  OccupationType,
-  Masters,
-} from "~/types";
+import type { OccupationType, Masters } from "~/types";
 
 const SearchByPosition = ({ masters }: { masters: Masters }) => {
   const scrollableNodeRef = React.createRef();
@@ -24,7 +21,7 @@ const SearchByPosition = ({ masters }: { masters: Masters }) => {
           ></TopHeading>
         </div>
         <SimpleBar
-          className="sp:max-w-full sp:overflow-y-hidden sp:[&_.simplebar-scrollbar:before]:inset-0 sp:[&_.simplebar-scrollbar.simplebar-visible:before]:opacity-100 sp:[&_.simplebar-scrollbar:before]:bg-primary sp:[&_.simplebar-track.simplebar-horizontal]:mx-4 sp:[&_.simplebar-track.simplebar-horizontal]:h-1 sp:[&_.simplebar-track.simplebar-horizontal]:rounded sp:[&_.simplebar-track.simplebar-horizontal]:bg-gray-200 md:[&_div]:!overflow-visible"
+          className="sp:max-w-full sp:overflow-y-hidden sp:[&_.simplebar-scrollbar:before]:inset-0 sp:[&_.simplebar-scrollbar.simplebar-visible:before]:opacity-100 sp:[&_.simplebar-scrollbar:before]:bg-primary sp:[&_.simplebar-track.simplebar-horizontal]:mx-4 sp:[&_.simplebar-track.simplebar-horizontal]:h-1 sp:[&_.simplebar-track.simplebar-horizontal]:rounded sp:[&_.simplebar-track.simplebar-horizontal]:bg-gray/25 md:[&_div]:!overflow-visible"
           forceVisible="x"
           autoHide={false}
           scrollableNodeProps={{ ref: scrollableNodeRef }}
