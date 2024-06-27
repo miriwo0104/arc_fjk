@@ -208,22 +208,22 @@ const SearchModal: React.FC<Props> = (props) => {
       <div className="fixed inset-0 bg-black/10"></div>
       <div className="relative bg-white">
         <button className="fixed top-2 right-2 md:top-4 lg:right-14 z-10">
-          <span className="flex items-center justify-center rounded-full bg-primary w-[72px] aspect-square md:w-20">
+          <span
+            className="flex items-center justify-center rounded-full bg-primary w-[72px] aspect-square md:w-20"
+            onClick={handleVisibleToFalse}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                handleVisibleToFalse();
+              }
+            }}
+          >
             <span className="block">
               <svg className="block w-4 h-4 mx-auto fill-white">
                 <use xlinkHref="/symbol-defs.svg#icon-delete"></use>
               </svg>
-              <span
-                className="block mt-2 text-white text-[10px] font-bold tracking-none leading-none"
-                onClick={handleVisibleToFalse}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    handleVisibleToFalse();
-                  }
-                }}
-              >
+              <span className="block mt-2 text-white text-[10px] font-bold tracking-none leading-none">
                 閉じる
               </span>
             </span>
