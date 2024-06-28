@@ -213,9 +213,9 @@ const SearchModal: React.FC<Props> = (props) => {
     );
 
   return (
-    <div className="fixed inset-0 overflow-auto z-50 opacity-0 transition-opacity duration-500 group-[.entered]:opacity-100">
+    <div className="fixed inset-0 overflow-auto z-50 opacity-0 transition-opacity duration-500 group-[.entered]:opacity-100 overscroll-contain">
       <div className="fixed inset-0 bg-black/10"></div>
-      <div className="relative bg-white">
+      <div className="relative bg-white min-h-[100vh_+_1px]">
         <button className="fixed top-0 right-0 z-10 md:top-10 md:right-10 lg:right-14">
           <span
             className="inline-block aspect-square sp:p-4"
@@ -294,7 +294,7 @@ const SearchModal: React.FC<Props> = (props) => {
             </TabList>
 
             <TabPanel>
-              <div>
+              <div className="min-h-[calc(100vh_-_176px)]">
                 <LabelList>
                   <dt>{serviceTypeCategories["japanese-cuisine"]["name"]}</dt>
                   <dd>
@@ -642,7 +642,7 @@ const SearchModal: React.FC<Props> = (props) => {
               </div>
             </TabPanel>
             <TabPanel>
-              <div>
+              <div className="min-h-[calc(100vh_-_176px)]">
                 <LabelList>
                   <dt>
                     {
@@ -1028,7 +1028,7 @@ const SearchModal: React.FC<Props> = (props) => {
               </div>
             </TabPanel>
             <TabPanel>
-              <div>
+              <div className="min-h-[calc(100vh_-_176px)]">
                 <LabelList>
                   <dt>{searchAreaCategories["tokyo"]["name"]}</dt>
                   <dd>
