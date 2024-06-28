@@ -14,7 +14,11 @@ const Contact1Item: React.FC<Props> = (props) => {
       className={`group ${props.color} rounded-lg bg-white overflow-hidden md:flex`}
     >
       <figure className="md:w-[44%]">
-        <img src={props.imgUrl} alt="" />
+        <img
+          src={props.imgUrl}
+          alt=""
+          className="w-full h-full object-cover object-center"
+        />
       </figure>
       <div className="p-5 md:w-[56%] md:grid md:items-center md:py-6 md:px-6 md:px-10">
         <div>
