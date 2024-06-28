@@ -87,6 +87,14 @@ export interface Job {
 }
 
 export interface MastersAndJobs {
-  masters: Masters;
+  searchAreaCategories: SearchAreaCategories;
+  searchAreas: SearchArea[];
+  serviceTypeCategories: ServiceTypeCategory[];
+  serviceTypes: ServiceType[];
+  occupationTypeCategories: OccupationTypeCategory[];
+  occupationTypes: OccupationType[];
   jobs: Job[];
+  parameterOccupationTypeIds: string[];
+  parameterSearchAreaIds: string[];
+  parameterServiceTypeIds: string[];
 }

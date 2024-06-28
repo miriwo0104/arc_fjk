@@ -1,5 +1,5 @@
 import type { MetaFunction, LoaderFunctionArgs } from "@remix-run/cloudflare";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useScrollToAnchor } from "./components/useScrollToAnchor";
 import { useInView } from "react-intersection-observer";
 import Header from "./components/Header";
@@ -9,13 +9,13 @@ import Sidebar from "./components/list/Sidebar";
 import SelectedArea from "./components/list/SelectedArea";
 import ResultItem from "./components/list/ResultItem";
 import Pagination from "./components/list/Pagination";
-import ZeroFound from "./components/list/ZeroFound";
 import SpFixedArea from "./components/list/SpFixedArea";
 import Contact2 from "./components/top/Contact2";
 import SpSearchButton from "./components/list/SpSearchButton";
 
-import { useLoaderData } from "@remix-run/react";
-import type { Masters, MastersAndJobs } from "~/types";
+
+import { useSearchParams, useLoaderData } from "@remix-run/react";
+import type { MastersAndJobs } from "~/types";
 
 export const meta: MetaFunction = () => {
   return [
@@ -51,7 +51,12 @@ export const meta: MetaFunction = () => {
   ];
 };
 
-export const loader = async ({ context }: LoaderFunctionArgs) => {
+export const loader = async ({ request, context }: LoaderFunctionArgs) => {
+  const url = new URL(request.url);
+  const parameterOccupationTypeIds = url.searchParams.get("occupation_type_ids")?.split(",").map(Number) || [];
+  const parameterSearchAreaIds = url.searchParams.get("search_area_ids")?.split(",").map(Number) || [];
+  const parameterServiceTypeIds = url.searchParams.get("service_type_ids")?.split(",").map(Number) || [];
+
   try {
     const [
       searchAreaCategories,
@@ -84,21 +89,46 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
         ]
       }),
       context.db.jobs.findMany({
+        where: {
+          ...(parameterOccupationTypeIds.length > 0 && {
+            occupation_type_id: {
+              in: parameterOccupationTypeIds.map(id => id)
+            }
+          }),
+          ...(parameterSearchAreaIds.length > 0 && {
+            parameterSrefecture_id: {
+              in: parameterSearchAreaIds.map(id => id)
+            }
+          }),
+          ...(parameterServiceTypeIds.length > 0 && {
+            job_service_types: {
+              some: {
+                service_type_id: {
+                  in: parameterServiceTypeIds.map(id => id)
+                }
+              }
+            }
+          })
+        },
         orderBy: [
           { last_update_datetime: 'desc' }
         ],
-      include: {
-        prefectures: true,
-        occupation_types: true,
-        job_service_types: {
-          include: {
-            service_types: true
+        include: {
+          prefectures: true,
+          occupation_types: true,
+          job_service_types: {
+            include: {
+              service_types: true
+            }
           }
         }
-      }
       }),
     ]);
+
     return {
+      parameterOccupationTypeIds,
+      parameterSearchAreaIds,
+      parameterServiceTypeIds,
       searchAreaCategories,
       searchAreas,
       serviceTypeCategories,
@@ -108,10 +138,10 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
       jobs,
     };
   } catch (error) {
-    console.error("Failed to load masters:", error);
+    console.error("Failed to load masters and jobs:", error);
     throw new Response("Internal Server Error", { status: 500 });
   }
-}
+};
 
 export default function Result() {
   const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
@@ -126,8 +156,25 @@ export default function Result() {
   });
 
   const mastersAndJobs = useLoaderData<MastersAndJobs>();
-  const masters = mastersAndJobs.masters;
+  const masters = {
+    searchAreaCategories: mastersAndJobs.searchAreaCategories,
+    searchAreas: mastersAndJobs.searchAreas,
+    serviceTypeCategories: mastersAndJobs.serviceTypeCategories,
+    serviceTypes: mastersAndJobs.serviceTypes,
+    occupationTypeCategories: mastersAndJobs.occupationTypeCategories,
+    occupationTypes: mastersAndJobs.occupationTypes,
+  };
+  const parameterOccupationTypeIds = mastersAndJobs.parameterOccupationTypeIds;
+  const parameterSearchAreaIds = mastersAndJobs.parameterSearchAreaIds;
+  const parameterServiceTypeIds = mastersAndJobs.parameterServiceTypeIds;
+  const [selectedConditions, setSelectedConditions] = useState({
+    occupation_type_ids: parameterOccupationTypeIds,
+    search_area_ids: parameterSearchAreaIds,
+    service_type_ids: parameterServiceTypeIds,
+  });
   const jobs = mastersAndJobs.jobs;
+  const jobsCount = jobs.length;
+  const jobsCountText = jobsCount.toLocaleString();
 
   return (
     <div>
@@ -146,7 +193,11 @@ export default function Result() {
                 求人一覧
               </h2>
               <div className="my-8">
-                <SelectedArea></SelectedArea>
+                <SelectedArea
+                  selectedConditions={selectedConditions}
+                  setSelectedConditions={setSelectedConditions}
+                  masters={masters}
+                ></SelectedArea>
               </div>
               <div className="md:hidden flex justify-center mt-8 mb-14 [&>button]:w-[280px]">
                 <SpSearchButton></SpSearchButton>
@@ -154,7 +205,7 @@ export default function Result() {
               <div className="flex items-center justify-between mt-8 mb-6">
                 <p className="text-sm font-bold leading-normal">
                   <strong className="mr-1 text-2xl text-primary font-bold">
-                    1,000
+                    { jobsCountText }
                   </strong>
                   件中 <strong className="mx-1 text-lg font-bold">1〜20</strong>
                   件表示
