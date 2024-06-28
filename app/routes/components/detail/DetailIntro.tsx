@@ -8,7 +8,7 @@ type Props = {
 
 const DetailIntro: React.FC<Props> = (props) => {
   return (
-    <section className="my-14 md:my-[96px]">
+    <section className="my-14 font-medium md:my-[96px]">
       <h3 className="relative mb-6 py-4 pl-6 pr-[107px] bg-primary-light text-2xl text-primary font-black leading-normal rounded-lg md:pl-8 md:pr-[152px] md:text-[28px] md:leading-normal">
         {props.title}
         <figure className="absolute right-0 bottom-0 w-[107px] md:w-[128px]">

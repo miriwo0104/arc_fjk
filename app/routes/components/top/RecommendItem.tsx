@@ -36,7 +36,7 @@ const RecommendItem: React.FC<Props> = (props) => {
           </h4>
         </div>
       </div>
-      <div className="text-sm leading-[1.8] md:text-base md:leading-[1.8]">
+      <div className="text-sm leading-[1.8] font-medium md:text-base md:leading-[1.8]">
         {props.content}
       </div>
     </article>

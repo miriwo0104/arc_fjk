@@ -33,7 +33,7 @@ const Contact1Item: React.FC<Props> = (props) => {
               {props.titleSmall}
             </small>
           </h5>
-          <div className="[&_p]:text-sm [&_p]:leading-[1.8] md:[&_p]:text-base md:[&_p]:leading-[1.8]">
+          <div className="font-medium [&_p]:text-sm [&_p]:leading-[1.8] md:[&_p]:text-base md:[&_p]:leading-[1.8]">
             {props.children}
           </div>
           <div className="text-center"></div>
