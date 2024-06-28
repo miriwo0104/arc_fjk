@@ -213,7 +213,7 @@ const SearchModal: React.FC<Props> = (props) => {
     );
 
   return (
-    <div className="fixed inset-0 overflow-auto z-50 opacity-0 transition-opacity duration-500 group-[&.entered]:opacity-100">
+    <div className="fixed inset-0 overflow-auto z-50 opacity-0 transition-opacity duration-500 group-[.entered]:opacity-100">
       <div className="fixed inset-0 bg-black/10"></div>
       <div className="relative bg-white">
         <button className="fixed top-0 right-0 z-10 md:top-10 md:right-10 lg:right-14">
