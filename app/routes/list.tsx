@@ -1,5 +1,5 @@
 import type { MetaFunction, LoaderFunctionArgs } from "@remix-run/cloudflare";
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useScrollToAnchor } from "./components/useScrollToAnchor";
 import { useInView } from "react-intersection-observer";
 import Header from "./components/Header";
@@ -9,13 +9,14 @@ import Sidebar from "./components/list/Sidebar";
 import SelectedArea from "./components/list/SelectedArea";
 import ResultItem from "./components/list/ResultItem";
 import Pagination from "./components/list/Pagination";
-import ZeroFound from "./components/list/ZeroFound";
 import SpFixedArea from "./components/list/SpFixedArea";
 import Contact2 from "./components/top/Contact2";
+import ZeroFound from "./components/list/ZeroFound";
 import SpSearchButton from "./components/list/SpSearchButton";
 
+
 import { useLoaderData } from "@remix-run/react";
-import type { Masters } from "~/types";
+import type { MastersAndJobs } from "~/types";
 
 export const meta: MetaFunction = () => {
   return [
@@ -51,7 +52,16 @@ export const meta: MetaFunction = () => {
   ];
 };
 
-export const loader = async ({ context }: LoaderFunctionArgs) => {
+export const loader = async ({ request, context }: LoaderFunctionArgs) => {
+  const url = new URL(request.url);
+  const parameterOccupationTypeIds = url.searchParams.get("occupation_type_ids")?.split(",").map(Number) || [];
+  const parameterSearchAreaIds = url.searchParams.get("search_area_ids")?.split(",").map(Number) || [];
+  const parameterServiceTypeIds = url.searchParams.get("service_type_ids")?.split(",").map(Number) || [];
+  // TODO: マジックナンバー排除
+  const currentPage = Number(url.searchParams.get("page")) || 1; // 設定されていなかったらデフォルト値の1ページを設定
+  // TODO: マジックナンバー排除
+  const pageSize = 20; // 1ページあたりの表示数
+
   try {
     const [
       searchAreaCategories,
@@ -59,7 +69,9 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
       serviceTypeCategories,
       serviceTypes,
       occupationTypeCategories,
-      occupationTypes
+      occupationTypes,
+      pagingJobs,
+      jobsCount,
     ] = await Promise.all([
       context.db.search_area_categories.findMany(),
       context.db.search_areas.findMany({
@@ -82,20 +94,90 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
           { display_order: 'asc' }
         ]
       }),
+      context.db.jobs.findMany({
+        where: {
+          ...(parameterOccupationTypeIds.length > 0 && {
+            occupation_type_id: {
+              in: parameterOccupationTypeIds.map(id => id)
+            }
+          }),
+          ...(parameterSearchAreaIds.length > 0 && {
+            parameterSrefecture_id: {
+              in: parameterSearchAreaIds.map(id => id)
+            }
+          }),
+          ...(parameterServiceTypeIds.length > 0 && {
+            job_service_types: {
+              some: {
+                service_type_id: {
+                  in: parameterServiceTypeIds.map(id => id)
+                }
+              }
+            }
+          })
+        },
+        orderBy: [
+          { last_update_datetime: 'desc' }
+        ],
+        include: {
+          prefectures: true,
+          occupation_types: true,
+          job_service_types: {
+            include: {
+              service_types: true
+            }
+          }
+        },
+        skip: (currentPage - 1) * pageSize,
+        take: pageSize,
+      }),
+      context.db.jobs.count({
+        where: {
+          ...(parameterOccupationTypeIds.length > 0 && {
+            occupation_type_id: {
+              in: parameterOccupationTypeIds.map(id => id)
+            }
+          }),
+          ...(parameterSearchAreaIds.length > 0 && {
+            parameterSearchAreaIds: {
+              in: parameterSearchAreaIds.map(id => id)
+            }
+          }),
+          ...(parameterServiceTypeIds.length > 0 && {
+            job_service_types: {
+              some: {
+                service_type_id: {
+                  in: parameterServiceTypeIds.map(id => id)
+                }
+              }
+            }
+          })
+        },
+        orderBy: [
+          { last_update_datetime: 'desc' }
+        ],
+      }),
     ]);
+
     return {
+      parameterOccupationTypeIds,
+      parameterSearchAreaIds,
+      parameterServiceTypeIds,
       searchAreaCategories,
       searchAreas,
       serviceTypeCategories,
       serviceTypes,
       occupationTypeCategories,
       occupationTypes,
+      pagingJobs,
+      jobsCount,
+      currentPage, 
     };
   } catch (error) {
-    console.error("Failed to load masters:", error);
+    console.error("Failed to load masters and jobs:", error);
     throw new Response("Internal Server Error", { status: 500 });
   }
-}
+};
 
 export default function Result() {
   const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
@@ -109,7 +191,34 @@ export default function Result() {
     threshold: 0,
   });
 
-  const masters = useLoaderData<Masters>();
+  const mastersAndJobs = useLoaderData<MastersAndJobs>();
+  const masters = {
+    searchAreaCategories: mastersAndJobs.searchAreaCategories,
+    searchAreas: mastersAndJobs.searchAreas,
+    serviceTypeCategories: mastersAndJobs.serviceTypeCategories,
+    serviceTypes: mastersAndJobs.serviceTypes,
+    occupationTypeCategories: mastersAndJobs.occupationTypeCategories,
+    occupationTypes: mastersAndJobs.occupationTypes,
+  };
+  const parameterOccupationTypeIds = mastersAndJobs.parameterOccupationTypeIds;
+  const parameterSearchAreaIds = mastersAndJobs.parameterSearchAreaIds;
+  const parameterServiceTypeIds = mastersAndJobs.parameterServiceTypeIds;
+  const [selectedConditions, setSelectedConditions] = useState({
+    occupation_type_ids: parameterOccupationTypeIds,
+    search_area_ids: parameterSearchAreaIds,
+    service_type_ids: parameterServiceTypeIds,
+  });
+  const pagingJobs = mastersAndJobs.pagingJobs;
+
+  const pagingJobsCount = pagingJobs.length;
+  const pagingJobsCountText = pagingJobsCount.toLocaleString();
+
+  const jobsCount = mastersAndJobs.jobsCount;
+  const jobsCountText = jobsCount.toLocaleString();
+
+  const currentPage = mastersAndJobs.currentPage;
+  // TODO: マジックナンバー排除
+  const totalPages = Math.ceil(jobsCount / 20);
 
   return (
     <div>
@@ -128,7 +237,11 @@ export default function Result() {
                 求人一覧
               </h2>
               <div className="my-8">
-                <SelectedArea></SelectedArea>
+                <SelectedArea
+                  selectedConditions={selectedConditions}
+                  setSelectedConditions={setSelectedConditions}
+                  masters={masters}
+                ></SelectedArea>
               </div>
               <div className="md:hidden flex justify-center mt-8 mb-14 [&>button]:w-[280px]">
                 <SpSearchButton></SpSearchButton>
@@ -136,9 +249,9 @@ export default function Result() {
               <div className="flex items-center justify-between mt-8 mb-6">
                 <p className="text-sm font-bold leading-normal">
                   <strong className="mr-1 text-2xl text-primary font-bold">
-                    1,000
+                    { jobsCountText }
                   </strong>
-                  件中 <strong className="mx-1 text-lg font-bold">1〜20</strong>
+                  件中 <strong className="mx-1 text-lg font-bold">{pagingJobsCount === 0 ? "0" : "1~" + pagingJobsCountText}</strong>
                   件表示
                 </p>
                 <div className="relative text-sm leading-tight font-bold rounded border-[1.5px] border-default bg-gray-light">
@@ -147,9 +260,7 @@ export default function Result() {
                     id=""
                     className="relative bg-transparent z-10 py-2 pl-5 pr-10"
                   >
-                    <option value="">並び順</option>
                     <option value="">新着順</option>
-                    <option value="">更新順</option>
                   </select>
                   <svg className="absolute right-4 top-[50%] translate-y-[-50%] block w-3 h-3 mx-auto fill-default">
                     <use xlinkHref="/symbol-defs.svg#icon-chevron-bottom"></use>
@@ -157,260 +268,28 @@ export default function Result() {
                 </div>
               </div>
               <div className="grid grid-cols-1 gap-6">
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                </ResultItem>
-                <ResultItem
-                  company="株式会社サンプル屋"
-                  title="【急募！経験者優遇】人気のラーメン店で店長候補を募集"
-                  payment="24.0万〜40.0万"
-                  location="東京都世田谷区"
-                  holiday="月9回公休（2月のみ8回）　有給休暇はテキストテキストテキストテキストテキスト"
-                  linkUrl="/detail"
-                >
-                  <li>店長候補</li>
-                  <li>ラーメン / つけ麺</li>
-                  <li>このタグは</li>
-                  <li>増えても</li>
-                  <li>大丈夫</li>
-                </ResultItem>
-                {/* 検索結果0件の時 */}
-                <ZeroFound></ZeroFound>
+                {/* 求人がない場合はZeroFoundコンポーネントを表示 */}
+                {pagingJobsCount !== 0 ? pagingJobs.map((pagingJob) => (
+                  <ResultItem
+                    key={pagingJob.id}
+                    // is_company_not_publicが1の場合企業名非公開
+                    company={pagingJob.is_company_not_public ? "企業名非公開" : pagingJob.company_name}
+                    title={pagingJob.title}
+                    // salary_display_typeが1の場合範囲表示 2の場合最低額表示
+                    payment={pagingJob.salary_display_type === 1 ? pagingJob.salary_min + "万~" + pagingJob.salary_max + "万" : pagingJob.salary_min + "万~"}
+                    location={pagingJob.location_city === null ? pagingJob.prefectures.name : pagingJob.prefectures.name + pagingJob.location_city}
+                    holiday={pagingJob.holiday_schedule === null ? "" : pagingJob.holiday_schedule}
+                    linkUrl="/detail"
+                  >
+                    <li>{pagingJob.occupation_types.name}</li>
+                    {pagingJob.job_service_types.map(serviceType => (
+                      <li key={serviceType.id}>{serviceType.service_types.name}</li>
+                    ))}
+                  </ResultItem>
+                )) : <ZeroFound></ZeroFound>}
               </div>
-              <Pagination></Pagination>
+              {/* 求人がない場合はPaginationコンポーネントを非表示 */}
+              {pagingJobsCount !== 0 ? <Pagination currentPage={currentPage} totalPages={totalPages} /> : null}
             </section>
             <aside>
               <Sidebar masters={masters}></Sidebar>

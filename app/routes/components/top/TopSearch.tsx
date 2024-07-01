@@ -23,6 +23,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
   // モーダル開閉アニメーション用
   const [{ status }, transitionToggle] = useTransition({
     timeout: 1,
+    preEnter: true,
   });
 
   const stateToggle0 = () => {
@@ -217,6 +218,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
             handleResetConditions={handleResetConditions}
             handleVisibleToFalse={handleVisibleToFalse}
             selectedConditions={selectedConditions}
+            setSelectedConditions={setSelectedConditions}
           ></SearchModal>
         )}
       </div>

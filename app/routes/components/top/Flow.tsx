@@ -24,14 +24,14 @@ const Flow = () => {
           <h3 className="mb-4 text-center text-[28px] font-black leading-normal md:mb-6 md:text-left md:text-[46px] md:leading-normal">
             ご利用の流れ
           </h3>
-          <p className="mb-6 px-2 text-[15px] leading-[1.8] md:mb-10 md:text-base md:leading-[1.8]">
+          <p className="mb-6 px-2 text-[15px] leading-[1.8] font-medium md:mb-10 md:text-base md:leading-[1.8]">
             求人情報の検索から内定までの流れをご説明いたします。
             <br />
             企業側とのやりとりは全てキャリアアドバイザーが担当いたします。
             <br />
             求職者の皆様がやりとりするのは、基本的に担当のキャリアアドバイザーとなります。
           </p>
-          <div className="grid grid-cols-1 gap-2">
+          <div className="grid grid-cols-1 gap-2 font-medium">
             <FlowItem stepNumber="01" stepTitle="求人情報を検索">
               『エフジョブ求人』の中から気になる求人情報を見つけましょう！
             </FlowItem>

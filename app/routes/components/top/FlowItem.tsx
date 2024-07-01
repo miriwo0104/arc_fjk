@@ -1,4 +1,5 @@
 import React, { ReactNode } from "react";
+import { useInView } from "react-intersection-observer";
 
 type Props = {
   stepNumber: string;
@@ -7,8 +8,15 @@ type Props = {
 };
 
 const FlowItem: React.FC<Props> = (props) => {
+  const { ref, inView } = useInView();
+
   return (
-    <div className="group">
+    <div
+      ref={ref}
+      className={`group transition-[opacity,transform] duration-1000 ${
+        inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+      }`}
+    >
       <div className="md:flex md:items-center">
         <div className="relative flex items-center justify-center w-[68px] mx-auto aspect-square rounded-full bg-primary text-white text-center md:flex-shrink-0 md:w-[96px] md:mr-[-56px]">
           <p className="font-candal">

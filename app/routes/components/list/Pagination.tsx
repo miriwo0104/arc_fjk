@@ -1,10 +1,40 @@
-const Pagination = () => {
+import React from "react";
+
+interface PaginationProps {
+  currentPage: number;
+  totalPages: number;
+}
+
+const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages }) => {
+  const createPageLinks = () => {
+    const pages = [];
+    for (let i = 1; i <= totalPages; i++) {
+      pages.push(
+        <li key={i}>
+          {i === currentPage ? (
+            <span aria-current="page" className="page-numbers current">
+              {i}
+            </span>
+          ) : (
+            <a className="page-numbers" href={`/list?page=${i}`}>
+              {i}
+            </a>
+          )}
+        </li>
+      );
+    }
+    return pages;
+  };
+
   return (
     <nav className="pagination" aria-label="検索結果ページネーション">
       <ul>
         <li>
-          {/* 押せない時はaria-disabled属性をtrueにするとグレーアウトされます */}
-          <a className="prev" href="/list" aria-disabled="true">
+          <a
+            className="prev"
+            href={`/list?page=${currentPage - 1}`}
+            aria-disabled={currentPage === 1}
+          >
             <div className="">
               <svg className="">
                 <use xlinkHref="/symbol-defs.svg#icon-chevron-left"></use>
@@ -13,26 +43,13 @@ const Pagination = () => {
             <span className="">前へ</span>
           </a>
         </li>
+        {createPageLinks()}
         <li>
-          <span aria-current="page" className="page-numbers current">
-            1
-          </span>
-        </li>
-        <li>
-          <a className="page-numbers" href="/list">
-            2
-          </a>
-        </li>
-        <li>
-          <span className="page-numbers dots">…</span>
-        </li>
-        <li>
-          <a className="page-numbers" href="/list">
-            10
-          </a>
-        </li>
-        <li>
-          <a className="next" href="/list">
+          <a
+            className="next"
+            href={`/list?page=${currentPage + 1}`}
+            aria-disabled={currentPage === totalPages}
+          >
             <span className="">次へ</span>
             <div className="">
               <svg className="">
