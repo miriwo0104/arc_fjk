@@ -147,9 +147,7 @@ export default function Result() {
                     id=""
                     className="relative bg-transparent z-10 py-2 pl-5 pr-10"
                   >
-                    <option value="">並び順</option>
                     <option value="">新着順</option>
-                    <option value="">更新順</option>
                   </select>
                   <svg className="absolute right-4 top-[50%] translate-y-[-50%] block w-3 h-3 mx-auto fill-default">
                     <use xlinkHref="/symbol-defs.svg#icon-chevron-bottom"></use>
