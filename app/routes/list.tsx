@@ -57,7 +57,9 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
   const parameterOccupationTypeIds = url.searchParams.get("occupation_type_ids")?.split(",").map(Number) || [];
   const parameterSearchAreaIds = url.searchParams.get("search_area_ids")?.split(",").map(Number) || [];
   const parameterServiceTypeIds = url.searchParams.get("service_type_ids")?.split(",").map(Number) || [];
-  const page = Number(url.searchParams.get("page")) || 1; // 設定されていなかったらデフォルト値の1ページを設定
+  // TODO: マジックナンバー排除
+  const currentPage = Number(url.searchParams.get("page")) || 1; // 設定されていなかったらデフォルト値の1ページを設定
+  // TODO: マジックナンバー排除
   const pageSize = 20; // 1ページあたりの表示数
 
   try {
@@ -126,7 +128,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
             }
           }
         },
-        skip: (page - 1) * pageSize,
+        skip: (currentPage - 1) * pageSize,
         take: pageSize,
       }),
       context.db.jobs.count({
@@ -169,6 +171,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
       occupationTypes,
       pagingJobs,
       jobsCount,
+      currentPage, 
     };
   } catch (error) {
     console.error("Failed to load masters and jobs:", error);
@@ -212,6 +215,10 @@ export default function Result() {
 
   const jobsCount = mastersAndJobs.jobsCount;
   const jobsCountText = jobsCount.toLocaleString();
+
+  const currentPage = mastersAndJobs.currentPage;
+  // TODO: マジックナンバー排除
+  const totalPages = Math.ceil(jobsCount / 20);
 
   return (
     <div>
@@ -282,7 +289,7 @@ export default function Result() {
                 )) : <ZeroFound></ZeroFound>}
               </div>
               {/* 求人がない場合はPaginationコンポーネントを非表示 */}
-              {pagingJobsCount !== 0 ? <Pagination></Pagination> : null}
+              {pagingJobsCount !== 0 ? <Pagination currentPage={currentPage} totalPages={totalPages} /> : null}
             </section>
             <aside>
               <Sidebar masters={masters}></Sidebar>
