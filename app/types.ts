@@ -65,3 +65,38 @@ export interface Condition {
   search_area_ids: string[];
   service_type_ids: string[];
 }
+
+export interface Prefecture {
+  id: string;
+  name: string;
+}
+
+export interface Job {
+  id: string;
+  job_id: string;
+  job_key: string;
+  title: string;
+  is_company_not_public: number;
+  company_name: string;
+  salary_min: number;
+  salary_max: number;
+  salary_display_type: number;
+  prefectures: Prefecture;
+  occupation_type: OccupationType;
+  job_service_types: ServiceType[];
+}
+
+export interface MastersAndJobs {
+  searchAreaCategories: SearchAreaCategories;
+  searchAreas: SearchArea[];
+  serviceTypeCategories: ServiceTypeCategory[];
+  serviceTypes: ServiceType[];
+  occupationTypeCategories: OccupationTypeCategory[];
+  occupationTypes: OccupationType[];
+  pagingJobs: Job[];
+  jobsCount: number;
+  parameterOccupationTypeIds: string[];
+  parameterSearchAreaIds: string[];
+  parameterServiceTypeIds: string[];
+  currentPage: number;
+}
