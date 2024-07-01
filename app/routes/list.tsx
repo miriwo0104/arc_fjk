@@ -261,7 +261,8 @@ export default function Result() {
                 </div>
               </div>
               <div className="grid grid-cols-1 gap-6">
-                {pagingJobsCount === 0 ? <ZeroFound></ZeroFound> : pagingJobs.map((pagingJob) => (
+                {/* 求人がない場合はZeroFoundコンポーネントを表示 */}
+                {pagingJobsCount !== 0 ? pagingJobs.map((pagingJob) => (
                   <ResultItem
                     key={pagingJob.id}
                     // is_company_not_publicが1の場合企業名非公開
@@ -278,9 +279,10 @@ export default function Result() {
                       <li key={serviceType.id}>{serviceType.service_types.name}</li>
                     ))}
                   </ResultItem>
-                ))}
+                )) : <ZeroFound></ZeroFound>}
               </div>
-              <Pagination></Pagination>
+              {/* 求人がない場合はPaginationコンポーネントを非表示 */}
+              {pagingJobsCount !== 0 ? <Pagination></Pagination> : null}
             </section>
             <aside>
               <Sidebar masters={masters}></Sidebar>
