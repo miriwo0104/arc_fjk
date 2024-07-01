@@ -14,7 +14,7 @@ import Contact2 from "./components/top/Contact2";
 import SpSearchButton from "./components/list/SpSearchButton";
 
 
-import { useSearchParams, useLoaderData } from "@remix-run/react";
+import { useLoaderData } from "@remix-run/react";
 import type { MastersAndJobs } from "~/types";
 
 export const meta: MetaFunction = () => {
@@ -56,6 +56,8 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
   const parameterOccupationTypeIds = url.searchParams.get("occupation_type_ids")?.split(",").map(Number) || [];
   const parameterSearchAreaIds = url.searchParams.get("search_area_ids")?.split(",").map(Number) || [];
   const parameterServiceTypeIds = url.searchParams.get("service_type_ids")?.split(",").map(Number) || [];
+  const page = Number(url.searchParams.get("page")) || 1; // 設定されていなかったらデフォルト値の1ページを設定
+  const pageSize = 20; // 1ページあたりの表示数
 
   try {
     const [
@@ -65,7 +67,8 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
       serviceTypes,
       occupationTypeCategories,
       occupationTypes,
-      jobs
+      pagingJobs,
+      jobsCount,
     ] = await Promise.all([
       context.db.search_area_categories.findMany(),
       context.db.search_areas.findMany({
@@ -121,7 +124,35 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
               service_types: true
             }
           }
-        }
+        },
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+      }),
+      context.db.jobs.count({
+        where: {
+          ...(parameterOccupationTypeIds.length > 0 && {
+            occupation_type_id: {
+              in: parameterOccupationTypeIds.map(id => id)
+            }
+          }),
+          ...(parameterSearchAreaIds.length > 0 && {
+            parameterSearchAreaIds: {
+              in: parameterSearchAreaIds.map(id => id)
+            }
+          }),
+          ...(parameterServiceTypeIds.length > 0 && {
+            job_service_types: {
+              some: {
+                service_type_id: {
+                  in: parameterServiceTypeIds.map(id => id)
+                }
+              }
+            }
+          })
+        },
+        orderBy: [
+          { last_update_datetime: 'desc' }
+        ],
       }),
     ]);
 
@@ -135,7 +166,8 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
       serviceTypes,
       occupationTypeCategories,
       occupationTypes,
-      jobs,
+      pagingJobs,
+      jobsCount,
     };
   } catch (error) {
     console.error("Failed to load masters and jobs:", error);
@@ -172,8 +204,12 @@ export default function Result() {
     search_area_ids: parameterSearchAreaIds,
     service_type_ids: parameterServiceTypeIds,
   });
-  const jobs = mastersAndJobs.jobs;
-  const jobsCount = jobs.length;
+  const pagingJobs = mastersAndJobs.pagingJobs;
+
+  const pagingJobsCount = pagingJobs.length;
+  const pagingJobsCountText = pagingJobsCount.toLocaleString();
+
+  const jobsCount = mastersAndJobs.jobsCount;
   const jobsCountText = jobsCount.toLocaleString();
 
   return (
@@ -207,7 +243,7 @@ export default function Result() {
                   <strong className="mr-1 text-2xl text-primary font-bold">
                     { jobsCountText }
                   </strong>
-                  件中 <strong className="mx-1 text-lg font-bold">1〜20</strong>
+                  件中 <strong className="mx-1 text-lg font-bold">{pagingJobsCount === 0 ? "0" : "1~" + pagingJobsCountText}</strong>
                   件表示
                 </p>
                 <div className="relative text-sm leading-tight font-bold rounded border-[1.5px] border-default bg-gray-light">
@@ -224,20 +260,20 @@ export default function Result() {
                 </div>
               </div>
               <div className="grid grid-cols-1 gap-6">
-                {jobs.map((job) => (
+                {pagingJobs.map((pagingJob) => (
                   <ResultItem
-                    key={job.id}
+                    key={pagingJob.id}
                     // is_company_not_publicが1の場合企業名非公開
-                    company={job.is_company_not_public ? "企業名非公開" : job.company_name}
-                    title={job.title}
+                    company={pagingJob.is_company_not_public ? "企業名非公開" : pagingJob.company_name}
+                    title={pagingJob.title}
                     // salary_display_typeが1の場合範囲表示 2の場合最低額表示
-                    payment={job.salary_display_type === 1 ? job.salary_min + "万~" + job.salary_max + "万" : job.salary_min + "万~"}
-                    location={job.location_city === null ? job.prefectures.name : job.prefectures.name + job.location_city}
-                    holiday={job.holiday_schedule === null ? "" : job.holiday_schedule}
+                    payment={pagingJob.salary_display_type === 1 ? pagingJob.salary_min + "万~" + pagingJob.salary_max + "万" : pagingJob.salary_min + "万~"}
+                    location={pagingJob.location_city === null ? pagingJob.prefectures.name : pagingJob.prefectures.name + pagingJob.location_city}
+                    holiday={pagingJob.holiday_schedule === null ? "" : pagingJob.holiday_schedule}
                     linkUrl="/detail"
                   >
-                    <li>{job.occupation_types.name}</li>
-                    {job.job_service_types.map(serviceType => (
+                    <li>{pagingJob.occupation_types.name}</li>
+                    {pagingJob.job_service_types.map(serviceType => (
                       <li key={serviceType.id}>{serviceType.service_types.name}</li>
                     ))}
                   </ResultItem>
