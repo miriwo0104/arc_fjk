@@ -32,7 +32,9 @@ type Props = {
 
 const SearchModal: React.FC<Props> = (props) => {
   const [tabIndex, setTabIndex] = React.useState(props.activeTab);
-  const [initialConditions] = React.useState<Condition>(props.selectedConditions);
+  const [initialConditions] = React.useState<Condition>(
+    props.selectedConditions
+  );
   const handleAddCondition = props.handleAddCondition;
   const handleSubCondition = props.handleSubCondition;
   const handleResetConditions = props.handleResetConditions;
@@ -211,12 +213,12 @@ const SearchModal: React.FC<Props> = (props) => {
     );
 
   return (
-    <div className="fixed inset-0 overflow-auto z-50 opacity-0 transition-opacity duration-500 group-[&.entered]:opacity-100">
+    <div className="fixed inset-0 overflow-auto z-50 opacity-0 transition-opacity duration-500 group-[.entered]:opacity-100 overscroll-contain">
       <div className="fixed inset-0 bg-black/10"></div>
-      <div className="relative bg-white">
-      <button className="fixed top-2 right-2 md:top-4 lg:right-14 z-10">
+      <div className="relative bg-white min-h-[100vh_+_1px]">
+        <button className="fixed top-0 right-0 z-10 md:top-10 md:right-10 lg:right-14">
           <span
-            className="flex items-center justify-center rounded-full bg-primary w-[72px] aspect-square md:w-20"
+            className="inline-block aspect-square sp:p-4"
             onClick={handleClose}
             role="button"
             tabIndex={0}
@@ -226,43 +228,32 @@ const SearchModal: React.FC<Props> = (props) => {
               }
             }}
           >
-            <span className="block">
-              <svg className="block w-4 h-4 mx-auto fill-white">
+            <span className="grid place-content-center w-10 aspect-square rounded-full bg-muted-dark">
+              <svg className="block w-[14px] h-[14px] mx-auto fill-white">
                 <use xlinkHref="/symbol-defs.svg#icon-delete"></use>
               </svg>
-              <span className="block mt-2 text-white text-[10px] font-bold tracking-none leading-none">
-                閉じる
-              </span>
             </span>
           </span>
         </button>
-        <div className="min-h-screen pt-[88px] px-4 pb-44 md:max-w-[1232px] md:mx-auto md:pt-[112px] md:px-24">
-          <div className="mb-8 text-center sp:mt-2 md:mb-14">
-            <h2 className="relative inline-block pt-4 text-primary text-[32px] leading-normal font-black md:pt-10 md:text-5xl">
+        <div className="min-h-screen pt-[72px] px-4 pb-44 md:max-w-[1232px] md:mx-auto md:pt-24 md:px-24">
+          <div className="relative -mb-10 text-center z-10 md:-mb-14">
+            <h2 className="inline-block text-[32px] leading-normal font-black tracking-wider md:text-5xl">
               求人検索
-              <span className="absolute top-0 -right-7 w-7 md:w-14 md:-right-14">
-                <img
-                  src="/search/search-accent.webp"
-                  width="56"
-                  height="60"
-                  alt=""
-                />
-              </span>
             </h2>
           </div>
           <Tabs
             selectedIndex={tabIndex}
             onSelect={(index) => setTabIndex(index)}
           >
-            <TabList className="sticky top-0 grid grid-cols-3 mb-10 bg-white">
+            <TabList className="sticky top-0 grid grid-cols-3 mb-10 pt-[72px] bg-white md:pt-24">
               <Tab className="cursor-pointer [&_span]:aria-selected:bg-secondary [&_p]:aria-selected:text-secondary [&>div]:aria-selected:border-secondary">
                 <div className="pt-2 pb-1 px-1 border-b-4 border-muted-dark text-center md:flex md:items-center md:justify-center md:pt-5 md:pb-4">
-                  <span className="flex items-center justify-center w-10 aspect-square rounded-full bg-muted-dark sp:mx-auto md:w-14 md:mr-4">
-                    <svg className="w-6 aspect-square fill-white md:w-8">
+                  <span className="flex items-center justify-center w-10 aspect-square rounded-full bg-muted-dark sp:mx-auto md:mr-4">
+                    <svg className="w-6 aspect-square fill-white">
                       <use xlinkHref="/symbol-defs.svg#icon-bowl"></use>
                     </svg>
                   </span>
-                  <p className="text-muted-dark text-lg font-bold leading-[1.8] md:text-xl lg:text-[28px]">
+                  <p className="text-muted-dark text-lg font-bold leading-[1.8] md:text-xl lg:text-2xl">
                     業態
                     <small className="text-xl font-bold hidden lg:inline">
                       を選択
@@ -272,12 +263,12 @@ const SearchModal: React.FC<Props> = (props) => {
               </Tab>
               <Tab className="cursor-pointer [&_span]:aria-selected:bg-primary [&_p]:aria-selected:text-primary [&>div]:aria-selected:border-primary">
                 <div className="pt-2 pb-1 px-1 border-b-4 border-muted-dark text-center md:flex md:items-center md:justify-center md:pt-5 md:pb-4">
-                  <span className="flex items-center justify-center w-10 aspect-square rounded-full bg-muted-dark sp:mx-auto md:w-14 md:mr-4">
-                    <svg className="w-6 aspect-square fill-white md:w-8">
+                  <span className="flex items-center justify-center w-10 aspect-square rounded-full bg-muted-dark sp:mx-auto md:mr-4">
+                    <svg className="w-6 aspect-square fill-white">
                       <use xlinkHref="/symbol-defs.svg#icon-shirt"></use>
                     </svg>
                   </span>
-                  <p className="text-muted-dark text-lg font-bold leading-[1.8] md:text-xl lg:text-[28px]">
+                  <p className="text-muted-dark text-lg font-bold leading-[1.8] md:text-xl lg:text-2xl">
                     職種
                     <small className="text-xl font-bold hidden lg:inline">
                       を選択
@@ -287,12 +278,12 @@ const SearchModal: React.FC<Props> = (props) => {
               </Tab>
               <Tab className="cursor-pointer [&_span]:aria-selected:bg-tertiary [&_p]:aria-selected:text-tertiary [&>div]:aria-selected:border-tertiary">
                 <div className="pt-2 pb-1 px-1 border-b-4 border-muted-dark text-center md:flex md:items-center md:justify-center md:pt-5 md:pb-4">
-                  <span className="flex items-center justify-center w-10 aspect-square rounded-full bg-muted-dark sp:mx-auto md:w-14 md:mr-4">
-                    <svg className="w-6 aspect-square fill-white md:w-8">
+                  <span className="flex items-center justify-center w-10 aspect-square rounded-full bg-muted-dark sp:mx-auto md:mr-4">
+                    <svg className="w-6 aspect-square fill-white">
                       <use xlinkHref="/symbol-defs.svg#icon-pin"></use>
                     </svg>
                   </span>
-                  <p className="text-muted-dark text-lg font-bold leading-[1.8] md:text-xl lg:text-[28px]">
+                  <p className="text-muted-dark text-lg font-bold leading-[1.8] md:text-xl lg:text-2xl">
                     エリア
                     <small className="text-xl font-bold hidden lg:inline">
                       を選択
@@ -303,7 +294,7 @@ const SearchModal: React.FC<Props> = (props) => {
             </TabList>
 
             <TabPanel>
-              <div>
+              <div className="min-h-[calc(100vh_-_176px)]">
                 <LabelList>
                   <dt>{serviceTypeCategories["japanese-cuisine"]["name"]}</dt>
                   <dd>
@@ -651,7 +642,7 @@ const SearchModal: React.FC<Props> = (props) => {
               </div>
             </TabPanel>
             <TabPanel>
-              <div>
+              <div className="min-h-[calc(100vh_-_176px)]">
                 <LabelList>
                   <dt>
                     {
@@ -1037,7 +1028,7 @@ const SearchModal: React.FC<Props> = (props) => {
               </div>
             </TabPanel>
             <TabPanel>
-              <div>
+              <div className="min-h-[calc(100vh_-_176px)]">
                 <LabelList>
                   <dt>{searchAreaCategories["tokyo"]["name"]}</dt>
                   <dd>

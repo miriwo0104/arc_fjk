@@ -10,7 +10,7 @@ const TopPickUp = () => {
     <section className="my-14 md:mt-20 md:mb-[104px]">
       <div className="px-4 md:px-7">
         <div className="max-w-[1040px] mx-auto">
-          <div className="flex items-center ">
+          <div className="flex items-center sp:justify-center">
             <svg className="block w-5 h-5 mr-1 fill-primary md:w-6 md:h-6">
               <use xlinkHref="/symbol-defs.svg#icon-egg"></use>
             </svg>
@@ -18,7 +18,7 @@ const TopPickUp = () => {
               Pick Up
             </p>
           </div>
-          <h3 className="mb-3 text-2xl font-black leading-normal md:text-left md:text-[32px] md:leading-normal">
+          <h3 className="mb-3 text-2xl text-center font-black leading-normal md:text-left md:text-[32px] md:leading-normal">
             ピックアップ求人
           </h3>
         </div>
@@ -39,8 +39,8 @@ const TopPickUp = () => {
               spaceBetween: 24,
             },
           }}
-          onSlideChange={() => console.log("slide change")}
-          onSwiper={(swiper) => console.log(swiper)}
+          // onSlideChange={() => console.log("slide change")}
+          // onSwiper={(swiper) => console.log(swiper)}
         >
           <SwiperSlide>
             <TopPickUpItem
