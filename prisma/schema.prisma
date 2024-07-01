@@ -74,24 +74,24 @@ model jobs {
   id Int @id @default(autoincrement())
   job_id String
   job_key String
-  last_update_datetime DateTime
-  recruitment_status Int
-  access_level Int
-  is_company_not_public Int
-  is_pickup_job Int
-  posted_from DateTime
-  posted_until DateTime
+  last_update_datetime DateTime?
+  recruitment_status Int @default(3)
+  access_level Int @default(3)
+  is_company_not_public Int @default(1)
+  is_pickup_job Int @default(0)
+  posted_from DateTime?
+  posted_until DateTime?
   title String
   company_name String
-  occupation_type_id Int
-  salary_min Int
-  salary_max Int
-  salary_display_type Int
-  prefecture_id Int
-  location_city String
-  search_area_id Int
-  job_description String
-  holiday_schedule String
+  occupation_type_id Int @default(53)
+  salary_min Int @default(0)
+  salary_max Int @default(0)
+  salary_display_type Int @default(2)
+  prefecture_id Int @default(48)
+  location_city String?
+  search_area_id Int @default(33)
+  job_description String?
+  holiday_schedule String?
   created_at DateTime @default(now())
   job_service_types job_service_types[]
   occupation_types occupation_types @relation(fields: [occupation_type_id], references: [id])

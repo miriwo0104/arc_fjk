@@ -10,3 +10,4 @@ INSERT INTO "occupation_type_categories" ("name", "key") VALUES ("本部（食�
 INSERT INTO "occupation_type_categories" ("name", "key") VALUES ("本部（技術職・専門職）", "headquarters-technical-specialist");
 INSERT INTO "occupation_type_categories" ("name", "key") VALUES ("本部（管理・バックオフィス）", "headquarters-administration-back-office");
 INSERT INTO "occupation_type_categories" ("name", "key") VALUES ("経営幹部・営業幹部", "executive-management-sales-management");
+INSERT INTO "occupation_type_categories" ("name", "key") VALUES ("その他", "others");
