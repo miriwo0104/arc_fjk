@@ -3,7 +3,6 @@ import {Form, useActionData} from "@remix-run/react";
 import type {ActionFunctionArgs} from "@remix-run/cloudflare";
 import {json} from "@remix-run/cloudflare";
 import {useState} from "react";
-import {xlink} from "property-information/lib/xlink";
 
 type ActionData = {
   success?: boolean;
@@ -49,6 +48,10 @@ export default function Upload() {
         >
           アップロード
         </button>
+        <label className="flex items-center space-x-2">
+          <input type="checkbox" name="truncate" className="form-checkbox" />
+          <span>求人リストを空にしてから、データを入れる</span>
+        </label>
       </Form>
       {file && (
         <div className="mt-4 text-center">
@@ -69,6 +72,7 @@ export const action = async ({ request, context }: ActionFunctionArgs & { contex
 
   const formData = await request.formData();
   const file = formData.get("file") as File; // File型にキャスト
+  const truncate = formData.get("truncate") === "on";
 
   if (!file) {
     return json({ error: "Invalid file" }, { status: 400 });
@@ -138,9 +142,11 @@ export const action = async ({ request, context }: ActionFunctionArgs & { contex
   const parsedData = parseCSV(
     rows, headers, delimiter, csvKeysAndTableColumns, serviceTypeNameAndIdList, occupationTypeNameAndIdList, twentyThreeWardNameAndIdList, specificPrefIdAndSearchAreaId, prefectureIdList );
 
-  //データを空にしてから保存
-  await truncateTable(context, 'job_service_types');
-  await truncateTable(context, 'jobs');
+  if (truncate) {
+    //データを空にしてから保存
+    await truncateTable(context, 'job_service_types');
+    await truncateTable(context, 'jobs');
+  }
   await createJobs(context, parsedData);
   // 解析結果の利用
   return json(parsedData);
@@ -171,32 +177,7 @@ export function createPrefIdAndSpecificSearchAreaId(searchAreas: SearchArea[], p
       return acc;
     }, {} as Record<number, number>);
 }
-// export function createPrefIdAndSpecificSearchAreaId(
-//   prefectures: Prefecture[],
-//   searchAreas: SearchArea[]
-// ): { id: number; prefecture_id: number }[] {
-//   const result: { id: number; prefecture_id: number }[] = [];
-//   const prefectureMap = new Map<string, number>(
-//     prefectures.map(p => [p.name, p.id])
-//   );
-//   for (const searchArea of searchAreas) {
-//     const prefectureId = prefectureMap.get(searchArea.name);
-//     console.log(searchArea.name);
-//     console.log(prefectureId);
-//     if (
-//       searchArea.id >= 25 &&
-//       searchArea.id <= 30 &&
-//       prefectureId !== undefined
-//     ) {
-//       result.push({
-//         id: searchArea.id,
-//         prefecture_id: prefectureId,
-//       });
-//     }
-//   }
-//
-//   return result;
-// }
+
 
 export  async function truncateTable(context: Env, tableName: string) {
     await context.db[tableName].deleteMany({});
@@ -240,36 +221,71 @@ interface JobServiceType {
   service_type_id: number;
 }
 
-
 export async function createJobs(context: Env, parsedData: JobData[]): Promise<void> {
-  await Promise.all(
-    parsedData.map(async (jobData) => {
-      const { occupation_types, job_service_types, prefectures, search_areas, ...jobFields } = jobData;
+  // Temporary storage for job_service_types data
+  const jobServiceTypesToCreate: { job_id: string; service_type_id: number }[] = [];
 
-      // jobs テーブルにレコードを作成
-      const createdJob = await context.db.jobs.create({
-        data: {
-          ...jobFields,
-          occupation_types,
-          prefectures,
-          search_areas,
-        },
-      });
+  // jobs テーブルに保存するデータ
+  const jobsToCreate = parsedData.map(jobData => {
+    const { job_service_types, occupation_types, prefectures, search_areas, ...jobFields } = jobData;
 
-      // job_service_types の各 ID に対してレコードを作成 (jobData.job_service_types が存在する場合)
-      if (job_service_types) {
-        const jobServiceTypesToCreate: JobServiceType[] = job_service_types.map(serviceTypeId => ({
-          job_id: createdJob.id,
+    if (job_service_types) {
+      jobServiceTypesToCreate.push(
+        ...job_service_types.map(serviceTypeId => ({
+          job_id: jobFields.job_id, // job_id を使用
           service_type_id: serviceTypeId,
-        }));
+        }))
+      );
+    }
 
-        await context.db.job_service_types.createMany({
-          data: jobServiceTypesToCreate,
-        });
-      }
-    })
-  );
+    // occupation_types, prefectures, search_areas を jobFields に追加
+    if (occupation_types) {
+      jobFields["occupation_type_id"] = occupation_types.connect.id;
+    }
+    if (prefectures) {
+      jobFields["prefecture_id"] = prefectures.connect.id;
+    }
+    if (search_areas) {
+      jobFields["search_area_id"] = search_areas.connect.id;
+    }
+
+    return jobFields;
+  });
+
+  // jobs テーブルにデータを保存
+  await context.db.jobs.createMany({
+    data: jobsToCreate,
+    // skipDuplicates: true, // 重複データをスキップ (または事前に削除)
+  });
+
+  // jobs テーブルから保存されたデータを取得
+  const createdJobs = await context.db.jobs.findMany({
+    where: {
+      job_id: {
+        in: jobsToCreate.map(job => job.job_id),
+      },
+    },
+  });
+
+  // job_service_types に必要なデータを作成
+  const jobServiceTypesData = jobServiceTypesToCreate.map(item => {
+    const job = createdJobs.find(job => job.job_id === item.job_id);
+    return {
+      job_id: job.id,
+      service_type_id: item.service_type_id,
+    };
+  });
+
+  // job_service_types テーブルにデータを保存
+  if (jobServiceTypesData.length > 0) {
+    await context.db.job_service_types.createMany({
+      data: jobServiceTypesData,
+      // skipDuplicates: true, // 重複データをスキップ (または事前に削除)
+    });
+  }
 }
+
+
 
 function splitCsvText(text: string): string[][] {
   const rows: string[][] = [];
@@ -363,7 +379,7 @@ function determineLocationAreaId(
   } else if (specificPrefIdAndSearchAreaId[prefectureId]) {
     return specificPrefIdAndSearchAreaId[prefectureId];
   } else if (prefectureId === 13) {
-    return 25;
+    return 24;
   } else if ([25, 29, 30].includes(prefectureId)) {
     return 31;
   } else if (prefectureIdList.includes(prefectureId)) {
