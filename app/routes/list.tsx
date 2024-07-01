@@ -11,6 +11,7 @@ import ResultItem from "./components/list/ResultItem";
 import Pagination from "./components/list/Pagination";
 import SpFixedArea from "./components/list/SpFixedArea";
 import Contact2 from "./components/top/Contact2";
+import ZeroFound from "./components/list/ZeroFound";
 import SpSearchButton from "./components/list/SpSearchButton";
 
 
@@ -260,7 +261,7 @@ export default function Result() {
                 </div>
               </div>
               <div className="grid grid-cols-1 gap-6">
-                {pagingJobs.map((pagingJob) => (
+                {pagingJobsCount === 0 ? <ZeroFound></ZeroFound> : pagingJobs.map((pagingJob) => (
                   <ResultItem
                     key={pagingJob.id}
                     // is_company_not_publicが1の場合企業名非公開
