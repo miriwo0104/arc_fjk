@@ -58,6 +58,7 @@ preview_database_id = "f3d1010e-a75a-45f3-9c40-831812d7bc19"
 [[r2_buckets]]
 binding = "BUCKET"
 bucket_name = "job-listings"
+preview_bucket_name =  'job-listings-preview'
 
 # Bind another Worker service. Use this binding to call another Worker without network overhead.
 # Docs: https://developers.cloudflare.com/pages/functions/bindings/#service-bindings
@@ -83,6 +84,10 @@ binding = "DB"
 database_name = "job_listings_preview"
 database_id = "f3d1010e-a75a-45f3-9c40-831812d7bc19"
 # API_KEY = "xyz789"
+
+[[env.preview.r2_buckets]]
+binding = "BUCKET"
+bucket_name = "job-listings-preview"
 
 # [[env.preview.kv_namespaces]]
 # binding = "MY_KV_NAMESPACE"

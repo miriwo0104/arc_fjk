@@ -6,4 +6,13 @@ interface Env {
 	BASIC_AUTH_PASS: "arcana";
 	BUCKET: R2Bucket;
 	DB: D1Database;
+	db: D1Database;
+}
+
+interface D1Database {
+	[tableName: string]: {
+		deleteMany: <T>(filter?: Partial<T>) => Promise<T[]>;
+		create: <T>(data: T) => Promise<T>;
+		createMany: <T>(data: T[]) => Promise<{ count: number }>;
+	};
 }

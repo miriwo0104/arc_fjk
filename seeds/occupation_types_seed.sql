@@ -51,3 +51,4 @@ INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type
 INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("CEO", "ceo", 2, 11);
 INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("営業部長", "sales-director", 3, 11);
 INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("管理部長", "administration-director", 4, 11);
+INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("指定なし", "not-specified", 53, 11);
