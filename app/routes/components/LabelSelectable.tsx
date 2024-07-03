@@ -8,7 +8,7 @@ type Props = {
   handleSubCondition: (type: keyof Condition, value: string | string[]) => void;
   type: keyof Condition;
   value: string | string[];
-  selectedConditions: Condition; // 追加
+  selectedConditions: Condition;
 };
 
 const LabelSelectable: React.FC<Props> = (props) => {
