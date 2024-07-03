@@ -118,3 +118,8 @@ npm run deploy
 ```shellscript
 npm start
 ```
+
+### schema.prismaからsql文を作る
+```
+npx prisma migrate diff --from-empty --to-schema-datamodel ./prisma/schema.prisma --script --output migrations/
+```

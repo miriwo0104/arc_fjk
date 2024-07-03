@@ -1,8 +1,11 @@
 // app/routes/upload.job-listings.tsx
-import {Form, useActionData} from "@remix-run/react";
+import {Form, useActionData, useNavigation} from "@remix-run/react";
 import type {ActionFunctionArgs} from "@remix-run/cloudflare";
 import {json} from "@remix-run/cloudflare";
 import {useState} from "react";
+import DotFlashing from './components/DotFlashing';
+import "../styles/loader.css";
+
 
 type ActionData = {
   success?: boolean;
@@ -13,6 +16,8 @@ type ActionData = {
 export default function Upload() {
   const [file, setFile] = useState<File | null>(null);
   const actionData = useActionData<ActionData>();
+  const transition = useNavigation();
+  const isSubmitting = transition.state === "submitting";
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -27,7 +32,11 @@ export default function Upload() {
         <br />
         <span className="">求人リストのCSVアップロード</span>
       </h1>
-      <Form method="post" encType="multipart/form-data" className="flex flex-col items-center space-y-4 w-full md:w-1/2">
+      <Form
+        method="post"
+        encType="multipart/form-data"
+        className="flex flex-col items-center space-y-4 w-full md:w-1/2"
+      >
         <label
           htmlFor="file"
           className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded cursor-pointer w-40 flex items-center justify-center"
@@ -44,112 +53,152 @@ export default function Upload() {
         </label>
         <button
           type="submit"
-          className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded w-40"
+          className={`bg-orange-500 text-white font-bold py-2 px-4 rounded w-40 h-10 flex items-center justify-center ${isSubmitting ? 'cursor-not-allowed' : 'hover:bg-orange-600'}`}
+          disabled={isSubmitting}
         >
-          アップロード
+          {isSubmitting ? (
+            <div className="loader ease-linear rounded-full border-4 border-t-4 border-white h-6 w-6"></div>
+          ) : (
+            'アップロード'
+          )}
         </button>
         <label className="flex items-center space-x-2">
           <input type="checkbox" name="truncate" className="form-checkbox" />
           <span>求人リストを空にしてから、データを入れる</span>
         </label>
       </Form>
-      {file && (
-        <div className="mt-4 text-center">
-          <h2 className="text-xl font-bold">選択されたファイル:</h2>
-          <p>{file.name}</p>
+      <div className="relative mt-4 w-full md:w-1/2">
+        <div className="h-16 flex items-center justify-center">
+          {file && (
+            <div className="text-center">
+              <h2 className="text-xl font-bold">選択されたファイル:</h2>
+              <p>{file.name}</p>
+            </div>
+          )}
         </div>
-      )}
-      {actionData && (
-        <pre className="mt-4 w-full md:w-1/2">
-          {JSON.stringify(actionData, null, 2)}
-        </pre>
-      )}
+        <div className="h-16 flex items-center justify-center">
+          {isSubmitting && (
+            <div className="text-center">
+              <p>
+                アップロード中です。少々時間がかかることがあります<DotFlashing />
+              </p>
+            </div>
+          )}
+          {actionData && !isSubmitting && (
+            <div className="text-center w-full">
+              {actionData.success && actionData.data && (
+                <p className="text-green text-center font-bold">
+                  {actionData.data.length}件のデータが保存されました。
+                </p>
+              )}
+              {!actionData.success && actionData.data && (
+                <div className="text-red-500 text-center font-bold">
+                  <div className="overflow-auto mt-14 max-h-32 p-4 bg-white shadow-lg">
+                    <p>{actionData.data}</p>
+                    {actionData.stack && (
+                      <pre className="text-xs text-left whitespace-pre-wrap">{actionData.stack}</pre>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }
 
-export const action = async ({ request, context }: ActionFunctionArgs & { context: Env })  => {
+export const action = async ({request, context}: ActionFunctionArgs & { context: Env }) => {
+  try {
+    const formData = await request.formData();
+    const file = formData.get("file") as File; // File型にキャスト
+    const truncate = formData.get("truncate") === "on";
 
-  const formData = await request.formData();
-  const file = formData.get("file") as File; // File型にキャスト
-  const truncate = formData.get("truncate") === "on";
+    if (!file) {
+      return json({error: "Invalid file"}, {status: 400});
+    }
 
-  if (!file) {
-    return json({ error: "Invalid file" }, { status: 400 });
+    const buffer = await file.arrayBuffer();
+
+    // R2にファイルを保存 (Workers API)
+    await context.cloudflare.env.BUCKET.put(file.name, buffer, {
+      httpMetadata: {
+        contentType: file.type,
+      },
+    });
+
+    //R2からファイルを保存
+    const object = await context.cloudflare.env.BUCKET.get(file.name);
+
+    if (!object) {
+      return json({data: []});
+    }
+
+    //選べる職種、業種、エリアなどをキー:name,値:idの形で抽出
+    const serviceTypes = await context.db.service_types.findMany();
+    const occupationTypes = await context.db.occupation_types.findMany();
+    const searchAreas = await context.db.search_areas.findMany();
+    const prefectures = await context.db.prefectures.findMany();
+    const serviceTypeNameAndIdList = makeNameAndIdList(serviceTypes);
+    const occupationTypeNameAndIdList = makeNameAndIdList(occupationTypes);
+    const twentyThreeWardNameAndIdList = makeNameAndIdList(searchAreas.filter(item => item.id >= 1 && item.id <= 23));
+    const specificPrefectureIdList = makeIdList(searchAreas.filter(item => item.id >= 25 && item.id <= 30));
+    const specificPrefIdAndSearchAreaId = createPrefIdAndSpecificSearchAreaId(searchAreas, prefectures, specificPrefectureIdList);
+    const prefectureIdList = makeIdList(prefectures);
+
+
+    //csvキーとjobテーブルのカラムの対応リスト
+    const csvKeysAndTableColumns = {
+      "求人ID": "job_id",
+      "求人キー": "job_key",
+      "最終更新日": "last_update_datetime",
+      "募集ステータス": "recruitment_status",
+      "エフジョブ求人の非公開求人": "access_level",
+      "企業名などの情報非公開": "is_company_not_public",
+      "ピックアップ求人": "is_pickup_job",
+      "エフジョブ求人掲載開始日時": "posted_from",
+      "エフジョブ求人掲載終了日時": "posted_until",
+      "求人タイトル": "title",
+      "企業名": "company_name",
+      "募集職種": "occupation_types",
+      "月給_下限": "salary_min",
+      "月給_上限": "salary_max",
+      "月給の表示形式【編集不要】": "salary_display_type",
+      "勤務地住所(都道府県)": "prefectures",
+      "勤務地住所(市区郡)": "location_city",
+      "職務内容": "job_description",
+      '業態': "job_service_types",
+      '休日休暇': "holiday_schedule"
+    };
+
+    const text = await object.text();
+
+    const rows = splitCsvText(text);
+    // return json(rows)
+    // 最初の行をヘッダーとして分割
+    const delimiter = ',';
+    const headers = rows[0];
+    const parsedData = parseCSV(
+      rows, headers, delimiter, csvKeysAndTableColumns, serviceTypeNameAndIdList, occupationTypeNameAndIdList, twentyThreeWardNameAndIdList, specificPrefIdAndSearchAreaId, prefectureIdList);
+
+    if (truncate) {
+      //データを空にしてから保存
+      await truncateTable(context, 'job_service_types');
+      await truncateTable(context, 'jobs');
+    }
+    await createJobs(context, parsedData);
+
+    return json({success: true, data: parsedData});
+  } catch (e) {
+    return json({
+      success: false,
+      data: e.message,
+      stack: e.stack
+    });
   }
 
-  const buffer = await file.arrayBuffer();
-
-  // R2にファイルを保存 (Workers API)
-  await context.cloudflare.env.BUCKET.put(file.name, buffer, {
-    httpMetadata: {
-      contentType: file.type,
-    },
-  });
-
-  //R2からファイルを保存
-  const object = await context.cloudflare.env.BUCKET.get(file.name);
-
-  if(!object){
-    return json({ data: [] });
-  }
-
-  //選べる職種、業種、エリアなどをキー:name,値:idの形で抽出
-  const serviceTypes = await context.db.service_types.findMany();
-  const occupationTypes = await context.db.occupation_types.findMany();
-  const searchAreas = await context.db.search_areas.findMany();
-  const prefectures = await context.db.prefectures.findMany();
-  const serviceTypeNameAndIdList = makeNameAndIdList(serviceTypes);
-  const occupationTypeNameAndIdList = makeNameAndIdList(occupationTypes);
-  const twentyThreeWardNameAndIdList = makeNameAndIdList(searchAreas.filter(item => item.id >= 1 && item.id <= 23));
-  const specificPrefectureIdList = makeIdList(searchAreas.filter(item => item.id >= 25 && item.id <= 30));
-  const specificPrefIdAndSearchAreaId = createPrefIdAndSpecificSearchAreaId(searchAreas, prefectures, specificPrefectureIdList);
-  const prefectureIdList = makeIdList(prefectures);
-
-
-
-  //csvキーとjobテーブルのカラムの対応リスト
-  const csvKeysAndTableColumns  = {
-    "求人ID": "job_id",
-    "求人キー": "job_key",
-    "最終更新日": "last_update_datetime",
-    "募集ステータス": "recruitment_status",
-    "エフジョブ求人の非公開求人": "access_level",
-    "企業名などの情報非公開": "is_company_not_public",
-    "ピックアップ求人": "is_pickup_job",
-    "エフジョブ求人掲載開始日時": "posted_from",
-    "エフジョブ求人掲載終了日時": "posted_until",
-    "求人タイトル": "title",
-    "企業名": "company_name",
-    "募集職種": "occupation_types",
-    "月給_下限": "salary_min",
-    "月給_上限": "salary_max",
-    "月給の表示形式【編集不要】": "salary_display_type",
-    "勤務地住所(都道府県)": "prefectures",
-    "勤務地住所(市区郡)": "location_city",
-    "職務内容": "job_description",
-    '業態' : "job_service_types",
-    '休日休暇' : "holiday_schedule"
-  };
-
-  const text = await object.text();
-
-  const rows = splitCsvText(text);
-  // return json(rows)
-  // 最初の行をヘッダーとして分割
-  const delimiter = ',';
-  const headers = rows[0];
-  const parsedData = parseCSV(
-    rows, headers, delimiter, csvKeysAndTableColumns, serviceTypeNameAndIdList, occupationTypeNameAndIdList, twentyThreeWardNameAndIdList, specificPrefIdAndSearchAreaId, prefectureIdList );
-
-  if (truncate) {
-    //データを空にしてから保存
-    await truncateTable(context, 'job_service_types');
-    await truncateTable(context, 'jobs');
-  }
-  await createJobs(context, parsedData);
-  // 解析結果の利用
-  return json(parsedData);
+  // return json(parsedData.length+ '件のデータが保存されました。');
 
 };
 
@@ -179,8 +228,8 @@ export function createPrefIdAndSpecificSearchAreaId(searchAreas: SearchArea[], p
 }
 
 
-export  async function truncateTable(context: Env, tableName: string) {
-    await context.db[tableName].deleteMany({});
+export async function truncateTable(context: Env, tableName: string) {
+  await context.db[tableName].deleteMany({});
 }
 
 
@@ -206,7 +255,7 @@ interface JobData {
   job_service_types?: number[];
   occupation_types?: {
     connect: { id: number };
-  } ;
+  };
   search_areas?: {
     connect: { id: number };
   };
@@ -227,7 +276,7 @@ export async function createJobs(context: Env, parsedData: JobData[]): Promise<v
 
   // jobs テーブルに保存するデータ
   const jobsToCreate = parsedData.map(jobData => {
-    const { job_service_types, occupation_types, prefectures, search_areas, ...jobFields } = jobData;
+    const {job_service_types, occupation_types, prefectures, search_areas, ...jobFields} = jobData;
 
     if (job_service_types) {
       jobServiceTypesToCreate.push(
@@ -284,7 +333,6 @@ export async function createJobs(context: Env, parsedData: JobData[]): Promise<v
     });
   }
 }
-
 
 
 function splitCsvText(text: string): string[][] {
@@ -349,11 +397,11 @@ export function isNumberBoolean(value: unknown): boolean {
   return value === 1 || value === 0;
 }
 
-export function convertStringBooleanToNumber(str: string): number|string {
+export function convertStringBooleanToNumber(str: string): number | string {
   return str === 'TRUE' ? 1 : str === 'FALSE' ? 0 : str; //無効な値は-1
 }
 
-export function makeNameAndIdList(data : Array<{ name: string; id: number }>): Record<string, number> {
+export function makeNameAndIdList(data: Array<{ name: string; id: number }>): Record<string, number> {
   const result: Record<string, number> = {};
 
   for (const item of data) {
@@ -373,7 +421,7 @@ function determineLocationAreaId(
   twentyThreeWardNameAndIdList: Record<string, number>,
   specificPrefIdAndSearchAreaId: Record<string, number>,
   prefectureIdList: Array<number>
-): number|null {
+): number | null {
   if (twentyThreeWardNameAndIdList[city]) {
     return twentyThreeWardNameAndIdList[city];
   } else if (specificPrefIdAndSearchAreaId[prefectureId]) {
@@ -393,22 +441,24 @@ export function parseCSV(
   rows: string[],
   headers: string[],
   delimiter: string,
-  csvKeysAndTableColumns : object,
-  serviceTypeNameAndIdList : object,
-  occupationTypeNameAndIdList : object,
-  twentyThreeWardNameAndIdList : object,
-  specificPrefIdAndSearchAreaId : object,
-  prefectureIdList : Array<number>
-  ) {
+  csvKeysAndTableColumns: object,
+  serviceTypeNameAndIdList: object,
+  occupationTypeNameAndIdList: object,
+  twentyThreeWardNameAndIdList: object,
+  specificPrefIdAndSearchAreaId: object,
+  prefectureIdList: Array<number>
+) {
   const prefectureIndex = headers.indexOf("勤務地住所(都道府県)");
   const jobIdIndex = headers.indexOf("求人ID");
   const holidayScheduleIndex = headers.indexOf("休日休暇");
   return rows.slice(1).map((row: string) => {
-    const values : unknown[] = row; // split by delimiter directly
+    const values: unknown[] = row; // split by delimiter directly
     // Create a dictionary using headers and values
     const obj: { [x: string]: string } = {};
+
     for (let i = 0; i < headers.length; i++) {
-      if(csvKeysAndTableColumns[headers[i]]){
+      headers[i] = headers[i].trim();
+      if (csvKeysAndTableColumns[headers[i]]) {
         const columnName = csvKeysAndTableColumns[headers[i]];
         // console.log(columnName+' : '+values[i]);
         // return false;
@@ -416,7 +466,7 @@ export function parseCSV(
           continue; // 次のループへ
         }
 
-        if(values[i]){
+        if (values[i]) {
           values[i] = convertStringBooleanToNumber(values[i]);
         }
         const prefectureId = Number(values[prefectureIndex]);
@@ -425,18 +475,18 @@ export function parseCSV(
           case 'title':
           case 'company_name':
             try {
-              if(!values[i]){
+              if (!values[i]) {
                 values[i] = '-';
               }
               obj[columnName] = values[i].trim();
-            }catch (e) {
+            } catch (e) {
               obj[columnName] = '-';
             }
             break;
           case 'is_company_not_public' :
           case 'is_pickup_job' : {
             const isBoolean = isNumberBoolean(values[i]);
-            if(isBoolean){
+            if (isBoolean) {
               obj[columnName] = Number(values[i]);
             }
             break;
@@ -444,11 +494,11 @@ export function parseCSV(
           case 'salary_min' :
           case 'salary_max':
             try {
-              const numberValue =Number(values[i]);
-              if(!Number.isNaN(numberValue)){
+              const numberValue = Number(values[i]);
+              if (!Number.isNaN(numberValue)) {
                 obj[columnName] = numberValue;
               }
-            }catch (e) {
+            } catch (e) {
 
             }
             break;
@@ -457,7 +507,7 @@ export function parseCSV(
               "範囲表示": 1,
               "最低額表示": 2,
             };
-            if(salaryDisplayYypeMap[values[i]]){
+            if (salaryDisplayYypeMap[values[i]]) {
               obj[columnName] = salaryDisplayYypeMap[values[i]];
             }
             break;
@@ -466,7 +516,7 @@ export function parseCSV(
               "募集中": 1,
               "緊急募集": 2,
             };
-            if(recruitmentStatusMap[values[i]]){
+            if (recruitmentStatusMap[values[i]]) {
               obj[columnName] = recruitmentStatusMap[values[i]]
             }
             break;
@@ -480,7 +530,7 @@ export function parseCSV(
             }
             break;
           case 'access_level': {
-            try{
+            try {
               const accessLevelRaw = Number(values[i]);
               let accessLevel = null;
               switch (accessLevelRaw) {
@@ -491,10 +541,10 @@ export function parseCSV(
                   accessLevel = 1;
                   break;
               }
-              if(accessLevel){
+              if (accessLevel) {
                 obj[columnName] = accessLevel;
               }
-            }catch (error) {
+            } catch (error) {
 
             }
             break;
@@ -513,28 +563,28 @@ export function parseCSV(
             }
             break;
           case 'occupation_types': {
-            try{
+            try {
               trimmedValue = values[i]?.trim(); // values[i] が undefined の場合も考慮
               const occupationTypeId = occupationTypeNameAndIdList[trimmedValue];
               if (occupationTypeId) { // 値が存在する場合のみ代入
                 obj[columnName] = {
-                  connect: { id: occupationTypeId },
+                  connect: {id: occupationTypeId},
                 };
               }
-            }catch (error){
+            } catch (error) {
 
             }
             break;
           }
           case 'prefectures': {
-            try{
+            try {
               const prefectureId = Number(values[i]);
               if (prefectureIdList.includes(prefectureId)) { // 値が存在する場合のみ代入
                 obj[columnName] = {
-                  connect: { id: prefectureId },
+                  connect: {id: prefectureId},
                 };
               }
-            }catch (error){
+            } catch (error) {
 
             }
             break;
@@ -543,29 +593,28 @@ export function parseCSV(
             try {
               const searchAreaId = determineLocationAreaId(values[i], prefectureId, twentyThreeWardNameAndIdList, specificPrefIdAndSearchAreaId, prefectureIdList);
               // console.log(columnName+' : '+searchAreaId);
-              if (searchAreaId){
+              if (searchAreaId) {
                 obj['search_areas'] = {
-                  connect: { id: searchAreaId },
+                  connect: {id: searchAreaId},
                 };
               }
-            }catch (e){
+            } catch (e) {
 
             }
-            if(values[i]){
+            if (values[i]) {
               obj[columnName] = values[i].trim();
             }
             break;
           }
           case 'holiday_schedule':
-          case 'job_description':
-          {
-            if(typeof values[i] === 'string'){
+          case 'job_description': {
+            if (typeof values[i] === 'string') {
               obj[columnName] = values[i].trim();
             }
             break;
           }
           default:
-            if(typeof values[i] === 'string'){
+            if (typeof values[i] === 'string') {
               values[i] = values[i].trim();
             }
             obj[columnName] = values[i];

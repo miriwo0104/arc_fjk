@@ -1,3 +1,4 @@
+-- CreateTable
 CREATE TABLE "jobs" (
     "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
     "job_id" TEXT NOT NULL,
@@ -25,3 +26,9 @@ CREATE TABLE "jobs" (
     CONSTRAINT "jobs_prefecture_id_fkey" FOREIGN KEY ("prefecture_id") REFERENCES "prefectures" ("id") ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT "jobs_search_area_id_fkey" FOREIGN KEY ("search_area_id") REFERENCES "search_areas" ("id") ON DELETE RESTRICT ON UPDATE CASCADE
 );
+
+-- CreateIndex
+CREATE UNIQUE INDEX "jobs_job_id_key" ON "jobs"("job_id");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "jobs_job_key_key" ON "jobs"("job_key");
