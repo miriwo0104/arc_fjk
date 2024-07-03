@@ -1,25 +1,4 @@
-import React from "react";
-import SmallButton from "./SmallButton";
-import SearchModal from "./search/SearchModal";
-
 const Footer = () => {
-  const [visible, setVisible] = React.useState(false);
-  const [number, setNumber] = React.useState(0);
-
-  const stateToggle0 = () => {
-    setVisible(!visible);
-    setNumber(0);
-  };
-
-  const stateToggle1 = () => {
-    setVisible(!visible);
-    setNumber(1);
-  };
-
-  const stateToggle2 = () => {
-    setVisible(!visible);
-    setNumber(2);
-  };
   return (
     <>
       <footer className="pt-20 px-6 pb-6 bg-white md:px-[clamp(28px,5vw,80px)] md:pb-10">
@@ -64,31 +43,6 @@ const Footer = () => {
             </dl>
           </div>
           <div className="md:mt-10 lg:mt-0">
-            <dl>
-              <dt className="sp:hidden md:text-base md:font-bold md:leading-normal md:mb-2">
-                求人検索
-              </dt>
-              <dd className="sp:grid sp:grid-cols-1 sp:gap-3 sp:max-w-[280px] sp:mx-auto md:flex md:max-w-[648px] md:gap-3 xl:gap-6 md:[&_button]:w-[200px]">
-                <SmallButton
-                  handler={stateToggle0}
-                  text="業種から探す"
-                  icon="bowl"
-                  btnColor="secondary"
-                ></SmallButton>
-                <SmallButton
-                  handler={stateToggle1}
-                  text="職種から探す"
-                  icon="shirt"
-                  btnColor="primary"
-                ></SmallButton>
-                <SmallButton
-                  handler={stateToggle2}
-                  text="業種から探す"
-                  icon="pin"
-                  btnColor="tertiary"
-                ></SmallButton>
-              </dd>
-            </dl>
             <ul className="mt-10 grid grid-cols-1 gap-8 text-[15px] font-bold leading-normal md:font-medium md:text-base md:leading-normal [&_a:hover]:text-primary [&_a:hover_svg]:fill-primary">
               <li>
                 <a href="/#sect-flow">エフジョブ求人の使い方</a>
@@ -165,9 +119,6 @@ const Footer = () => {
           </small>
         </div>
       </footer>
-      {visible && (
-        <SearchModal setVisible={setVisible} activeTab={number}></SearchModal>
-      )}
     </>
   );
 };

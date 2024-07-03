@@ -3,22 +3,24 @@ import {
   Meta,
   Outlet,
   Scripts,
-  json,
   ScrollRestoration,
+  useRouteError,
   useLoaderData,
 } from "@remix-run/react";
 import stylesheet from "~/tailwind.css?url";
-import type {LoaderFunctionArgs, LinksFunction} from "@remix-run/cloudflare";
+import type { LoaderFunctionArgs, LinksFunction } from "@remix-run/cloudflare";
+import NotFound from "./routes/404";
+import InternalServerError from "./routes/500";
+import { json } from "@remix-run/cloudflare";
 
-
-const isAuthorized = (request: Request, context: {cloudflare: {env: Env}}) => {
-  const header = request.headers.get('Authorization')
-  if (!header) return false
-  const base64 = header.replace('Basic ', '')
+const isAuthorized = (request: Request, context: { cloudflare: { env: Env } }) => {
+  const header = request.headers.get('Authorization');
+  if (!header) return false;
+  const base64 = header.replace('Basic ', '');
 
   // Bufferの代わりにatob関数を使用
   const decoded = atob(base64);
-  const [username, password] = decoded.split(':')
+  const [username, password] = decoded.split(':');
 
   return username === context.cloudflare.env.BASIC_AUTH_ID && password === context.cloudflare.env.BASIC_AUTH_PASS
 }
@@ -31,15 +33,12 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
 
   if (requiresAuth) {
     if (isAuthorized(request, context)) {
-      return json({ authorized: true });
+      return json({authorized: true});
     } else {
-      return json({ authorized: false }, { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="Secure Area"' } });
+      return json({authorized: false}, {status: 401, headers: {'WWW-Authenticate': 'Basic realm="Secure Area"'}});
     }
   }
-
-  return json({ authorized: true });
 };
-
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { authorized } = useLoaderData<typeof loader>();
@@ -65,6 +64,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return <Outlet />;
+}
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+
+  if (error.status === 404) {
+    return <NotFound />;
+  }
+
+  return <InternalServerError />;
 }
 
 export const links: LinksFunction = () => [

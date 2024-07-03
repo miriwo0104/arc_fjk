@@ -102,7 +102,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
             }
           }),
           ...(parameterSearchAreaIds.length > 0 && {
-            parameterSrefecture_id: {
+            search_area_id: {
               in: parameterSearchAreaIds.map(id => id)
             }
           }),
@@ -139,7 +139,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
             }
           }),
           ...(parameterSearchAreaIds.length > 0 && {
-            parameterSearchAreaIds: {
+            search_area_id: {
               in: parameterSearchAreaIds.map(id => id)
             }
           }),
