@@ -7,6 +7,7 @@ import SearchModal from "../search/SearchModal";
 import { useTransition } from "react-transition-state";
 import type { Masters, Condition } from "~/types";
 
+// TODO: 冗長性排除
 const initialState: Condition = {
   occupation_type_ids: [],
   search_area_ids: [],
