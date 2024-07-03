@@ -1,11 +1,18 @@
 import React from "react";
+import type { Condition } from "~/types";
 
 type Props = {
   text: string;
+  type: keyof Condition;
+  value: string | string[];
+  selectedConditions: Condition;
+  handleAddCondition: (type: keyof Condition, value: string | string[]) => void;
+  handleSubCondition: (type: keyof Condition, value: string | string[]) => void;
 };
 
 const SidebarLabel: React.FC<Props> = (props) => {
-  const [selected, setSelected] = React.useState(false);
+  const isSelected = props.selectedConditions[props.type].includes(props.value as string);
+  const [selected, setSelected] = React.useState(isSelected);
   const classToggle = () => {
     setSelected(!selected);
   };

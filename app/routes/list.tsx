@@ -13,10 +13,8 @@ import SpFixedArea from "./components/list/SpFixedArea";
 import Contact2 from "./components/top/Contact2";
 import ZeroFound from "./components/list/ZeroFound";
 import SpSearchButton from "./components/list/SpSearchButton";
-
-
 import { useLoaderData } from "@remix-run/react";
-import type { MastersAndJobs } from "~/types";
+import type { MastersAndJobs, Condition } from "~/types";
 
 export const meta: MetaFunction = () => {
   return [
@@ -220,6 +218,37 @@ export default function Result() {
   // TODO: マジックナンバー排除
   const totalPages = Math.ceil(jobsCount / 20);
 
+    // 検索条件の追加
+    const handleAddCondition = (
+      type: keyof Condition,
+      value: string | string[]
+    ) => {
+      setSelectedConditions((prevConditions) => {
+        const newValue = Array.isArray(value) ? value : [value];
+        const updateValue = newValue.filter(
+          (id) => !prevConditions[type].includes(id)
+        );
+        return {
+          ...prevConditions,
+          [type]: [...prevConditions[type], ...updateValue],
+        };
+      });
+    };
+  
+    // 検索条件の削除
+    const handleSubCondition = (
+      type: keyof Condition,
+      value: string | string[]
+    ) => {
+      setSelectedConditions((prevConditions) => {
+        const newValues = Array.isArray(value) ? value : [value];
+        return {
+          ...prevConditions,
+          [type]: prevConditions[type].filter((id) => !newValues.includes(id)),
+        };
+      });
+    };
+
   return (
     <div>
       <Header></Header>
@@ -292,7 +321,13 @@ export default function Result() {
               {pagingJobsCount !== 0 ? <Pagination currentPage={currentPage} totalPages={totalPages} /> : null}
             </section>
             <aside>
-              <Sidebar masters={masters}></Sidebar>
+              <Sidebar
+                masters={masters}
+                handleAddCondition={handleAddCondition}
+                handleSubCondition={handleSubCondition}
+                selectedConditions={selectedConditions}
+                setSelectedConditions={setSelectedConditions}
+              ></Sidebar>
             </aside>
           </div>
         </div>
