@@ -29,3 +29,6 @@ CREATE TABLE "jobs" (
 
 -- CreateIndex
 CREATE UNIQUE INDEX "jobs_job_id_key" ON "jobs"("job_id");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "jobs_job_key_key" ON "jobs"("job_key");
