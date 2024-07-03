@@ -18,6 +18,8 @@ pages_build_output_dir = "./build/client"
 [vars]
 BASIC_AUTH_ID = "fjob"
 BASIC_AUTH_PASS = "arcana"
+ENVIRONMENT = "local"
+
 # MY_VARIABLE = "production_value"
 
 # Bind the Workers AI model catalog. Run machine learning models, powered by serverless GPUs, on Cloudflare’s global network
@@ -79,6 +81,9 @@ compatibility_date = "2024-06-05"
 [env.preview.vars]
 BASIC_AUTH_ID = "fjob"
 BASIC_AUTH_PASS = "arcana"
+ENVIRONMENT = "preview"
+
+
 [[env.preview.d1_databases]]
 binding = "DB"
 database_name = "job_listings_preview"
@@ -98,6 +103,8 @@ bucket_name = "job-listings-preview"
 [env.production.vars]
 BASIC_AUTH_ID = "fjob"
 BASIC_AUTH_PASS = "arcana"
+ENVIRONMENT = "production"
+
 [[env.production.d1_databases]]
 binding = "DB"
 database_name = "job_listings"

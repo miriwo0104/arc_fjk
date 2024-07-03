@@ -2,11 +2,12 @@
 // by running `wrangler types`
 
 interface Env {
-	BASIC_AUTH_ID: "fjob";
-	BASIC_AUTH_PASS: "arcana";
+	BASIC_AUTH_ID: string;
+	BASIC_AUTH_PASS: string;
 	BUCKET: R2Bucket;
 	DB: D1Database;
 	db: D1Database;
+	ENVIRONMENT: string
 }
 
 interface D1Database {
