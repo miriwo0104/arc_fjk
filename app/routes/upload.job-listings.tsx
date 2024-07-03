@@ -182,7 +182,6 @@ export const action = async ({request, context}: ActionFunctionArgs & { context:
     const parsedData = parseCSV(
       rows, headers, delimiter, csvKeysAndTableColumns, serviceTypeNameAndIdList, occupationTypeNameAndIdList, twentyThreeWardNameAndIdList, specificPrefIdAndSearchAreaId, prefectureIdList);
 
-
     if (truncate) {
       //データを空にしてから保存
       await truncateTable(context, 'job_service_types');
@@ -456,7 +455,9 @@ export function parseCSV(
     const values: unknown[] = row; // split by delimiter directly
     // Create a dictionary using headers and values
     const obj: { [x: string]: string } = {};
+
     for (let i = 0; i < headers.length; i++) {
+      headers[i] = headers[i].trim();
       if (csvKeysAndTableColumns[headers[i]]) {
         const columnName = csvKeysAndTableColumns[headers[i]];
         // console.log(columnName+' : '+values[i]);
