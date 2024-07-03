@@ -38,6 +38,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
       return json({authorized: false}, {status: 401, headers: {'WWW-Authenticate': 'Basic realm="Secure Area"'}});
     }
   }
+  return json({ authorized: true });
 };
 
 export function Layout({ children }: { children: React.ReactNode }) {
