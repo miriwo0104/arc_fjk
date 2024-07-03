@@ -23,14 +23,23 @@ const isAuthorized = (request: Request, context: {cloudflare: {env: Env}}) => {
   return username === context.cloudflare.env.BASIC_AUTH_ID && password === context.cloudflare.env.BASIC_AUTH_PASS
 }
 
-export const loader = ({request, context}: LoaderFunctionArgs) => {
+export const loader = async ({ request, context }: LoaderFunctionArgs) => {
+  const url = new URL(request.url);
+  const environment = context.cloudflare.env.ENVIRONMENT;
+  const requiresPartialAuthEnv = '' //リリースの際、ここにproductionという文字列を入れる
+  const requiresAuth = (environment === requiresPartialAuthEnv && url.pathname === '/upload/job-listings') || (environment !== requiresPartialAuthEnv);
 
-  if (isAuthorized(request, context)) {
-    return json({authorized: true})
-  } else {
-    return json({ authorized: false }, { status: 401 });
+  if (requiresAuth) {
+    if (isAuthorized(request, context)) {
+      return json({ authorized: true });
+    } else {
+      return json({ authorized: false }, { status: 401, headers: { 'WWW-Authenticate': 'Basic realm="Secure Area"' } });
+    }
   }
+
+  return json({ authorized: true });
 };
+
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { authorized } = useLoaderData<typeof loader>();
