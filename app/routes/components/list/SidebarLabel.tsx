@@ -11,15 +11,29 @@ type Props = {
 };
 
 const SidebarLabel: React.FC<Props> = (props) => {
-  const isSelected = props.selectedConditions[props.type].includes(props.value as string);
+  const isSelected = props.selectedConditions[props.type].includes(
+    props.value as string
+  );
   const [selected, setSelected] = React.useState(isSelected);
-  const classToggle = () => {
-    setSelected(!selected);
+
+  const stateToggle = () => {
+    const newSelected = !selected;
+    setSelected(newSelected);
+    if (newSelected) {
+      props.handleAddCondition(props.type, props.value);
+    } else {
+      props.handleSubCondition(props.type, props.value);
+    }
   };
+
+  React.useEffect(() => {
+    setSelected(isSelected);
+  }, [props.selectedConditions, isSelected]);
+
   return (
     <div
-      onClick={classToggle}
-      onKeyDown={classToggle}
+      onClick={stateToggle}
+      onKeyDown={stateToggle}
       role="button"
       tabIndex={0}
       className={`group block rounded ${
