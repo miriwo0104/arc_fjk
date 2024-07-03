@@ -201,6 +201,11 @@ export default function Result() {
   const parameterOccupationTypeIds = mastersAndJobs.parameterOccupationTypeIds;
   const parameterSearchAreaIds = mastersAndJobs.parameterSearchAreaIds;
   const parameterServiceTypeIds = mastersAndJobs.parameterServiceTypeIds;
+  const listLoadConditions = {
+    occupation_type_ids: parameterOccupationTypeIds,
+    search_area_ids: parameterSearchAreaIds,
+    service_type_ids: parameterServiceTypeIds,
+  };
   const [selectedConditions, setSelectedConditions] = useState({
     occupation_type_ids: parameterOccupationTypeIds,
     search_area_ids: parameterSearchAreaIds,
@@ -218,36 +223,36 @@ export default function Result() {
   // TODO: マジックナンバー排除
   const totalPages = Math.ceil(jobsCount / 20);
 
-    // 検索条件の追加
-    const handleAddCondition = (
-      type: keyof Condition,
-      value: string | string[]
-    ) => {
-      setSelectedConditions((prevConditions) => {
-        const newValue = Array.isArray(value) ? value : [value];
-        const updateValue = newValue.filter(
-          (id) => !prevConditions[type].includes(id)
-        );
-        return {
-          ...prevConditions,
-          [type]: [...prevConditions[type], ...updateValue],
-        };
-      });
-    };
+  // 検索条件の追加
+  const handleAddCondition = (
+    type: keyof Condition,
+    value: string | string[]
+  ) => {
+    setSelectedConditions((prevConditions) => {
+      const newValue = Array.isArray(value) ? value : [value];
+      const updateValue = newValue.filter(
+        (id) => !prevConditions[type].includes(id)
+      );
+      return {
+        ...prevConditions,
+        [type]: [...prevConditions[type], ...updateValue],
+      };
+    });
+  };
   
-    // 検索条件の削除
-    const handleSubCondition = (
-      type: keyof Condition,
-      value: string | string[]
-    ) => {
-      setSelectedConditions((prevConditions) => {
-        const newValues = Array.isArray(value) ? value : [value];
-        return {
-          ...prevConditions,
-          [type]: prevConditions[type].filter((id) => !newValues.includes(id)),
-        };
-      });
-    };
+  // 検索条件の削除
+  const handleSubCondition = (
+    type: keyof Condition,
+    value: string | string[]
+  ) => {
+    setSelectedConditions((prevConditions) => {
+      const newValues = Array.isArray(value) ? value : [value];
+      return {
+        ...prevConditions,
+        [type]: prevConditions[type].filter((id) => !newValues.includes(id)),
+      };
+    });
+  };
 
   return (
     <div>
@@ -267,8 +272,7 @@ export default function Result() {
               </h2>
               <div className="my-8">
                 <SelectedArea
-                  selectedConditions={selectedConditions}
-                  setSelectedConditions={setSelectedConditions}
+                  listLoadConditions={listLoadConditions}
                   masters={masters}
                 ></SelectedArea>
               </div>

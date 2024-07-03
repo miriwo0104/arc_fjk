@@ -3,6 +3,8 @@ import SidebarLabel from "./SidebarLabel";
 import MediumButton from "../MediumButton";
 import SidebarListWrap from "./SidebarListWrap";
 import { type Dispatch } from "react";
+import { useNavigate } from "react-router-dom";
+
 import type {
   SearchAreaCategory,
   SearchAreaCategories,
@@ -17,12 +19,19 @@ import type {
   Condition,
 } from "~/types";
 
+const initialState: Condition = {
+  occupation_type_ids: [],
+  search_area_ids: [],
+  service_type_ids: [],
+};
+
 type Props = {
   masters: Masters;
   handleAddCondition: (type: keyof Condition, value: string | string[]) => void;
   handleSubCondition: (type: keyof Condition, value: string | string[]) => void;
   selectedConditions: Condition;
   setSelectedConditions: Dispatch<React.SetStateAction<Condition>>;
+  handleSearch: () => void;
 };
 
 {
@@ -33,6 +42,7 @@ const Sidebar: React.FC<Props> = (props) => {
   const selectedConditions = props.selectedConditions;
   const handleAddCondition = props.handleAddCondition;
   const handleSubCondition = props.handleSubCondition;
+  const handleSearch = props.handleSearch;
 
   const searchAreaCategories = masters.searchAreaCategories.reduce((acc: SearchAreaCategories, category: SearchAreaCategory) => {
     acc[category.key] = category;
@@ -78,6 +88,30 @@ const Sidebar: React.FC<Props> = (props) => {
   const occupationTypesForHeadquartersTechnicalSpecialist = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-technical-specialist']['id']);
   const occupationTypesForHeadquartersAdministrationBackOffice = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['headquarters-administration-back-office']['id']);
   const occupationTypesForExecutiveManagementSalesManagement = occupationTypes.filter((type: OccupationType) => type.occupation_type_category_id === occupationTypeCategories['executive-management-sales-management']['id']);
+
+  // クエリパラメーターを生成
+  const generateQueryParams = (conditions: Condition) => {
+    const params = new URLSearchParams();
+    Object.keys(conditions).forEach((key) => {
+      const value = conditions[key as keyof Condition];
+      if (value.length > 0) {
+        params.append(key, value.join(","));
+      }
+    });
+    return params.toString();
+  };
+
+  const navigate = useNavigate(); // useNavigate フックを使用
+
+  // 検索ボタンをクリックしたときの処理
+  const handleSearchClick = () => {
+    const queryParams =
+      JSON.stringify(selectedConditions) === JSON.stringify(initialState)
+        ? ""
+        : `?${generateQueryParams(selectedConditions)}`;
+
+    navigate(`/list${queryParams}`);
+  };
 
   return (
     <div className="hidden md:grid md:grid-cols-1 md:gap-y-10">
@@ -360,7 +394,7 @@ const Sidebar: React.FC<Props> = (props) => {
           ))}
         </div>
         <div className="mt-6 pb-4 [&_button]:w-full">
-          <MediumButton text="再検索" icon="search"></MediumButton>
+          <MediumButton text="再検索" icon="search" handler={handleSearchClick}></MediumButton>
         </div>
       </SidebarListWrap>
 
@@ -620,7 +654,7 @@ const Sidebar: React.FC<Props> = (props) => {
           ))}
         </div>
         <div className="mt-6 pb-4 [&_button]:w-full">
-          <MediumButton text="再検索" icon="search"></MediumButton>
+          <MediumButton text="再検索" icon="search" handler={handleSearchClick}></MediumButton>
         </div>
       </SidebarListWrap>
 
@@ -689,7 +723,7 @@ const Sidebar: React.FC<Props> = (props) => {
           ))}
         </div>
         <div className="mt-6 pb-4 [&_button]:w-full">
-          <MediumButton text="再検索" icon="search"></MediumButton>
+          <MediumButton text="再検索" icon="search" handler={handleSearchClick}></MediumButton>
         </div>
       </SidebarListWrap>
     </div>
