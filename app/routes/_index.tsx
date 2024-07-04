@@ -56,6 +56,11 @@ export const meta: MetaFunction = () => {
 
 export const loader = async ({ context }: LoaderFunctionArgs) => {
   try {
+    // 指定なし系情報を取得タイミングで排除する（search_areasのidの33を除外、occupation_typesのid53を除外）
+    // 一覧には表示しない「指定なし」のものを排除
+    // 都道府県の「指定なし」は都道府県を画面表示側で使ってないのでここで排除する必要がない
+    // occupationTypeCategoriesにも「指定なし」が存在するが、当該情報はmapで回しているわけではないので、ここで排除する必要がない
+    // 業態は中間テーブルで求人情報とひも付きを管理するので「指定なし」が存在しない
     const [
       searchAreaCategories,
       searchAreas,
@@ -66,6 +71,11 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
     ] = await Promise.all([
       context.db.search_area_categories.findMany(),
       context.db.search_areas.findMany({
+        where: {
+          id: {
+            not: 33
+          }
+        },
         orderBy: [
           { search_area_category_id: 'asc' },
           { display_order: 'asc' }
@@ -80,12 +90,18 @@ export const loader = async ({ context }: LoaderFunctionArgs) => {
       }),
       context.db.occupation_type_categories.findMany(),
       context.db.occupation_types.findMany({
+        where: {
+          id: {
+            not: 53
+          }
+        },
         orderBy: [
           { occupation_type_category_id: 'asc' },
           { display_order: 'asc' }
         ]
       }),
     ]);
+
     return {
       searchAreaCategories,
       searchAreas,
