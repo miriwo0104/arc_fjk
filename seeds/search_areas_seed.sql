@@ -31,4 +31,4 @@ INSERT INTO "search_areas" ("name", "display_order", "search_area_category_id") 
 INSERT INTO "search_areas" ("name", "display_order", "search_area_category_id") VALUES ("兵庫県", 3, 3);
 INSERT INTO "search_areas" ("name", "display_order", "search_area_category_id") VALUES ("その他の関西エリア", 4, 3);
 INSERT INTO "search_areas" ("name", "display_order", "search_area_category_id") VALUES ("その他の道県", 1, 4);
-INSERT INTO "search_areas" ("name", "display_order", "search_area_category_id") VALUES ("指定なし", 33, 4);
+INSERT INTO "search_areas" ("name", "display_order", "search_area_category_id") VALUES ("指定なし", 2, 4);
