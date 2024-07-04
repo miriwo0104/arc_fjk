@@ -19,7 +19,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
   const [number, setNumber] = React.useState(0);
   const [selectedConditions, setSelectedConditions] =
     React.useState<Condition>(initialState);
-  const navigate = useNavigate(); // useNavigate フックを使用
+  const navigate = useNavigate();
 
   // モーダル開閉アニメーション用
   const [{ status }, transitionToggle] = useTransition({
