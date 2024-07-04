@@ -9,6 +9,13 @@ const SearchByPosition = ({ masters }: { masters: Masters }) => {
   const scrollableNodeRef = React.createRef();
   const occupationTypes = masters.occupationTypes;
 
+  // クエリパラメーターを生成
+  const generateQueryParams = (occupationTypeIds: string) => {
+    const params = new URLSearchParams();
+    params.append("occupation_type_ids", occupationTypeIds);
+    return params.toString();
+  };
+
   return (
     <section className="my-20 md:my-[104px] md:px-7">
       <div className="md:max-w-[1040px] md:mx-auto">
@@ -29,7 +36,7 @@ const SearchByPosition = ({ masters }: { masters: Masters }) => {
             {occupationTypes.map((occupationType: OccupationType) => (
               <SearchItem
                 key={occupationType.id}
-                linkUrl={`/list?occupation_type_ids=${occupationType.id}`}
+                linkUrl={`/list?${generateQueryParams(occupationType.id)}`}
                 imageUrl={`/top/position/position-${occupationType.key}.webp`}
                 text={occupationType.name}
               ></SearchItem>

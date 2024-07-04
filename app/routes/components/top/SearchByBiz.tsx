@@ -12,6 +12,13 @@ const SearchByBiz = ({ masters }: { masters: Masters }) => {
   const scrollableNodeRef = React.createRef();
   const serviceTypes = masters.serviceTypes;
 
+  // クエリパラメーターを生成
+  const generateQueryParams = (serviceTypeIds: string) => {
+    const params = new URLSearchParams();
+    params.append("service_type_ids", serviceTypeIds);
+    return params.toString();
+  };
+
   return (
     <section className="my-20 md:my-[104px] md:px-7">
       <div className="md:max-w-[1040px] md:mx-auto">
@@ -32,7 +39,7 @@ const SearchByBiz = ({ masters }: { masters: Masters }) => {
             {serviceTypes.map((serviceType: ServiceType) => (
               <SearchItem
                 key={serviceType.id}
-                linkUrl={`/list/?service_type_ids=${serviceType.id}`}
+                linkUrl={`/list/?${generateQueryParams(serviceType.id)}`}
                 imageUrl={`/top/biz/biz-${serviceType.key}.webp`}
                 text={serviceType.name}
               ></SearchItem>
