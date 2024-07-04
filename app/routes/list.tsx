@@ -158,9 +158,6 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
             }
           })
         },
-        orderBy: [
-          { last_update_datetime: 'desc' }
-        ],
       }),
     ]);
 
