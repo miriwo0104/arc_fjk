@@ -80,6 +80,11 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
     ] = await Promise.all([
       context.db.search_area_categories.findMany(),
       context.db.search_areas.findMany({
+        where: {
+          id: {
+            not: 33
+          }
+        },
         orderBy: [
           { search_area_category_id: 'asc' },
           { display_order: 'asc' }
@@ -94,6 +99,11 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
       }),
       context.db.occupation_type_categories.findMany(),
       context.db.occupation_types.findMany({
+        where: {
+          id: {
+            not: 53
+          }
+        },
         orderBy: [
           { occupation_type_category_id: 'asc' },
           { display_order: 'asc' }
