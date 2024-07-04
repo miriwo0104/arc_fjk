@@ -7,6 +7,7 @@ import SearchModal from "../search/SearchModal";
 import { useTransition } from "react-transition-state";
 import type { Masters, Condition } from "~/types";
 
+// TODO: 冗長性排除
 const initialState: Condition = {
   occupation_type_ids: [],
   search_area_ids: [],
@@ -18,7 +19,7 @@ const TopSearch = ({ masters }: { masters: Masters }) => {
   const [number, setNumber] = React.useState(0);
   const [selectedConditions, setSelectedConditions] =
     React.useState<Condition>(initialState);
-  const navigate = useNavigate(); // useNavigate フックを使用
+  const navigate = useNavigate();
 
   // モーダル開閉アニメーション用
   const [{ status }, transitionToggle] = useTransition({

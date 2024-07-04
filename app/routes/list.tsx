@@ -13,10 +13,15 @@ import SpFixedArea from "./components/list/SpFixedArea";
 import Contact2 from "./components/top/Contact2";
 import ZeroFound from "./components/list/ZeroFound";
 import SpSearchButton from "./components/list/SpSearchButton";
-
-
 import { useLoaderData } from "@remix-run/react";
-import type { MastersAndJobs } from "~/types";
+import type { MastersAndJobs, Condition } from "~/types";
+
+// TODO: 冗長性排除
+const initialState: Condition = {
+  occupation_type_ids: [],
+  search_area_ids: [],
+  service_type_ids: [],
+};
 
 export const meta: MetaFunction = () => {
   return [
@@ -203,6 +208,11 @@ export default function Result() {
   const parameterOccupationTypeIds = mastersAndJobs.parameterOccupationTypeIds;
   const parameterSearchAreaIds = mastersAndJobs.parameterSearchAreaIds;
   const parameterServiceTypeIds = mastersAndJobs.parameterServiceTypeIds;
+  const listLoadConditions = {
+    occupation_type_ids: parameterOccupationTypeIds,
+    search_area_ids: parameterSearchAreaIds,
+    service_type_ids: parameterServiceTypeIds,
+  };
   const [selectedConditions, setSelectedConditions] = useState({
     occupation_type_ids: parameterOccupationTypeIds,
     search_area_ids: parameterSearchAreaIds,
@@ -219,6 +229,42 @@ export default function Result() {
   const currentPage = mastersAndJobs.currentPage;
   // TODO: マジックナンバー排除
   const totalPages = Math.ceil(jobsCount / 20);
+
+  // 検索条件の追加
+  const handleAddCondition = (
+    type: keyof Condition,
+    value: string | string[]
+  ) => {
+    setSelectedConditions((prevConditions) => {
+      const newValue = Array.isArray(value) ? value : [value];
+      const updateValue = newValue.filter(
+        (id) => !prevConditions[type].includes(id)
+      );
+      return {
+        ...prevConditions,
+        [type]: [...prevConditions[type], ...updateValue],
+      };
+    });
+  };
+  
+  // 検索条件の削除
+  const handleSubCondition = (
+    type: keyof Condition,
+    value: string | string[]
+  ) => {
+    setSelectedConditions((prevConditions) => {
+      const newValues = Array.isArray(value) ? value : [value];
+      return {
+        ...prevConditions,
+        [type]: prevConditions[type].filter((id) => !newValues.includes(id)),
+      };
+    });
+  };
+
+  // 検索条件のリセット
+  const handleResetConditions = () => {
+    setSelectedConditions(initialState);
+  };
 
   return (
     <div>
@@ -238,8 +284,7 @@ export default function Result() {
               </h2>
               <div className="my-8">
                 <SelectedArea
-                  selectedConditions={selectedConditions}
-                  setSelectedConditions={setSelectedConditions}
+                  listLoadConditions={listLoadConditions}
                   masters={masters}
                 ></SelectedArea>
               </div>
@@ -269,30 +314,47 @@ export default function Result() {
               </div>
               <div className="grid grid-cols-1 gap-6">
                 {/* 求人がない場合はZeroFoundコンポーネントを表示 */}
-                {pagingJobsCount !== 0 ? pagingJobs.map((pagingJob) => (
-                  <ResultItem
-                    key={pagingJob.id}
-                    // is_company_not_publicが1の場合企業名非公開
-                    company={pagingJob.is_company_not_public ? "企業名非公開" : pagingJob.company_name}
-                    title={pagingJob.title}
-                    // salary_display_typeが1の場合範囲表示 2の場合最低額表示
-                    payment={pagingJob.salary_display_type === 1 ? pagingJob.salary_min + "万~" + pagingJob.salary_max + "万" : pagingJob.salary_min + "万~"}
-                    location={pagingJob.location_city === null ? pagingJob.prefectures.name : pagingJob.prefectures.name + pagingJob.location_city}
-                    holiday={pagingJob.holiday_schedule === null ? "" : pagingJob.holiday_schedule}
-                    linkUrl="/detail"
-                  >
-                    <li>{pagingJob.occupation_types.name}</li>
-                    {pagingJob.job_service_types.map(serviceType => (
-                      <li key={serviceType.id}>{serviceType.service_types.name}</li>
-                    ))}
-                  </ResultItem>
-                )) : <ZeroFound></ZeroFound>}
+                {pagingJobsCount !== 0
+                  ? pagingJobs.map((pagingJob) => (
+                    <ResultItem
+                      key={pagingJob.id}
+                      // is_company_not_publicが1の場合企業名非公開
+                      company={pagingJob.is_company_not_public ? "企業名非公開" : pagingJob.company_name}
+                      title={pagingJob.title}
+                      // salary_display_typeが1の場合範囲表示 2の場合最低額表示
+                      payment={pagingJob.salary_display_type === 1 ? pagingJob.salary_min + "万~" + pagingJob.salary_max + "万" : pagingJob.salary_min + "万~"}
+                      location={pagingJob.location_city === null ? pagingJob.prefectures.name : pagingJob.prefectures.name + pagingJob.location_city}
+                      holiday={pagingJob.holiday_schedule === null ? "" : pagingJob.holiday_schedule}
+                      linkUrl="/detail"
+                    >
+                      <li>{pagingJob.occupation_types.name}</li>
+                      {pagingJob.job_service_types.map(serviceType => (
+                        <li key={serviceType.id}>{serviceType.service_types.name}</li>
+                      ))}
+                    </ResultItem>))
+                  : <ZeroFound
+                      masters={masters}
+                      handleAddCondition={handleAddCondition}
+                      handleSubCondition={handleSubCondition}
+                      handleResetConditions={handleResetConditions}
+                      selectedConditions={selectedConditions}
+                      setSelectedConditions={setSelectedConditions}
+                    >
+                    </ZeroFound>
+                }
               </div>
               {/* 求人がない場合はPaginationコンポーネントを非表示 */}
               {pagingJobsCount !== 0 ? <Pagination currentPage={currentPage} totalPages={totalPages} /> : null}
             </section>
             <aside>
-              <Sidebar masters={masters}></Sidebar>
+              <Sidebar
+                masters={masters}
+                handleAddCondition={handleAddCondition}
+                handleSubCondition={handleSubCondition}
+                selectedConditions={selectedConditions}
+                setSelectedConditions={setSelectedConditions}
+                initialState={initialState}
+              ></Sidebar>
             </aside>
           </div>
         </div>

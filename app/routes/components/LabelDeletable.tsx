@@ -1,10 +1,11 @@
 import React from "react";
 import type { Condition } from "~/types";
 
+// ... existing code ...
 type Props = {
   text: string;
   labelColor: string /* primaryが職種、secondaryが業態、tertiaryがエリア */;
-  handleSubCondition: (type: keyof Condition, value: string | string[]) => void;
+  handleSubCondition?: (type: keyof Condition, value: string | string[]) => void; // オプショナルに変更
   type: keyof Condition;
   value: string | string[];
 };
@@ -13,7 +14,9 @@ const LabelDeletable: React.FC<Props> = (props) => {
   const [deleted, setDeleted] = React.useState(false);
   const stateToggle = () => {
     setDeleted(!deleted);
-    props.handleSubCondition(props.type, props.value);
+    if (props.handleSubCondition) {
+      props.handleSubCondition(props.type, props.value);
+    }
   };
   return (
     <div
