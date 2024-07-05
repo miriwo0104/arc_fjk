@@ -67,7 +67,34 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
   // TODO: マジックナンバー排除
   const pageSize = 20; // 1ページあたりの表示数
 
+  // クエリパラメーターの検証（型の検証）
+  const isValidIdArray = (arr: number[]) => arr.every(id => Number.isInteger(id) && id > 0);
+  const isValidPage = (page: number) => Number.isInteger(page) && page > 0;
+
+  if (!isValidIdArray(parameterOccupationTypeIds) || !isValidIdArray(parameterSearchAreaIds) || !isValidIdArray(parameterServiceTypeIds) || !isValidPage(currentPage)) {
+    throw new Response("Invalid query parameters", { status: 400 });
+  }
+
   try {
+    // クエリパラメーターの値が有効なIDか検証（値の有効性の検証）
+    // マスターテーブルから有効なIDを取得
+    const [validOccupationTypeIds, validSearchAreaIds, validServiceTypeIds] = await Promise.all([
+      context.db.occupation_types.findMany({ select: { id: true } }).then(data => data.map(item => item.id)),
+      context.db.search_areas.findMany({ select: { id: true } }).then(data => data.map(item => item.id)),
+      context.db.service_types.findMany({ select: { id: true } }).then(data => data.map(item => item.id)),
+    ]);
+
+    // クエリパラメーターの値が有効なIDに含まれているかを検証
+    const isValidIds = (ids: number[], validIds: number[]) => ids.every(id => validIds.includes(id));
+
+    if (!isValidIds(parameterOccupationTypeIds, validOccupationTypeIds) || 
+        !isValidIds(parameterSearchAreaIds, validSearchAreaIds) || 
+        !isValidIds(parameterServiceTypeIds, validServiceTypeIds)) {
+      throw new Response("Invalid query parameters", { status: 400 });
+      // クエリパラメーターのIDの値がマスターテーブルのIDに含まれていない場合は400エラーを返す
+      // ただし、本try catchのcatch側で500が返るようになっている
+    }
+  
     const [
       searchAreaCategories,
       searchAreas,
