@@ -328,8 +328,10 @@ export default function Result() {
                       // is_company_not_publicが1の場合企業名非公開
                       company={pagingJob.is_company_not_public ? "企業名非公開" : pagingJob.company_name}
                       title={pagingJob.title}
-                      // salary_display_typeが1の場合範囲表示 2の場合最低額表示
-                      payment={pagingJob.salary_display_type === 1 ? pagingJob.salary_min + "万~" + pagingJob.salary_max + "万" : pagingJob.salary_min + "万~"}
+                      // salary_display_typeが1の場合範囲表示 2の場合最低額表示（万円単位の少数第一位までの表示）
+                      payment={pagingJob.salary_display_type === 1 
+                        ? (pagingJob.salary_min / 10000).toFixed(1) + "万~" + (pagingJob.salary_max / 10000).toFixed(1) + "万" 
+                        : (pagingJob.salary_min / 10000).toFixed(1) + "万~"}
                       location={pagingJob.location_city === null ? pagingJob.prefectures.name : pagingJob.prefectures.name + pagingJob.location_city}
                       holiday={pagingJob.holiday_schedule === null ? "" : pagingJob.holiday_schedule}
                       linkUrl="/detail"
