@@ -100,6 +100,7 @@ bucket_name = "job-listings-preview"
 
 ######## PRODUCTION environment config ########
 
+
 [env.production.vars]
 BASIC_AUTH_ID = "fjob"
 BASIC_AUTH_PASS = "arcana"
@@ -109,6 +110,11 @@ ENVIRONMENT = "production"
 binding = "DB"
 database_name = "job_listings"
 database_id = "2e62e522-0529-46c8-82e1-93aa675266e9"
+
+[[env.production.r2_buckets]]
+binding = "BUCKET"
+bucket_name = "job-listings"
+
 # API_KEY = "abc123"
 
 # [[env.production.kv_namespaces]]
