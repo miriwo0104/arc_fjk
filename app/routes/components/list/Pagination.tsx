@@ -8,21 +8,56 @@ interface PaginationProps {
 const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages }) => {
   const createPageLinks = () => {
     const pages = [];
-    for (let i = 1; i <= totalPages; i++) {
+    const maxPagesToShow = 4; // 4ページ以上だったら「...」で省略する
+
+    if (totalPages <= maxPagesToShow) {
+      for (let i = 1; i <= totalPages; i++) {
+        pages.push(
+          <li key={i}>
+            {i === currentPage ? (
+              <span aria-current="page" className="page-numbers current">
+                {i}
+              </span>
+            ) : (
+              <a className="page-numbers" href={`/list?page=${i}`}>
+                {i}
+              </a>
+            )}
+          </li>
+        );
+      }
+    } else {
+      for (let i = 1; i <= maxPagesToShow - 1; i++) {
+        pages.push(
+          <li key={i}>
+            {i === currentPage ? (
+              <span aria-current="page" className="page-numbers current">
+                {i}
+              </span>
+            ) : (
+              <a className="page-numbers" href={`/list?page=${i}`}>
+                {i}
+              </a>
+            )}
+          </li>
+        );
+      }
+      pages.push(<li key="ellipsis">…</li>);
       pages.push(
-        <li key={i}>
-          {i === currentPage ? (
+        <li key={totalPages}>
+          {totalPages === currentPage ? (
             <span aria-current="page" className="page-numbers current">
-              {i}
+              {totalPages}
             </span>
           ) : (
-            <a className="page-numbers" href={`/list?page=${i}`}>
-              {i}
+            <a className="page-numbers" href={`/list?page=${totalPages}`}>
+              {totalPages}
             </a>
           )}
         </li>
       );
     }
+
     return pages;
   };
 
