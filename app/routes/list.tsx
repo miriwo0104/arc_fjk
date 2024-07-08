@@ -67,7 +67,34 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
   // TODO: マジックナンバー排除
   const pageSize = 20; // 1ページあたりの表示数
 
+  // クエリパラメーターの検証（型の検証）
+  const isValidIdArray = (arr: number[]) => arr.every(id => Number.isInteger(id) && id > 0);
+  const isValidPage = (page: number) => Number.isInteger(page) && page > 0;
+
+  if (!isValidIdArray(parameterOccupationTypeIds) || !isValidIdArray(parameterSearchAreaIds) || !isValidIdArray(parameterServiceTypeIds) || !isValidPage(currentPage)) {
+    throw new Response("Invalid query parameters", { status: 400 });
+  }
+
   try {
+    // クエリパラメーターの値が有効なIDか検証（値の有効性の検証）
+    // マスターテーブルから有効なIDを取得
+    const [validOccupationTypeIds, validSearchAreaIds, validServiceTypeIds] = await Promise.all([
+      context.db.occupation_types.findMany({ select: { id: true } }).then(data => data.map(item => item.id)),
+      context.db.search_areas.findMany({ select: { id: true } }).then(data => data.map(item => item.id)),
+      context.db.service_types.findMany({ select: { id: true } }).then(data => data.map(item => item.id)),
+    ]);
+
+    // クエリパラメーターの値が有効なIDに含まれているかを検証
+    const isValidIds = (ids: number[], validIds: number[]) => ids.every(id => validIds.includes(id));
+
+    if (!isValidIds(parameterOccupationTypeIds, validOccupationTypeIds) || 
+        !isValidIds(parameterSearchAreaIds, validSearchAreaIds) || 
+        !isValidIds(parameterServiceTypeIds, validServiceTypeIds)) {
+      throw new Response("Invalid query parameters", { status: 400 });
+      // クエリパラメーターのIDの値がマスターテーブルのIDに含まれていない場合は400エラーを返す
+      // ただし、本try catchのcatch側で500が返るようになっている
+    }
+  
     const [
       searchAreaCategories,
       searchAreas,
@@ -328,8 +355,10 @@ export default function Result() {
                       // is_company_not_publicが1の場合企業名非公開
                       company={pagingJob.is_company_not_public ? "企業名非公開" : pagingJob.company_name}
                       title={pagingJob.title}
-                      // salary_display_typeが1の場合範囲表示 2の場合最低額表示
-                      payment={pagingJob.salary_display_type === 1 ? pagingJob.salary_min + "万~" + pagingJob.salary_max + "万" : pagingJob.salary_min + "万~"}
+                      // salary_display_typeが1の場合範囲表示 2の場合最低額表示（万円単位の少数第一位までの表示）
+                      payment={pagingJob.salary_display_type === 1 
+                        ? (pagingJob.salary_min / 10000).toFixed(1) + "万~" + (pagingJob.salary_max / 10000).toFixed(1) + "万" 
+                        : (pagingJob.salary_min / 10000).toFixed(1) + "万~"}
                       location={pagingJob.location_city === null ? pagingJob.prefectures.name : pagingJob.prefectures.name + pagingJob.location_city}
                       holiday={pagingJob.holiday_schedule === null ? "" : pagingJob.holiday_schedule}
                       linkUrl="/detail"

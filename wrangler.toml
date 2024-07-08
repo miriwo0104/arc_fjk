@@ -80,7 +80,7 @@ compatibility_date = "2024-06-05"
 
 [env.preview.vars]
 BASIC_AUTH_ID = "fjob"
-BASIC_AUTH_PASS = "arcana"
+BASIC_AUTH_PASS = "j555UnMa0D"
 ENVIRONMENT = "preview"
 
 
@@ -103,7 +103,7 @@ bucket_name = "job-listings-preview"
 
 [env.production.vars]
 BASIC_AUTH_ID = "fjob"
-BASIC_AUTH_PASS = "arcana"
+BASIC_AUTH_PASS = "kEwB61dS5d"
 ENVIRONMENT = "production"
 
 [[env.production.d1_databases]]
