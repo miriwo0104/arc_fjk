@@ -67,6 +67,28 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
   // TODO: マジックナンバー排除
   const pageSize = 20; // 1ページあたりの表示数
 
+  const jobsWhereCondition = {
+    ...(parameterOccupationTypeIds.length > 0 && {
+      occupation_type_id: {
+        in: parameterOccupationTypeIds.map(id => id)
+      }
+    }),
+    ...(parameterSearchAreaIds.length > 0 && {
+      search_area_id: {
+        in: parameterSearchAreaIds.map(id => id)
+      }
+    }),
+    ...(parameterServiceTypeIds.length > 0 && {
+      job_service_types: {
+        some: {
+          service_type_id: {
+            in: parameterServiceTypeIds.map(id => id)
+          }
+        }
+      }
+    })
+  };
+
   // クエリパラメーターの検証（型の検証）
   const isValidIdArray = (arr: number[]) => arr.every(id => Number.isInteger(id) && id > 0);
   const isValidPage = (page: number) => Number.isInteger(page) && page > 0;
@@ -137,27 +159,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
         ]
       }),
       context.db.jobs.findMany({
-        where: {
-          ...(parameterOccupationTypeIds.length > 0 && {
-            occupation_type_id: {
-              in: parameterOccupationTypeIds.map(id => id)
-            }
-          }),
-          ...(parameterSearchAreaIds.length > 0 && {
-            search_area_id: {
-              in: parameterSearchAreaIds.map(id => id)
-            }
-          }),
-          ...(parameterServiceTypeIds.length > 0 && {
-            job_service_types: {
-              some: {
-                service_type_id: {
-                  in: parameterServiceTypeIds.map(id => id)
-                }
-              }
-            }
-          })
-        },
+        where: jobsWhereCondition,
         orderBy: [
           { last_update_datetime: 'desc' }
         ],
@@ -174,27 +176,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
         take: pageSize,
       }),
       context.db.jobs.count({
-        where: {
-          ...(parameterOccupationTypeIds.length > 0 && {
-            occupation_type_id: {
-              in: parameterOccupationTypeIds.map(id => id)
-            }
-          }),
-          ...(parameterSearchAreaIds.length > 0 && {
-            search_area_id: {
-              in: parameterSearchAreaIds.map(id => id)
-            }
-          }),
-          ...(parameterServiceTypeIds.length > 0 && {
-            job_service_types: {
-              some: {
-                service_type_id: {
-                  in: parameterServiceTypeIds.map(id => id)
-                }
-              }
-            }
-          })
-        },
+        where: jobsWhereCondition,
       }),
     ]);
 
@@ -263,6 +245,9 @@ export default function Result() {
   const currentPage = mastersAndJobs.currentPage;
   // TODO: マジックナンバー排除
   const totalPages = Math.ceil(jobsCount / 20);
+
+  // 求人詳細のドメイン
+  const detailDomain = 'hogefuga.com';
 
   // 検索条件の追加
   const handleAddCondition = (
@@ -361,7 +346,7 @@ export default function Result() {
                         : (pagingJob.salary_min / 10000).toFixed(1) + "万~"}
                       location={pagingJob.location_city === null ? pagingJob.prefectures.name : pagingJob.prefectures.name + pagingJob.location_city}
                       holiday={pagingJob.holiday_schedule === null ? "" : pagingJob.holiday_schedule}
-                      linkUrl="/detail"
+                      linkUrl={`https://${detailDomain}/detail/${pagingJob.job_id}`}
                     >
                       <li>{pagingJob.occupation_types.name}</li>
                       {pagingJob.job_service_types.map(serviceType => (
