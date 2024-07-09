@@ -1,3 +1,4 @@
+import { captureRemixErrorBoundaryError, withSentry } from "@sentry/remix";
 import {
   Links,
   Meta,
@@ -63,9 +64,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function App() {
+function App() {
   return <Outlet />;
 }
+
+export default withSentry(App);
 
 export function ErrorBoundary() {
   const error = useRouteError();
@@ -73,6 +76,8 @@ export function ErrorBoundary() {
   if (error.status === 404) {
     return <NotFound />;
   }
+
+  captureRemixErrorBoundaryError(error);
 
   return <InternalServerError />;
 }

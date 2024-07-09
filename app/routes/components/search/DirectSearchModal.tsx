@@ -26,7 +26,7 @@ type Props = {
   handleAddCondition: (type: keyof Condition, value: string | string[]) => void;
   handleSubCondition: (type: keyof Condition, value: string | string[]) => void;
   handleResetConditions: () => void;
-  handleVisibleToFalse: () => void;
+  handleVisibleToFalse?: () => void;
   selectedConditions: Condition;
   setSelectedConditions: Dispatch<React.SetStateAction<Condition>>;
   initialState: Condition;
@@ -48,7 +48,9 @@ const DirectSearchModal: React.FC<Props> = (props) => {
 
   const handleClose = () => {
     setSelectedConditions(initialConditions);
-    handleVisibleToFalse();
+    if (handleVisibleToFalse) {
+      handleVisibleToFalse();
+    }
   };
 
   // クエリパラメーターを生成
@@ -71,6 +73,9 @@ const DirectSearchModal: React.FC<Props> = (props) => {
         : `?${generateQueryParams(selectedConditions)}`;
 
     navigate(`/list${queryParams}`);
+    if (handleVisibleToFalse) {
+      handleVisibleToFalse();
+    }
   };
 
   const searchAreaCategories = masters.searchAreaCategories.reduce(
