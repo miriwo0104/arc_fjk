@@ -1,7 +1,7 @@
 import React from "react";
 import Contact1Button from "./Contact1Button";
 import Contact1Item from "./Contact1Item";
-import SearchModal from "../search/SearchModal";
+import DirectSearchModal from "../search/DirectSearchModal";
 import { useTransition } from "react-transition-state";
 import type { 
   Masters,
@@ -21,12 +21,12 @@ const Contact1: React.FC<Props> = (props) => {
   const [number, setNumber] = React.useState(0);
   const masters = props.masters;
 
-  const [selectedConditions, setSelectedConditions] =
-  React.useState<Condition>(initialState);
+  const [selectedConditions, setSelectedConditions] = React.useState<Condition>(initialState);
 
   const searchStateToggle = () => {
     setVisible(!visible);
     setNumber(0);
+    transitionToggle(true);
   };
 
   // モーダル開閉アニメーション用
@@ -34,13 +34,6 @@ const Contact1: React.FC<Props> = (props) => {
     timeout: 1,
     preEnter: true,
   });
-
-  const handleVisibleToFalse = () => {
-    transitionToggle(false);
-    setTimeout(() => {
-      setVisible(false);
-    }, 1000);
-  };
 
   // 検索条件の追加
   const handleAddCondition = (
@@ -185,17 +178,17 @@ const Contact1: React.FC<Props> = (props) => {
       </div>
       <div className={`group ${status}`}>
         {visible && (
-          <SearchModal
+          <DirectSearchModal
             setVisible={setVisible}
             activeTab={number}
             masters={masters}
             handleAddCondition={handleAddCondition}
             handleSubCondition={handleSubCondition}
             handleResetConditions={handleResetConditions}
-            handleVisibleToFalse={handleVisibleToFalse}
             selectedConditions={selectedConditions}
             setSelectedConditions={setSelectedConditions}
-          ></SearchModal>
+            initialState={initialState}
+          ></DirectSearchModal>
         )}
       </div>
     </>
