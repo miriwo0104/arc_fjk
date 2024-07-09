@@ -391,7 +391,15 @@ export default function Result() {
         <Contact2></Contact2>
       </main>
       <Footer></Footer>
-      {inView && <SpFixedArea></SpFixedArea>}
+      {inView && <SpFixedArea
+        masters={masters}
+        handleAddCondition={handleAddCondition}
+        handleSubCondition={handleSubCondition}
+        handleResetConditions={handleResetConditions}
+        selectedConditions={selectedConditions}
+        setSelectedConditions={setSelectedConditions}
+        initialState={initialState}
+      ></SpFixedArea>}
     </div>
   );
 }
