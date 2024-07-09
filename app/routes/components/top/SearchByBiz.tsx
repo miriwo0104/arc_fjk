@@ -1,15 +1,9 @@
-import React from "react";
-import SimpleBar from "simplebar-react";
-import "simplebar-react/dist/simplebar.min.css";
 import SearchItem from "./SearchItem";
 import TopHeading from "./TopHeading";
-import type {
-  ServiceType,
-  Masters,
-} from "~/types";
+import SimpleBarWrap from "./SimpleBarWrap";
+import type { ServiceType, Masters } from "~/types";
 
 const SearchByBiz = ({ masters }: { masters: Masters }) => {
-  const scrollableNodeRef = React.createRef();
   const serviceTypes = masters.serviceTypes;
 
   // クエリパラメーターを生成
@@ -29,12 +23,7 @@ const SearchByBiz = ({ masters }: { masters: Masters }) => {
             iconBg="secondary"
           ></TopHeading>
         </div>
-        <SimpleBar
-          className="sp:max-w-full sp:overflow-y-hidden sp:[&_.simplebar-scrollbar:before]:inset-0 sp:[&_.simplebar-scrollbar.simplebar-visible:before]:opacity-100 sp:[&_.simplebar-scrollbar:before]:bg-primary sp:[&_.simplebar-track.simplebar-horizontal]:mx-4 sp:[&_.simplebar-track.simplebar-horizontal]:h-1 sp:[&_.simplebar-track.simplebar-horizontal]:rounded sp:[&_.simplebar-track.simplebar-horizontal]:bg-gray/25 md:[&_div]:!overflow-visible"
-          forceVisible="x"
-          autoHide={false}
-          scrollableNodeProps={{ ref: scrollableNodeRef }}
-        >
+        <SimpleBarWrap>
           <div className="grid gap-4 sp:grid-cols-[repeat(auto-fill,minmax(146px,1fr))] sp:w-[calc(((146px_+16px)_*_36)_+_16px)] sp:px-4 sp:pb-8 sp:[&_a]:flex-shrink-0 sp:[&_a]:w-[146px] md:grid-cols-[repeat(auto-fill,minmax(195px,1fr))]">
             {serviceTypes.map((serviceType: ServiceType) => (
               <SearchItem
@@ -45,7 +34,7 @@ const SearchByBiz = ({ masters }: { masters: Masters }) => {
               ></SearchItem>
             ))}
           </div>
-        </SimpleBar>
+        </SimpleBarWrap>
       </div>
     </section>
   );

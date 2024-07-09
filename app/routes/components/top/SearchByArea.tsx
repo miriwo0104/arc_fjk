@@ -9,21 +9,39 @@ import type {
 } from "~/types";
 
 const SearchByArea = ({ masters }: { masters: Masters }) => {
-  const searchAreaCategories = masters.searchAreaCategories.reduce((acc: SearchAreaCategories, category: SearchAreaCategory) => {
-    acc[category.key] = category;
-    return acc;
-  }, {});
+  const searchAreaCategories = masters.searchAreaCategories.reduce(
+    (acc: SearchAreaCategories, category: SearchAreaCategory) => {
+      acc[category.key] = category;
+      return acc;
+    },
+    {}
+  );
   const searchAreas = masters.searchAreas;
-  const searchAreasForTokyo = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['tokyo']['id']);
-  const searchAreaIdsForTokyo = searchAreasForTokyo.map((area: SearchArea) => area.id).join(',');
-  const searchAreasForKanto = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['kanto']['id']);
-  const searchAreasForKansai = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['kansai']['id']);
-  const searchAreasForSearchAreaCategoryOther = searchAreas.filter((area: SearchArea) => area.search_area_category_id === searchAreaCategories['search-area-category-other']['id']);
+  const searchAreasForTokyo = searchAreas.filter(
+    (area: SearchArea) =>
+      area.search_area_category_id === searchAreaCategories["tokyo"]["id"]
+  );
+  const searchAreaIdsForTokyo = searchAreasForTokyo
+    .map((area: SearchArea) => area.id)
+    .join(",");
+  const searchAreasForKanto = searchAreas.filter(
+    (area: SearchArea) =>
+      area.search_area_category_id === searchAreaCategories["kanto"]["id"]
+  );
+  const searchAreasForKansai = searchAreas.filter(
+    (area: SearchArea) =>
+      area.search_area_category_id === searchAreaCategories["kansai"]["id"]
+  );
+  const searchAreasForSearchAreaCategoryOther = searchAreas.filter(
+    (area: SearchArea) =>
+      area.search_area_category_id ===
+      searchAreaCategories["search-area-category-other"]["id"]
+  );
 
   // クエリパラメーターを生成
   const generateQueryParams = (searchAreaIds: string) => {
     const params = new URLSearchParams();
-    params.append('search_area_ids', searchAreaIds);
+    params.append("search_area_ids", searchAreaIds);
     return params.toString();
   };
 
@@ -37,7 +55,7 @@ const SearchByArea = ({ masters }: { masters: Masters }) => {
         ></TopHeading>
         <div>
           <LabelList>
-            <dt>{ searchAreaCategories['tokyo']['name'] }</dt>
+            <dt>{searchAreaCategories["tokyo"]["name"]}</dt>
             <dd>
               <LabelLink
                 linkUrl={`/list/?${generateQueryParams(searchAreaIdsForTokyo)}`}
@@ -55,7 +73,7 @@ const SearchByArea = ({ masters }: { masters: Masters }) => {
             </dd>
           </LabelList>
           <LabelList>
-            <dt>{ searchAreaCategories['kanto']['name'] }</dt>
+            <dt>{searchAreaCategories["kanto"]["name"]}</dt>
             <dd>
               {searchAreasForKanto.map((area: SearchArea) => (
                 <LabelLink
@@ -68,7 +86,7 @@ const SearchByArea = ({ masters }: { masters: Masters }) => {
             </dd>
           </LabelList>
           <LabelList>
-            <dt>{ searchAreaCategories['kansai']['name'] }</dt>
+            <dt>{searchAreaCategories["kansai"]["name"]}</dt>
             <dd>
               {searchAreasForKansai.map((area: SearchArea) => (
                 <LabelLink
@@ -81,7 +99,9 @@ const SearchByArea = ({ masters }: { masters: Masters }) => {
             </dd>
           </LabelList>
           <LabelList>
-            <dt>{ searchAreaCategories['search-area-category-other']['name'] }</dt>
+            <dt>
+              {searchAreaCategories["search-area-category-other"]["name"]}
+            </dt>
             <dd>
               {searchAreasForSearchAreaCategoryOther.map((area: SearchArea) => (
                 <LabelLink
