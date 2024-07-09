@@ -135,7 +135,7 @@ export default function Index() {
         <SearchByBiz masters={masters}></SearchByBiz>
         <SearchByPosition masters={masters}></SearchByPosition>
         <SearchByArea masters={masters}></SearchByArea>
-        <Contact1></Contact1>
+        <Contact1 masters={masters}></Contact1>
         <AboutUs></AboutUs>
         <Recommend></Recommend>
         <Flow></Flow>

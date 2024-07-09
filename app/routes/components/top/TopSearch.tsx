@@ -7,6 +7,8 @@ import SearchModal from "../search/SearchModal";
 import { useTransition } from "react-transition-state";
 import type { Masters, Condition } from "~/types";
 
+type Props = { masters: Masters };
+
 // TODO: 冗長性排除
 const initialState: Condition = {
   occupation_type_ids: [],
@@ -14,7 +16,8 @@ const initialState: Condition = {
   service_type_ids: [],
 };
 
-const TopSearch = ({ masters }: { masters: Masters }) => {
+const TopSearch: React.FC<Props> = (props) => {
+  const masters = props.masters;
   const [visible, setVisible] = React.useState(false);
   const [number, setNumber] = React.useState(0);
   const [selectedConditions, setSelectedConditions] =

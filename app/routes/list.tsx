@@ -308,7 +308,15 @@ export default function Result() {
                 ></SelectedArea>
               </div>
               <div className="md:hidden flex justify-center mt-8 mb-14 [&>button]:w-[280px]">
-                <SpSearchButton></SpSearchButton>
+                <SpSearchButton
+                  masters={masters}
+                  handleAddCondition={handleAddCondition}
+                  handleSubCondition={handleSubCondition}
+                  handleResetConditions={handleResetConditions}
+                  selectedConditions={selectedConditions}
+                  setSelectedConditions={setSelectedConditions}
+                  initialState={initialState}
+                ></SpSearchButton>
               </div>
               <div className="flex items-center justify-between mt-8 mb-6">
                 <p className="text-sm font-bold leading-normal">
@@ -360,6 +368,7 @@ export default function Result() {
                       handleResetConditions={handleResetConditions}
                       selectedConditions={selectedConditions}
                       setSelectedConditions={setSelectedConditions}
+                      initialState={initialState}
                     >
                     </ZeroFound>
                 }
@@ -382,7 +391,15 @@ export default function Result() {
         <Contact2></Contact2>
       </main>
       <Footer></Footer>
-      {inView && <SpFixedArea></SpFixedArea>}
+      {inView && <SpFixedArea
+        masters={masters}
+        handleAddCondition={handleAddCondition}
+        handleSubCondition={handleSubCondition}
+        handleResetConditions={handleResetConditions}
+        selectedConditions={selectedConditions}
+        setSelectedConditions={setSelectedConditions}
+        initialState={initialState}
+      ></SpFixedArea>}
     </div>
   );
 }
