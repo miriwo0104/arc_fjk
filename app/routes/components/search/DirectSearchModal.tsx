@@ -71,6 +71,7 @@ const DirectSearchModal: React.FC<Props> = (props) => {
         : `?${generateQueryParams(selectedConditions)}`;
 
     navigate(`/list${queryParams}`);
+    handleVisibleToFalse();
   };
 
   const searchAreaCategories = masters.searchAreaCategories.reduce(
