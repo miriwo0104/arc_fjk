@@ -2,13 +2,80 @@ import React from "react";
 import Contact1Button from "./Contact1Button";
 import Contact1Item from "./Contact1Item";
 import SearchModal from "../search/SearchModal";
+import { useTransition } from "react-transition-state";
+import type { 
+  Masters,
+  Condition,
+} from "~/types";
 
-const Contact1 = () => {
+type Props = { masters: Masters };
+
+const initialState: Condition = {
+  occupation_type_ids: [],
+  search_area_ids: [],
+  service_type_ids: [],
+};
+
+const Contact1: React.FC<Props> = (props) => {
   const [visible, setVisible] = React.useState(false);
   const [number, setNumber] = React.useState(0);
+  const masters = props.masters;
+
+  const [selectedConditions, setSelectedConditions] =
+  React.useState<Condition>(initialState);
+
   const searchStateToggle = () => {
     setVisible(!visible);
     setNumber(0);
+  };
+
+  // モーダル開閉アニメーション用
+  const [{ status }, transitionToggle] = useTransition({
+    timeout: 1,
+    preEnter: true,
+  });
+
+  const handleVisibleToFalse = () => {
+    transitionToggle(false);
+    setTimeout(() => {
+      setVisible(false);
+    }, 1000);
+  };
+
+  // 検索条件の追加
+  const handleAddCondition = (
+    type: keyof Condition,
+    value: string | string[]
+  ) => {
+    setSelectedConditions((prevConditions) => {
+      const newValue = Array.isArray(value) ? value : [value];
+      const updateValue = newValue.filter(
+        (id) => !prevConditions[type].includes(id)
+      );
+      return {
+        ...prevConditions,
+        [type]: [...prevConditions[type], ...updateValue],
+      };
+    });
+  };
+
+  // 検索条件の削除
+  const handleSubCondition = (
+    type: keyof Condition,
+    value: string | string[]
+  ) => {
+    setSelectedConditions((prevConditions) => {
+      const newValues = Array.isArray(value) ? value : [value];
+      return {
+        ...prevConditions,
+        [type]: prevConditions[type].filter((id) => !newValues.includes(id)),
+      };
+    });
+  };
+
+  // 検索条件のリセット
+  const handleResetConditions = () => {
+    setSelectedConditions(initialState);
   };
 
   return (
@@ -116,9 +183,21 @@ const Contact1 = () => {
           </section>
         </div>
       </div>
-      {visible && (
-        <SearchModal setVisible={setVisible} activeTab={number}></SearchModal>
-      )}
+      <div className={`group ${status}`}>
+        {visible && (
+          <SearchModal
+            setVisible={setVisible}
+            activeTab={number}
+            masters={masters}
+            handleAddCondition={handleAddCondition}
+            handleSubCondition={handleSubCondition}
+            handleResetConditions={handleResetConditions}
+            handleVisibleToFalse={handleVisibleToFalse}
+            selectedConditions={selectedConditions}
+            setSelectedConditions={setSelectedConditions}
+          ></SearchModal>
+        )}
+      </div>
     </>
   );
 };
