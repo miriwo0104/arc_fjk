@@ -9,7 +9,7 @@ type Props = {
 
 const SimpleBarWrap: React.FC<Props> = (props) => {
   const scrollableNodeRef = React.createRef();
-  const isMobile = useMediaQuery({ maxWidth: 768 });
+  const isMobile = useMediaQuery({ maxWidth: 767 });
 
   return (
     <>
