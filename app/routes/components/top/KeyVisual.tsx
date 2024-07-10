@@ -119,7 +119,7 @@ const KeyVisual = () => {
         </Swiper>
       </div>
       <div className="relative text-white z-10 pb-12 md:pb-[107px]">
-        <h2 className="font-bold text-white text-center text-xl [&_strong]:text-[32px] leading-[1.2] md:text-[40px] md:[&_strong]:text-[56px] md:leading-[1.12]">
+        <h2 className="font-black text-white text-center text-xl [&_strong]:text-[32px] leading-[1.2] md:text-[40px] md:[&_strong]:text-[56px] md:leading-[1.12]">
           <strong>理想の転職</strong>を<br />
           飲食業界のプロと一緒に<strong>実現</strong>する
         </h2>
