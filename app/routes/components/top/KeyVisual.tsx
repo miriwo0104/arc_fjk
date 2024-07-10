@@ -6,7 +6,7 @@ import { Link } from "@remix-run/react";
 
 const KeyVisual = () => {
   return (
-    <section className="relative flex items-end justify-center h-[440px] mt-[-88px] overflow-hidden md:h-[520px] md:mt-[-112px] md:px-7">
+    <section className="relative flex items-end justify-center h-[440px] mt-[-88px] overflow-hidden md:mt-[-112px] md:px-7">
       <div id="keyvusyakSlider" className="absolute inset-0">
         <Swiper
           modules={[Autoplay, EffectFade]}
@@ -118,8 +118,8 @@ const KeyVisual = () => {
           </SwiperSlide>
         </Swiper>
       </div>
-      <div className="relative text-white z-10 pb-12 md:pb-[130px]">
-        <h2 className="font-bold text-white text-center text-xl [&_strong]:text-[32px] leading-[1.2] md:text-[40px] md:[&_strong]:text-[56px] md:leading-[1.2]">
+      <div className="relative text-white z-10 pb-12 md:pb-[107px]">
+        <h2 className="font-bold text-white text-center text-xl [&_strong]:text-[32px] leading-[1.2] md:text-[40px] md:[&_strong]:text-[56px] md:leading-[1.12]">
           <strong>理想の転職</strong>を<br />
           飲食業界のプロと一緒に<strong>実現</strong>する
         </h2>
