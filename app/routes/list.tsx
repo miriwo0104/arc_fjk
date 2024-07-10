@@ -86,7 +86,16 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
           }
         }
       }
-    })
+    }),
+    // 一覧に出さない求人を弾く設定
+    access_level: 1, // 一般公開のみ取得
+    is_company_not_public: 0, // 企業名が公開状態のみ取得
+    title: {
+      not: "-", // タイトルがハイフンのものは除外
+    },
+    salary_max: {
+      not: 0, // 月給の下限が0円のものは除外
+    }
   };
 
   // クエリパラメーターの検証（型の検証）
