@@ -25,7 +25,7 @@ const TopSearchButton: React.FC<Props> = (props) => {
           className={`block mt-1 font-bold group-[.primary]:text-primary group-[.secondary]:text-secondary group-[.tertiary]:text-tertiary`}
         >
           <span className="block font-bold text-xs leading-tight md:text-base">
-            <strong className="text-lg leading-tight font-bold sp:block md:text-[22px]">
+            <strong className="block text-lg leading-tight font-bold md:text-[22px] lg:inline">
               {props.text}
             </strong>
             を選択

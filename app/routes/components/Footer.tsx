@@ -2,79 +2,81 @@ const Footer = () => {
   return (
     <>
       <footer className="pt-20 px-6 pb-6 bg-white md:px-[clamp(28px,5vw,80px)] md:pb-10">
-        <div className="lg:flex lg:justify-between">
-          <div>
-            <a
-              href="/"
-              className="block w-full mb-16 sp:max-w-[309px] sp:mx-auto lg:w-[272px] xl:w-[359px] md:mb-10"
-            >
-              <img src="/logo-orange.webp" width="360" height="65" alt="" />
+        <div>
+          <div className="md:flex md:items-end md:justify-between">
+            <a href="/" className="block w-[280px] mb-16 sp:mx-auto md:mb-0">
+              <img
+                src="/logo-orange.webp"
+                width="360"
+                height="65"
+                alt="エフジョブ求人"
+              />
             </a>
-            <dl className="sp:mb-12 md:flex md:items-center md:text-base md:font-medium">
-              <dt className="sp:hidden md:mr-6">公式SNS</dt>
-              <dd className="flex gap-10 justify-center md:gap-6 [&_a]:block [&_a]:h-8 [&_a:hover]:opacity-70 [&_a_img]:w-auto [&_a_img]:h-full">
-                <a
-                  href="https://www.instagram.com/fjob_agent/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <img
-                    src="/logo-instagram.webp"
-                    width="32"
-                    height="32"
-                    alt=""
-                  />
-                </a>
-                <a
-                  href="https://liff.line.me/2001887498-qlJngzxn/landing?follow=%40qyf0197v&lp=M3Sz1b&liff_id=2001887498-qlJngzxn"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <img src="/logo-line.webp" width="32" height="32" alt="" />
-                </a>
-                <a
-                  href="https://www.tiktok.com/@fjob_agent?_t=8n6ItL5AuT1&_r=1"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <img src="/logo-tiktok.webp" width="69" height="32" alt="" />
-                </a>
-              </dd>
-            </dl>
+            <div className="flex gap-10 justify-center md:gap-6 [&_a]:flex-shrink-0 [&_a]:block [&_a]:h-10 md:[&_a]:h-8 [&_a:hover]:opacity-70 [&_a_img]:w-auto [&_a_img]:h-full">
+              <a
+                href="https://www.instagram.com/fjob_agent/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img
+                  src="/logo-instagram.webp"
+                  width="32"
+                  height="32"
+                  alt="Instagram"
+                />
+              </a>
+              <a
+                href="https://liff.line.me/2001887498-qlJngzxn/landing?follow=%40qyf0197v&lp=M3Sz1b&liff_id=2001887498-qlJngzxn"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img src="/logo-line.webp" width="32" height="32" alt="LINE" />
+              </a>
+              <a
+                href="https://www.tiktok.com/@fjob_agent?_t=8n6ItL5AuT1&_r=1"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img
+                  src="/logo-tiktok.webp"
+                  width="69"
+                  height="32"
+                  alt="TikTok"
+                />
+              </a>
+            </div>
           </div>
-          <div className="md:mt-10 lg:mt-0">
-            <ul className="mt-10 grid grid-cols-1 gap-8 text-[15px] font-bold leading-normal md:font-medium md:text-base md:leading-normal [&_a:hover]:text-primary [&_a:hover_svg]:fill-primary">
-              <li>
-                <a href="/#sect-flow">エフジョブ求人の使い方</a>
-              </li>
-              <li>
-                <a
-                  href="https://www.fs-job.net/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  エフジョブ（別サイト）
-                  <svg className="inline-block w-4 h-4 ml-1 fill-default">
-                    <use xlinkHref="/symbol-defs.svg#icon-exlink2"></use>
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.fs-job.net/contact_corporate/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  求人掲載・採用をお考えの方はこちら
-                  <svg className="inline-block w-4 h-4 ml-1 fill-default">
-                    <use xlinkHref="/symbol-defs.svg#icon-exlink2"></use>
-                  </svg>
-                </a>
-              </li>
-            </ul>
-          </div>
+          <ul className="mt-10 text-[15px] font-bold leading-normal sp:grid sp:grid-cols-1 sp:gap-8 md:mt-7 md:font-medium md:text-base md:leading-normal md:[&_li]:inline-block md:[&_li]:mr-10 md:[&_li:last-of-type]:mr-0 [&_a:hover]:text-primary [&_a:hover_svg]:fill-primary">
+            <li>
+              <a href="/#sect-flow">エフジョブ求人の使い方</a>
+            </li>
+            <li>
+              <a
+                href="https://www.fs-job.net/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                エフジョブ（別サイト）
+                <svg className="inline-block w-4 h-4 -mt-1.5 ml-1 fill-default">
+                  <use xlinkHref="/symbol-defs.svg#icon-exlink2"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.fs-job.net/contact_corporate/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                求人掲載・採用をお考えの方はこちら
+                <svg className="inline-block w-4 h-4 -mt-1.5 ml-1 fill-default">
+                  <use xlinkHref="/symbol-defs.svg#icon-exlink2"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
         </div>
-        <div className="mt-10 pt-8 border-t border-primary md:flex md:flex-wrap md:justify-between md:items-end md:mt-16">
+        <div className="mt-10 pt-8 border-t border-primary md:flex md:flex-wrap md:justify-between md:items-end md:pt-10">
           <ul className="text-xs font-medium leading-normal sp:grid sp:grid-cols-1 sp:gap-6 md:flex md:items-end md:gap-10 md:mr-4 md:text-sm md:leading-normal [&_a:hover]:text-primary">
             <li>
               <a
@@ -83,7 +85,12 @@ const Footer = () => {
                 rel="noreferrer"
                 className="block w-[211px]"
               >
-                <img src="/logo-map.webp" width="211" height="40" alt="" />
+                <img
+                  src="/logo-map.webp"
+                  width="211"
+                  height="40"
+                  alt="株式会社M&A Properties"
+                />
               </a>
             </li>
             <li>

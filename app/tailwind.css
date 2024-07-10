@@ -37,7 +37,7 @@ select {
 
 #keyvusyakSlider .swiper-slide figure img {
   object-fit: cover;
-  object-position: center;
+  object-position: center top;
 }
 
 #pickupSlider .swiper {

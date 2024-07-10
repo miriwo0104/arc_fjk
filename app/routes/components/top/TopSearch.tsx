@@ -115,39 +115,49 @@ const TopSearch: React.FC<Props> = (props) => {
 
   return (
     <>
-      <section className="relative z-10 -mt-4 mb-16 px-4 drop-shadow-lg md:mt-[-68px] md:mb-18 md:px-7">
-        <div className="relative max-w-[880px] mx-auto px-3 py-8 rounded-2xl bg-primary-light z-10 overflow-hidden md:px-14 md:pt-5 md:pb-7 md:rounded-tr-lg md:rounded-tl-lg">
+      <section className="relative z-10 -mt-4 mb-16 px-4 drop-shadow-lg md:-mt-14 md:mb-18 md:px-7">
+        <div className="relative max-w-[400px] mx-auto px-3 py-8 rounded-2xl bg-primary-light z-10 overflow-hidden md:max-w-[1040px] md:px-6 lg:px-14 md:pt-6 md:pb-9 md:rounded-tr-lg md:rounded-tl-lg">
           <div className="absolute -right-5 -top-5 w-[100px] md:top-[-60px] md:right-[-36px] md:w-[233px]">
             <img src="/top/search-bg-1.webp" width="233" height="289" alt="" />
           </div>
-          <div className="absolute -left-4 -bottom-1 w-[90px] md:bottom-[70px] md:left-[-10px] md:w-[144px]">
+          <div className="absolute -left-4 -bottom-1 w-[90px] md:bottom-[-70px] md:left-[144px] md:w-[144px]">
             <img src="/top/search-bg-2.webp" width="144" height="165" alt="" />
           </div>
           <div className="relative">
             <div className="text-center">
-              <h3 className="relative inline-block mb-4 text-sm leading-normal text-primary font-bold before:absolute before:-left-2 before:bottom-[5px] before:w-0.5 before:h-4 before:rounded before:bg-primary before:origin-bottom-right before:rotate-[-40deg] after:absolute after:-right-1 after:bottom-[5px] after:w-0.5 after:h-4 after:rounded after:bg-primary after:origin-bottom-left after:rotate-[40deg] md:mb-3 md:text-base md:leading-normal md:before:-left-4 md:before:w-[3px] md:before:h-5 md:after:-right-2.5 md:after:w-[3px] md:after:h-5">
+              <h3 className="relative inline-block mb-4 text-sm leading-normal text-primary font-bold before:absolute before:-left-2 before:bottom-[5px] before:w-0.5 before:h-4 before:rounded before:bg-primary before:origin-bottom-right before:rotate-[-40deg] after:absolute after:-right-1 after:bottom-[5px] after:w-0.5 after:h-4 after:rounded after:bg-primary after:origin-bottom-left after:rotate-[40deg] md:text-base md:leading-normal md:before:-left-4 md:before:w-[3px] md:before:h-5 md:after:-right-2.5 md:after:w-[3px] md:after:h-5">
                 希望する条件から求人を探せます！
               </h3>
             </div>
-            <div className="grid grid-cols-3 gap-3 md:gap-6">
-              <TopSearchButton
-                text="業態"
-                color="secondary"
-                icon="bowl"
-                handler={stateToggle0}
-              ></TopSearchButton>
-              <TopSearchButton
-                text="職種"
-                color="primary"
-                icon="shirt"
-                handler={stateToggle1}
-              ></TopSearchButton>
-              <TopSearchButton
-                text="エリア"
-                color="tertiary"
-                icon="pin"
-                handler={stateToggle2}
-              ></TopSearchButton>
+            <div className="md:grid md:grid-cols-[1fr_210px] md:items-center md:gap-4 lg:gap-7">
+              <div className="grid grid-cols-3 gap-3 md:gap-2 lg:gap-[14px]">
+                <TopSearchButton
+                  text="業態"
+                  color="secondary"
+                  icon="bowl"
+                  handler={stateToggle0}
+                ></TopSearchButton>
+                <TopSearchButton
+                  text="職種"
+                  color="primary"
+                  icon="shirt"
+                  handler={stateToggle1}
+                ></TopSearchButton>
+                <TopSearchButton
+                  text="エリア"
+                  color="tertiary"
+                  icon="pin"
+                  handler={stateToggle2}
+                ></TopSearchButton>
+              </div>
+              {/* PC用[この条件で検索する]ボタン start */}
+              <div className="sp:hidden text-center max-w-[210px] [&_button]:w-full [&_button]:px-1 [&_button]:py-4 [&_button]:text-base">
+                <MediumButton
+                  text="この条件で検索する"
+                  handler={handleSearchClick}
+                ></MediumButton>
+              </div>
+              {/* PC用[この条件で検索する]ボタン end */}
             </div>
             {Object.keys(selectedConditions).some(
               (key) => selectedConditions[key as keyof Condition].length > 0
@@ -199,15 +209,17 @@ const TopSearch: React.FC<Props> = (props) => {
                 </dd>
               </dl>
             )}
-            <div className="mt-4 text-center max-w-[280px] mx-auto [&_button]:w-full">
+            {/* SP用[この条件で検索する]ボタン start */}
+            <div className="md:hidden mt-4 text-center max-w-[280px] mx-auto [&_button]:w-full">
               <MediumButton
                 text="この条件で検索する"
                 handler={handleSearchClick}
               ></MediumButton>
             </div>
+            {/* SP用[この条件で検索する]ボタン start */}
           </div>
         </div>
-        <div className="relative max-w-[880px] h-3 mx-auto -mt-3 bg-[linear-gradient(90deg,rgba(240,101,0,1)_0%,rgba(236,170,0,1)_100%)] rounded-bl-2xl rounded-br-2xl mix-blend-multiply z-10">
+        <div className="relative max-w-[400px] h-3 mx-auto -mt-3 bg-[linear-gradient(90deg,rgba(240,101,0,1)_0%,rgba(236,170,0,1)_100%)] rounded-bl-2xl rounded-br-2xl mix-blend-multiply z-10 md:max-w-[1040px]">
           <div className="bg-white h-3 translate-y-[-6px] rounded-md md:translate-y-[-8px]"></div>
         </div>
       </section>
