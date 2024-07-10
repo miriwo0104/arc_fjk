@@ -37,7 +37,7 @@ const Header: React.FC<Props> = (props) => {
                     src="/logo-orange.webp"
                     width="360"
                     height="65"
-                    alt="エフジョブ"
+                    alt="エフジョブ求人"
                     className="group-[.top]:hidden group-[.scrolled]:!block"
                   />
                   <img

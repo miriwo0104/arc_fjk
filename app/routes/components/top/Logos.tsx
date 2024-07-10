@@ -14,7 +14,7 @@ const Logos = () => {
                 src="/top/logos/logo-teatrino.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="イル テアトリーノ ダ サローネ"
               />
             </figure>
             <figure>
@@ -22,7 +22,7 @@ const Logos = () => {
                 src="/top/logos/logo-hankyu.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="阪急阪神第一ホテルグループ"
               />
             </figure>
           </li>
@@ -32,7 +32,7 @@ const Logos = () => {
                 src="/top/logos/logo-series.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="Chinese restaurant Series"
               />
             </figure>
             <figure>
@@ -40,7 +40,7 @@ const Logos = () => {
                 src="/top/logos/logo-baycrews.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="BAYCREW'S GROUP"
               />
             </figure>
           </li>
@@ -50,7 +50,7 @@ const Logos = () => {
                 src="/top/logos/logo-kohou.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="虎峰"
               />
             </figure>
             <figure>
@@ -58,7 +58,7 @@ const Logos = () => {
                 src="/top/logos/logo-sasaya.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="SASAYAホールディングス"
               />
             </figure>
           </li>
@@ -68,7 +68,7 @@ const Logos = () => {
                 src="/top/logos/logo-db.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="ドミニク・ブシェ トーキョー"
               />
             </figure>
             <figure>
@@ -76,7 +76,7 @@ const Logos = () => {
                 src="/top/logos/logo-tanta.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="トラットリア タンタボッカ"
               />
             </figure>
           </li>
@@ -86,7 +86,7 @@ const Logos = () => {
                 src="/top/logos/logo-liaison.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="LIASON Cuisine Francaise"
               />
             </figure>
             <figure>
@@ -94,7 +94,7 @@ const Logos = () => {
                 src="/top/logos/logo-latte.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="LATTE GRAPHIC"
               />
             </figure>
           </li>
@@ -104,7 +104,7 @@ const Logos = () => {
                 src="/top/logos/logo-ldh.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="LDH"
               />
             </figure>
             <figure>
@@ -112,7 +112,7 @@ const Logos = () => {
                 src="/top/logos/logo-mercer.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="マーサーブランチ"
               />
             </figure>
           </li>
@@ -122,7 +122,7 @@ const Logos = () => {
                 src="/top/logos/logo-transit.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="TRANSIT GENERAL OFFICE INC."
               />
             </figure>
             <figure>
@@ -130,7 +130,7 @@ const Logos = () => {
                 src="/top/logos/logo-oreno.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="俺の株式会社"
               />
             </figure>
           </li>
@@ -140,7 +140,7 @@ const Logos = () => {
                 src="/top/logos/logo-global.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="株式会社グローバルダイニング"
               />
             </figure>
             <figure>
@@ -148,7 +148,7 @@ const Logos = () => {
                 src="/top/logos/logo-dd.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="DDホールディングス"
               />
             </figure>
           </li>
@@ -158,7 +158,7 @@ const Logos = () => {
                 src="/top/logos/logo-mihaku.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="株式会社mihaku"
               />
             </figure>
             <figure>
@@ -166,7 +166,7 @@ const Logos = () => {
                 src="/top/logos/logo-osho.webp"
                 width="160"
                 height="78"
-                alt=""
+                alt="餃子の王将"
               />
             </figure>
           </li>
