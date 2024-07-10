@@ -398,7 +398,7 @@ export function isNumberBoolean(value: unknown): boolean {
 }
 
 export function convertStringBooleanToNumber(str: string): number | string {
-  return str === 'TRUE' ? 1 : str === 'FALSE' ? 0 : str; //無効な値は-1
+  return str === 'true' || str === 'TRUE' ? 1 : str === 'false' || str === 'FALSE' ? 0 : str; //無効な値は-1
 }
 
 export function makeNameAndIdList(data: Array<{ name: string; id: number }>): Record<string, number> {
