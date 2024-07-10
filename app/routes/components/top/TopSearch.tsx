@@ -150,12 +150,14 @@ const TopSearch: React.FC<Props> = (props) => {
                   handler={stateToggle2}
                 ></TopSearchButton>
               </div>
+              {/* PC用[この条件で検索する]ボタン start */}
               <div className="sp:hidden text-center max-w-[210px] [&_button]:w-full [&_button]:px-1 [&_button]:py-4 [&_button]:text-base">
                 <MediumButton
                   text="この条件で検索する"
                   handler={handleSearchClick}
                 ></MediumButton>
               </div>
+              {/* PC用[この条件で検索する]ボタン end */}
             </div>
             {Object.keys(selectedConditions).some(
               (key) => selectedConditions[key as keyof Condition].length > 0
@@ -207,12 +209,14 @@ const TopSearch: React.FC<Props> = (props) => {
                 </dd>
               </dl>
             )}
+            {/* SP用[この条件で検索する]ボタン start */}
             <div className="md:hidden mt-4 text-center max-w-[280px] mx-auto [&_button]:w-full">
               <MediumButton
                 text="この条件で検索する"
                 handler={handleSearchClick}
               ></MediumButton>
             </div>
+            {/* SP用[この条件で検索する]ボタン start */}
           </div>
         </div>
         <div className="relative max-w-[400px] h-3 mx-auto -mt-3 bg-[linear-gradient(90deg,rgba(240,101,0,1)_0%,rgba(236,170,0,1)_100%)] rounded-bl-2xl rounded-br-2xl mix-blend-multiply z-10 md:max-w-[1040px]">
