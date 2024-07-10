@@ -3,10 +3,7 @@ import Contact1Button from "./Contact1Button";
 import Contact1Item from "./Contact1Item";
 import DirectSearchModal from "../search/DirectSearchModal";
 import { useTransition } from "react-transition-state";
-import type { 
-  Masters,
-  Condition,
-} from "~/types";
+import type { Masters, Condition } from "~/types";
 
 type Props = { masters: Masters };
 
@@ -21,7 +18,8 @@ const Contact1: React.FC<Props> = (props) => {
   const [number, setNumber] = React.useState(0);
   const masters = props.masters;
 
-  const [selectedConditions, setSelectedConditions] = React.useState<Condition>(initialState);
+  const [selectedConditions, setSelectedConditions] =
+    React.useState<Condition>(initialState);
 
   const searchStateToggle = () => {
     setVisible(!visible);
@@ -75,13 +73,13 @@ const Contact1: React.FC<Props> = (props) => {
     <>
       <div className="md:my-[104px] md:px-7">
         <div className="md:max-w-[1040px] md:mx-auto">
-          <section className="py-14 px-4 bg-[url('/top/contact1-bg-orange_sp.webp')] bg-[length:480px_auto] bg-repeat md:pt-16 md:pb-10 md:px-10 md:bg-[url('/top/contact1-bg-orange_pc.webp')] md:bg-[length:1110px_auto] md:rounded-3xl">
-            <div className="mb-8 text-center">
-              <h4 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-5xl md:leading-normal">
+          <section className="py-14 px-4 bg-[url('/top/contact1-bg-orange_sp.webp')] bg-[length:480px_auto] bg-repeat md:pt-12 md:pb-[30px] md:px-10 md:bg-[url('/top/contact1-bg-orange_pc.webp')] md:bg-[length:1110px_auto] md:rounded-3xl">
+            <div className="mb-8 text-center md:mb-10">
+              <h4 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-[40px] md:leading-[1.3]">
                 あなたに合うやり方で、
                 <br />
                 転職を始めよう。
-                <span className="absolute -top-5 -right-3 w-9 md:-top-7 md:-right-7 md:w-[60px]">
+                <span className="absolute -top-5 -right-3 w-9 md:-top-5 md:-right-4 md:w-10">
                   <img
                     src="/top/contact1-accent.webp"
                     width="60"
@@ -91,20 +89,19 @@ const Contact1: React.FC<Props> = (props) => {
                 </span>
               </h4>
             </div>
-            <div className="grid grid-cols-1 gap-6">
+            <div className="grid grid-cols-1 gap-6 md:gap-4">
               <Contact1Item
                 imgUrl="/top/contact1-img-fjob-1.webp"
                 color="primary"
                 titleStrong="「自分に合う仕事がわからない」"
                 titleSmall="というあなたに。"
-                notice="※『エフジョブ』のサイトに移動します。"
               >
                 <p>
                   キャリアアドバイザーがあなたに合った求人情報をご紹介！
                   <br />
                   あなたの転職活動を全力でサポートいたします。
                 </p>
-                <div className="mt-4 text-center">
+                <div className="mt-4 text-center md:mt-5">
                   <Contact1Button
                     color="primary"
                     text="エフジョブのサイトへ"
@@ -122,10 +119,10 @@ const Contact1: React.FC<Props> = (props) => {
               >
                 <p>
                   求人検索から気になる求人をチェック！
-                  <br />
+                  <br className="md:hidden" />
                   ぜひお問い合わせください。
                 </p>
-                <div className="mt-4 text-center">
+                <div className="mt-4 text-center md:mt-5">
                   <Contact1Button
                     color="primary"
                     text="求人検索する"
@@ -138,11 +135,11 @@ const Contact1: React.FC<Props> = (props) => {
           </section>
           <section className="py-14 px-4 bg-[url('/top/contact1-bg-green_sp.webp')] bg-[length:480px_auto] bg-repeat md:mt-20 md:pt-16 md:pb-10 md:px-10 md:bg-[url('/top/contact1-bg-green_pc.webp')] md:bg-[length:1110px_auto] md:rounded-3xl">
             <div className="mb-8 text-center">
-              <h4 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-5xl md:leading-normal">
+              <h4 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-[40px] md:leading-[1.3]">
                 LINE公式
                 <br className="md:hidden" />
                 アカウントはこちら
-                <span className="absolute top-6 -right-7 w-9 md:-top-7 md:-right-14 md:w-[60px]">
+                <span className="absolute top-6 -right-7 w-9 md:-top-5 md:-right-9 md:w-10">
                   <img
                     src="/top/contact1-accent.webp"
                     width="60"
