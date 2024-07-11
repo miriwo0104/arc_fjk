@@ -354,7 +354,7 @@ export default function Result() {
                         : (pagingJob.salary_min / 10000).toFixed(1) + "万~"}
                       location={pagingJob.location_city === null ? pagingJob.prefectures.name : pagingJob.prefectures.name + pagingJob.location_city}
                       holiday={pagingJob.holiday_schedule === null ? "" : pagingJob.holiday_schedule}
-                      linkUrl={`https://${detailDomain}/detail/${pagingJob.job_id}`}
+                      linkUrl={`https://${detailDomain}/detail/${pagingJob.job_key}`}
                     >
                       <li>{pagingJob.occupation_types.name}</li>
                       {pagingJob.job_service_types.map(serviceType => (

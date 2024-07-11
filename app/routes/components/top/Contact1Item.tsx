@@ -24,7 +24,7 @@ const Contact1Item: React.FC<Props> = (props) => {
       </figure>
       <div className="p-5 md:w-[56%] md:grid md:items-center md:pt-8 md:pb-5 md:px-6 lg:px-10">
         <div>
-          <h5 className="mb-3">
+          <h5 className="mb-3 -indent-3 md:-indent-4">
             <strong
               className={`font-black text-2xl leading-normal md:text-[28px] md:leading-normal group-[.primary]:text-primary group-[.green]:text-green`}
             >
@@ -35,7 +35,7 @@ const Contact1Item: React.FC<Props> = (props) => {
               {props.titleSmall}
             </small>
           </h5>
-          <div className="font-medium [&_p]:text-sm [&_p]:leading-normal">
+          <div className="font-medium [&_p]:text-sm [&_p]:leading-[1.8] md:[&_p]:leading-normal">
             {props.children}
           </div>
           <div className="text-center"></div>
