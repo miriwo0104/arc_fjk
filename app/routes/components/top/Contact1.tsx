@@ -69,6 +69,14 @@ const Contact1: React.FC<Props> = (props) => {
     setSelectedConditions(initialState);
   };
 
+  // 閉じる（x）ボタンクリック時の挙動
+  const handleVisibleToFalseForClose = () => {
+    transitionToggle(false);
+    setTimeout(() => {
+      setVisible(false);
+    }, 1000);
+  };
+
   return (
     <>
       <div className="md:my-[104px] md:px-7">
@@ -185,6 +193,7 @@ const Contact1: React.FC<Props> = (props) => {
             selectedConditions={selectedConditions}
             setSelectedConditions={setSelectedConditions}
             initialState={initialState}
+            handleVisibleToFalseForClose={handleVisibleToFalseForClose}
           ></DirectSearchModal>
         )}
       </div>

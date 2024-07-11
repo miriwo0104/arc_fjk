@@ -27,6 +27,7 @@ type Props = {
   handleSubCondition: (type: keyof Condition, value: string | string[]) => void;
   handleResetConditions: () => void;
   handleVisibleToFalse?: () => void;
+  handleVisibleToFalseForClose?: () => void;
   selectedConditions: Condition;
   setSelectedConditions: Dispatch<React.SetStateAction<Condition>>;
   initialState: Condition;
@@ -37,6 +38,7 @@ const DirectSearchModal: React.FC<Props> = (props) => {
   const handleSubCondition = props.handleSubCondition;
   const handleResetConditions = props.handleResetConditions;
   const handleVisibleToFalse = props.handleVisibleToFalse;
+  const handleVisibleToFalseForClose = props.handleVisibleToFalseForClose;
   const selectedConditions = props.selectedConditions;
   const setSelectedConditions = props.setSelectedConditions;
   const masters = props.masters;
@@ -48,8 +50,8 @@ const DirectSearchModal: React.FC<Props> = (props) => {
 
   const handleClose = () => {
     setSelectedConditions(initialConditions);
-    if (handleVisibleToFalse) {
-      handleVisibleToFalse();
+    if (handleVisibleToFalseForClose) {
+      handleVisibleToFalseForClose();
     }
   };
 

@@ -13,7 +13,6 @@ type Props = {
   handleAddCondition: (type: keyof Condition, value: string | string[]) => void;
   handleSubCondition: (type: keyof Condition, value: string | string[]) => void;
   handleResetConditions: () => void;
-  handleVisibleToFalse: () => void;
   selectedConditions: Condition;
   setSelectedConditions: Dispatch<React.SetStateAction<Condition>>;
   initialState: Condition;
@@ -43,7 +42,16 @@ const ZeroFound: React.FC<Props> = (props) => {
     transitionToggle(true);
   };
 
+  // この条件で検索するボタンクリック時の挙動
   const handleVisibleToFalse = () => {
+    transitionToggle(false);
+    setTimeout(() => {
+      setVisible(false);
+    }, 1000);
+  };
+
+  // 閉じる（x）ボタンクリック時の挙動
+  const handleVisibleToFalseForClose = () => {
     transitionToggle(false);
     setTimeout(() => {
       setVisible(false);
@@ -77,6 +85,7 @@ const ZeroFound: React.FC<Props> = (props) => {
             handleSubCondition={handleSubCondition}
             handleResetConditions={handleResetConditions}
             handleVisibleToFalse={handleVisibleToFalse}
+            handleVisibleToFalseForClose={handleVisibleToFalseForClose}
             selectedConditions={selectedConditions}
             setSelectedConditions={setSelectedConditions}
             initialState={initialState}
