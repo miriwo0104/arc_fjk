@@ -43,8 +43,10 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
 };
 
 export function Layout({ children }: { children: React.ReactNode }) {
-  const { authorized } = useLoaderData<typeof loader>();
-  if (!authorized) {
+  const loaderData = useLoaderData<typeof loader>() ?? null;
+  const authorized = loaderData?.authorized ?? null; // デフォルト値を false に設定
+
+  if (authorized !== null && !authorized) {
     return <>Authorization Required</>;
   }
   return (
@@ -72,6 +74,15 @@ export default withSentry(App);
 
 export function ErrorBoundary() {
   const error = useRouteError();
+
+  const authorized =
+    error.status === 401 &&
+    error.data &&
+    error.data.authorized === false;
+
+  if (authorized) {
+    return <div>Authorization Required</div>; // またはログインページにリダイレクト
+  }
 
   if (error.status === 404) {
     return <NotFound />;
