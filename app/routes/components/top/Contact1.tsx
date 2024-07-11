@@ -133,7 +133,7 @@ const Contact1: React.FC<Props> = (props) => {
               </Contact1Item>
             </div>
           </section>
-          <section className="py-14 px-4 bg-[url('/top/contact1-bg-green_sp.webp')] bg-[length:480px_auto] bg-repeat md:mt-20 md:pt-16 md:pb-10 md:px-10 md:bg-[url('/top/contact1-bg-green_pc.webp')] md:bg-[length:1110px_auto] md:rounded-3xl">
+          <section className="py-14 px-4 bg-[url('/top/contact1-bg-green_sp.webp')] bg-[length:480px_auto] bg-repeat md:mt-20 md:pt-12 md:pb-[30px] md:px-10 md:bg-[url('/top/contact1-bg-green_pc.webp')] md:bg-[length:1110px_auto] md:rounded-3xl">
             <div className="mb-8 text-center">
               <h4 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-[40px] md:leading-[1.3]">
                 LINE公式
