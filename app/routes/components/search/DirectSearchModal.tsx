@@ -42,6 +42,7 @@ const DirectSearchModal: React.FC<Props> = (props) => {
   const selectedConditions = props.selectedConditions;
   const setSelectedConditions = props.setSelectedConditions;
   const masters = props.masters;
+  const [isSearching, setIsSearching] = React.useState(false);
   const navigate = useNavigate();
   const initialState = props.initialState;
   const activeTab = props.activeTab;
@@ -69,6 +70,7 @@ const DirectSearchModal: React.FC<Props> = (props) => {
 
   // 検索ボタンをクリックしたときの処理
   const handleSearchClick = () => {
+    setIsSearching(true);
     const queryParams =
       JSON.stringify(selectedConditions) === JSON.stringify(initialState)
         ? ""
@@ -78,6 +80,7 @@ const DirectSearchModal: React.FC<Props> = (props) => {
     if (handleVisibleToFalse) {
       handleVisibleToFalse();
     }
+    setIsSearching(false);
   };
 
   const searchAreaCategories = masters.searchAreaCategories.reduce(
@@ -1157,6 +1160,7 @@ const DirectSearchModal: React.FC<Props> = (props) => {
           <MediumButton
             text="この条件で検索する"
             handler={handleSearchClick}
+            disabled={isSearching}
           ></MediumButton>
         </div>
       </div>
