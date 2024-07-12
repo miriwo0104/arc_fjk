@@ -160,7 +160,7 @@ export const action = async ({request, context}: ActionFunctionArgs & { context:
       "エフジョブ求人掲載開始日時": "posted_from",
       "エフジョブ求人掲載終了日時": "posted_until",
       "求人タイトル": "title",
-      "企業名": "company_name",
+      "取引先名": "company_name",
       "募集職種": "occupation_types",
       "月給_下限": "salary_min",
       "月給_上限": "salary_max",
