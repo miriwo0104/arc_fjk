@@ -437,6 +437,13 @@ function determineLocationAreaId(
   }
 }
 
+function removeSurroundingQuotes(str: string): string {
+  if (str.startsWith('"') && str.endsWith('"')) {
+    return str.slice(1, -1).replace(/""/g, '"');
+  }
+  return str;
+}
+
 export function parseCSV(
   rows: string[],
   headers: string[],
@@ -609,7 +616,7 @@ export function parseCSV(
           case 'holiday_schedule':
           case 'job_description': {
             if (typeof values[i] === 'string') {
-              obj[columnName] = values[i].trim();
+              obj[columnName] = removeSurroundingQuotes(values[i]).trim();
             }
             break;
           }
