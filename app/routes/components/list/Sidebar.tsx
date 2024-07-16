@@ -3,6 +3,7 @@ import SidebarLabel from "./SidebarLabel";
 import MediumButton from "../MediumButton";
 import SidebarListWrap from "./SidebarListWrap";
 import { type Dispatch } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 
 import type {
@@ -19,19 +20,13 @@ import type {
   Condition,
 } from "~/types";
 
-const initialState: Condition = {
-  occupation_type_ids: [],
-  search_area_ids: [],
-  service_type_ids: [],
-};
-
 type Props = {
   masters: Masters;
   handleAddCondition: (type: keyof Condition, value: string | string[]) => void;
   handleSubCondition: (type: keyof Condition, value: string | string[]) => void;
   selectedConditions: Condition;
   setSelectedConditions: Dispatch<React.SetStateAction<Condition>>;
-  handleSearch: () => void;
+  initialState: Condition;
 };
 
 {
@@ -42,7 +37,8 @@ const Sidebar: React.FC<Props> = (props) => {
   const selectedConditions = props.selectedConditions;
   const handleAddCondition = props.handleAddCondition;
   const handleSubCondition = props.handleSubCondition;
-  const handleSearch = props.handleSearch;
+  const [isSearching, setIsSearching] = React.useState(false);
+  const initialState = props.initialState;
 
   const searchAreaCategories = masters.searchAreaCategories.reduce((acc: SearchAreaCategories, category: SearchAreaCategory) => {
     acc[category.key] = category;
@@ -105,12 +101,14 @@ const Sidebar: React.FC<Props> = (props) => {
 
   // 検索ボタンをクリックしたときの処理
   const handleSearchClick = () => {
+    setIsSearching(true);
     const queryParams =
       JSON.stringify(selectedConditions) === JSON.stringify(initialState)
         ? ""
         : `?${generateQueryParams(selectedConditions)}`;
 
     navigate(`/list${queryParams}`);
+    setIsSearching(false);
   };
 
   return (
@@ -394,7 +392,12 @@ const Sidebar: React.FC<Props> = (props) => {
           ))}
         </div>
         <div className="mt-6 pb-4 [&_button]:w-full">
-          <MediumButton text="再検索" icon="search" handler={handleSearchClick}></MediumButton>
+          <MediumButton
+            text="再検索"
+            icon="search"
+            handler={handleSearchClick}
+            disabled={isSearching}
+          ></MediumButton>
         </div>
       </SidebarListWrap>
 
@@ -654,7 +657,12 @@ const Sidebar: React.FC<Props> = (props) => {
           ))}
         </div>
         <div className="mt-6 pb-4 [&_button]:w-full">
-          <MediumButton text="再検索" icon="search" handler={handleSearchClick}></MediumButton>
+          <MediumButton
+            text="再検索"
+            icon="search"
+            handler={handleSearchClick}
+            disabled={isSearching}
+          ></MediumButton>
         </div>
       </SidebarListWrap>
 
@@ -723,7 +731,12 @@ const Sidebar: React.FC<Props> = (props) => {
           ))}
         </div>
         <div className="mt-6 pb-4 [&_button]:w-full">
-          <MediumButton text="再検索" icon="search" handler={handleSearchClick}></MediumButton>
+          <MediumButton
+            text="再検索"
+            icon="search"
+            handler={handleSearchClick}
+            disabled={isSearching}
+          ></MediumButton>
         </div>
       </SidebarListWrap>
     </div>

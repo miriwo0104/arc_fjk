@@ -22,6 +22,7 @@ const TopSearch: React.FC<Props> = (props) => {
   const [number, setNumber] = React.useState(0);
   const [selectedConditions, setSelectedConditions] =
     React.useState<Condition>(initialState);
+  const [isSearching, setIsSearching] = React.useState(false);
   const navigate = useNavigate();
 
   // モーダル開閉アニメーション用
@@ -105,12 +106,14 @@ const TopSearch: React.FC<Props> = (props) => {
 
   // 検索ボタンをクリックしたときの処理
   const handleSearchClick = () => {
+    setIsSearching(true);
     const queryParams =
       JSON.stringify(selectedConditions) === JSON.stringify(initialState)
         ? ""
         : `?${generateQueryParams(selectedConditions)}`;
 
     navigate(`/list${queryParams}`);
+    setIsSearching(false);
   };
 
   return (
@@ -155,6 +158,7 @@ const TopSearch: React.FC<Props> = (props) => {
                 <MediumButton
                   text="この条件で検索する"
                   handler={handleSearchClick}
+                  disabled={isSearching}
                 ></MediumButton>
               </div>
               {/* PC用[この条件で検索する]ボタン end */}
@@ -214,6 +218,7 @@ const TopSearch: React.FC<Props> = (props) => {
               <MediumButton
                 text="この条件で検索する"
                 handler={handleSearchClick}
+                disabled={isSearching}
               ></MediumButton>
             </div>
             {/* SP用[この条件で検索する]ボタン start */}

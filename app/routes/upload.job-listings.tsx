@@ -160,7 +160,7 @@ export const action = async ({request, context}: ActionFunctionArgs & { context:
       "エフジョブ求人掲載開始日時": "posted_from",
       "エフジョブ求人掲載終了日時": "posted_until",
       "求人タイトル": "title",
-      "企業名": "company_name",
+      "取引先名": "company_name",
       "募集職種": "occupation_types",
       "月給_下限": "salary_min",
       "月給_上限": "salary_max",
@@ -437,6 +437,13 @@ function determineLocationAreaId(
   }
 }
 
+function removeSurroundingQuotes(str: string): string {
+  if (str.startsWith('"') && str.endsWith('"')) {
+    return str.slice(1, -1).replace(/""/g, '"');
+  }
+  return str;
+}
+
 export function parseCSV(
   rows: string[],
   headers: string[],
@@ -609,7 +616,7 @@ export function parseCSV(
           case 'holiday_schedule':
           case 'job_description': {
             if (typeof values[i] === 'string') {
-              obj[columnName] = values[i].trim();
+              obj[columnName] = removeSurroundingQuotes(values[i]).trim();
             }
             break;
           }
