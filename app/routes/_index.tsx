@@ -22,6 +22,14 @@ import type { Masters } from "~/types";
 
 export const meta: MetaFunction = () => {
   return [
+    {
+      "script:ld+json": {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "飲食業界への転職をお探しなら エフジョブ求人",
+        url: "https://fjob-kyujin.com/",
+      },
+    },
     { title: "エフジョブ求人" },
     {
       name: "description",
@@ -45,7 +53,7 @@ export const meta: MetaFunction = () => {
     },
     {
       property: "og:url",
-      content: "https://jobsearch.fs-job.net",
+      content: "https://fjob-kyujin.com/",
     },
     {
       name: "twitter:card",
