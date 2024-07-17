@@ -31,7 +31,7 @@ export const meta: MetaFunction = () => {
     },
     {
       property: "og:url",
-      content: "https://jobsearch.fs-job.net",
+      content: "https://fjob-kyujin.com/",
     },
     {
       name: "twitter:card",
