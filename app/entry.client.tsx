@@ -22,6 +22,22 @@ Sentry.init({
     }), Sentry.replayIntegration()]
 })
 
+const currentDomain = window.location.hostname;
+let currentEnvironment = '';
+switch (currentDomain){
+  case 'fjob-kyujin.com' :
+    currentEnvironment = 'production';
+    break;
+  case 'localhost' :
+    currentEnvironment = 'local';
+    break;
+  default:
+    currentEnvironment = 'preview';
+    break;
+}
+
+Sentry.setTag('sentryEnvironment', currentEnvironment);
+
 startTransition(() => {
   hydrateRoot(
     document,
