@@ -9,19 +9,6 @@ import { RemixBrowser, useLocation, useMatches } from "@remix-run/react";
 import { startTransition, StrictMode, useEffect } from "react";
 import { hydrateRoot } from "react-dom/client";
 
-Sentry.init({
-    dsn: "https://10240b0dae977315a68699157d6802a9@o4507570388271104.ingest.us.sentry.io/4507570401640448",
-    tracesSampleRate: 1,
-    replaysSessionSampleRate: 0.1,
-    replaysOnErrorSampleRate: 1,
-
-    integrations: [Sentry.browserTracingIntegration({
-      useEffect,
-      useLocation,
-      useMatches
-    }), Sentry.replayIntegration()]
-})
-
 const currentDomain = window.location.hostname;
 let currentEnvironment = '';
 switch (currentDomain){
@@ -36,7 +23,21 @@ switch (currentDomain){
     break;
 }
 
-Sentry.setTag('sentryEnvironment', currentEnvironment);
+Sentry.init({
+    dsn: "https://10240b0dae977315a68699157d6802a9@o4507570388271104.ingest.us.sentry.io/4507570401640448",
+    environment: currentEnvironment,
+    tracesSampleRate: 1,
+    replaysSessionSampleRate: 0.1,
+    replaysOnErrorSampleRate: 1,
+
+    integrations: [Sentry.browserTracingIntegration({
+      useEffect,
+      useLocation,
+      useMatches
+    }), Sentry.replayIntegration()]
+})
+
+
 
 startTransition(() => {
   hydrateRoot(
