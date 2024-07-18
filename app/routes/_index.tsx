@@ -30,14 +30,14 @@ export const meta: MetaFunction = () => {
         url: "https://fjob-kyujin.com/",
       },
     },
-    { title: "エフジョブ求人" },
+    { title: "飲食店の正社員求人・転職はエフジョブ求人" },
     {
       name: "description",
       content: "理想の転職を飲食業界のプロと一緒に実現するエフジョブ求人",
     },
     {
       property: "og:title",
-      content: "エフジョブ求人",
+      content: "飲食店の正社員求人・転職はエフジョブ求人",
     },
     {
       property: "og:description",
