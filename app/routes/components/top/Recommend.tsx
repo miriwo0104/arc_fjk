@@ -45,7 +45,7 @@ const Recommend = () => {
           <RecommendItem
             imgUrl="/top/recommend-icon-4.webp"
             pointNumber="04"
-            content="サポート時間は平日9:00～21:00まで。当日のご相談も可能です。また、連絡方法やサポートの内容など、求職者の皆様のご要望にできる限りお応えします。"
+            content="面談日程や時間、面談方法など可能な限り転職希望者様のご都合に合わせた豊富な対応方法をご用意しております。"
           >
             ご都合に合わせた<em>柔軟な</em>サポート体制
           </RecommendItem>
