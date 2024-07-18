@@ -30,9 +30,10 @@ const Header: React.FC<Props> = (props) => {
           } [&.top.scrolled]:bg-white`}
         >
           <div className="flex items-center h-[88px] pl-4 md:h-[112px] md:pl-14">
-            <h1>
-              <a href="/" className="block">
-                <span className="block w-[158px] md:w-[220px]">
+            <div>
+              <h1 class="mb-1 text-xs text-tertiary group-[.top]:text-white group-[.scrolled]:!text-tertiary font-bold leading-snug sp:origin-bottom-left sp:scale-75 md:mb-2">飲食店の正社員求人・転職はエフジョブ求人</h1>
+              <a href="/" class="block">
+                <span class="block w-[158px] md:w-[220px]">
                   <img
                     src="/logo-orange.webp"
                     width="360"
@@ -44,12 +45,12 @@ const Header: React.FC<Props> = (props) => {
                     src="/logo-white.webp"
                     width="360"
                     height="65"
-                    alt=""
+                    alt="エフジョブ求人"
                     className="hidden group-[.top]:block group-[.scrolled]:!hidden"
                   />
                 </span>
               </a>
-            </h1>
+            </div>
           </div>
         </header>
       </HideSticky>
