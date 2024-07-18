@@ -27,7 +27,7 @@ const Contact2Item: React.FC<Props> = (props) => {
           <img src="/top/contact2-bg.webp" width="235" height="292" alt="" />
         </div>
         <div className="relative">
-          <h4 className="mb-3 font-black md:mb-5">
+          <h2 className="mb-3 font-black md:mb-5">
             <span
               className={`block mb-1 text-sm leading-normal md:text-lg md:leading-[1.3] ${
                 props.titleSmallIndent ? "-indent-2 md:-indent-3" : ""
@@ -42,7 +42,7 @@ const Contact2Item: React.FC<Props> = (props) => {
             >
               {props.titleStrong}
             </strong>
-          </h4>
+          </h2>
           <div className="text-sm leading-[1.8] font-medium md:leading-normal">
             {props.children}
           </div>

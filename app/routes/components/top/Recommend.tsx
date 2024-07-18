@@ -12,11 +12,11 @@ const Recommend = () => {
             Recommendation
           </p>
         </div>
-        <h3 className="mb-4 text-center text-[28px] font-black leading-normal md:mb-6 md:text-left md:text-[46px] md:leading-normal">
+        <h2 className="mb-4 text-center text-[28px] font-black leading-normal md:mb-6 md:text-left md:text-[46px] md:leading-normal">
           『エフジョブ求人』の
           <br className="md:hidden" />
           <span className="text-primary">オススメポイント</span>
-        </h3>
+        </h2>
         <p className="mb-6 text-[15px] leading-[1.8] md:mb-10 md:text-base md:leading-[1.8]">
           飲食業界への転職なら『エフジョブ求人』におまかせください！
         </p>

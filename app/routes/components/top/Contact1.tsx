@@ -83,7 +83,7 @@ const Contact1: React.FC<Props> = (props) => {
         <div className="md:max-w-[1040px] md:mx-auto">
           <section className="py-14 px-4 bg-[url('/top/contact1-bg-orange_sp.webp')] bg-[length:480px_auto] bg-repeat md:pt-12 md:pb-[30px] md:px-10 md:bg-[url('/top/contact1-bg-orange_pc.webp')] md:bg-[length:1110px_auto] md:rounded-3xl">
             <div className="mb-8 text-center md:mb-10">
-              <h4 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-[40px] md:leading-[1.3]">
+              <h2 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-[40px] md:leading-[1.3]">
                 あなたに合うやり方で、
                 <br />
                 転職を始めよう。
@@ -95,7 +95,7 @@ const Contact1: React.FC<Props> = (props) => {
                     alt=""
                   />
                 </span>
-              </h4>
+              </h2>
             </div>
             <div className="grid grid-cols-1 gap-6 md:gap-4">
               <Contact1Item
@@ -143,7 +143,7 @@ const Contact1: React.FC<Props> = (props) => {
           </section>
           <section className="py-14 px-4 bg-[url('/top/contact1-bg-green_sp.webp')] bg-[length:480px_auto] bg-repeat md:mt-20 md:pt-12 md:pb-[30px] md:px-10 md:bg-[url('/top/contact1-bg-green_pc.webp')] md:bg-[length:1110px_auto] md:rounded-3xl">
             <div className="mb-8 text-center">
-              <h4 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-[40px] md:leading-[1.3]">
+              <h2 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-[40px] md:leading-[1.3]">
                 LINE公式
                 <br className="md:hidden" />
                 アカウントはこちら
@@ -155,7 +155,7 @@ const Contact1: React.FC<Props> = (props) => {
                     alt=""
                   />
                 </span>
-              </h4>
+              </h2>
             </div>
             <div className="grid grid-cols-1 gap-6 [&_h5_br]:hidden">
               <Contact1Item

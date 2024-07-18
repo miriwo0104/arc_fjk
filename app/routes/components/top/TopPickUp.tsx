@@ -18,9 +18,9 @@ const TopPickUp = () => {
               Pick Up
             </p>
           </div>
-          <h3 className="mb-3 text-2xl text-center font-black leading-normal md:text-left md:text-[32px] md:leading-normal">
+          <h2 className="mb-3 text-2xl text-center font-black leading-normal md:text-left md:text-[32px] md:leading-normal">
             ピックアップ求人
-          </h3>
+          </h2>
         </div>
       </div>
       <div id="pickupSlider">
