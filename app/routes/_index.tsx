@@ -26,7 +26,7 @@ export const meta: MetaFunction = () => {
       "script:ld+json": {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        name: "飲食業界への転職をお探しなら エフジョブ求人",
+        name: "飲食店の正社員求人・転職はエフジョブ求人",
         url: "https://fjob-kyujin.com/",
       },
     },
