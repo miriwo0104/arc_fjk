@@ -8,7 +8,7 @@ type Props = {
 
 const TopHeading: React.FC<Props> = (props) => {
   return (
-    <h3>
+    <h2>
       <span className="flex items-center">
         <span
           className={`flex-shrink-0 flex items-center justify-center w-12 aspect-square rounded-full mr-3 md:w-14 md:mr-4 ${props.iconBg} [&.primary]:bg-primary [&.secondary]:bg-secondary [&.tertiary]:bg-tertiary`}
@@ -21,7 +21,7 @@ const TopHeading: React.FC<Props> = (props) => {
           {props.text}
         </span>
       </span>
-    </h3>
+    </h2>
   );
 };
 

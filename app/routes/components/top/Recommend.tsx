@@ -12,11 +12,11 @@ const Recommend = () => {
             Recommendation
           </p>
         </div>
-        <h3 className="mb-4 text-center text-[28px] font-black leading-normal md:mb-6 md:text-left md:text-[46px] md:leading-normal">
+        <h2 className="mb-4 text-center text-[28px] font-black leading-normal md:mb-6 md:text-left md:text-[46px] md:leading-normal">
           『エフジョブ求人』の
           <br className="md:hidden" />
           <span className="text-primary">オススメポイント</span>
-        </h3>
+        </h2>
         <p className="mb-6 text-[15px] leading-[1.8] md:mb-10 md:text-base md:leading-[1.8]">
           飲食業界への転職なら『エフジョブ求人』におまかせください！
         </p>
@@ -45,7 +45,7 @@ const Recommend = () => {
           <RecommendItem
             imgUrl="/top/recommend-icon-4.webp"
             pointNumber="04"
-            content="サポート時間は平日9:00～21:00まで。当日のご相談も可能です。また、連絡方法やサポートの内容など、求職者の皆様のご要望にできる限りお応えします。"
+            content="面談日程や時間、面談方法など可能な限り転職希望者様のご都合に合わせた豊富な対応方法をご用意しております。"
           >
             ご都合に合わせた<em>柔軟な</em>サポート体制
           </RecommendItem>

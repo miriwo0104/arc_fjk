@@ -128,9 +128,9 @@ const TopSearch: React.FC<Props> = (props) => {
           </div>
           <div className="relative">
             <div className="text-center">
-              <h3 className="relative inline-block mb-4 text-sm leading-normal text-primary font-bold before:absolute before:-left-2 before:bottom-[5px] before:w-0.5 before:h-4 before:rounded before:bg-primary before:origin-bottom-right before:rotate-[-40deg] after:absolute after:-right-1 after:bottom-[5px] after:w-0.5 after:h-4 after:rounded after:bg-primary after:origin-bottom-left after:rotate-[40deg] md:text-base md:leading-normal md:before:-left-4 md:before:w-[3px] md:before:h-5 md:after:-right-2.5 md:after:w-[3px] md:after:h-5">
+              <h2 className="relative inline-block mb-4 text-sm leading-normal text-primary font-bold before:absolute before:-left-2 before:bottom-[5px] before:w-0.5 before:h-4 before:rounded before:bg-primary before:origin-bottom-right before:rotate-[-40deg] after:absolute after:-right-1 after:bottom-[5px] after:w-0.5 after:h-4 after:rounded after:bg-primary after:origin-bottom-left after:rotate-[40deg] md:text-base md:leading-normal md:before:-left-4 md:before:w-[3px] md:before:h-5 md:after:-right-2.5 md:after:w-[3px] md:after:h-5">
                 希望する条件から求人を探せます！
-              </h3>
+              </h2>
             </div>
             <div className="md:grid md:grid-cols-[1fr_210px] md:items-center md:gap-4 lg:gap-7">
               <div className="grid grid-cols-3 gap-3 md:gap-2 lg:gap-[14px]">
