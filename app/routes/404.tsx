@@ -9,14 +9,14 @@ import MediumButton from "./components/MediumButton";
 
 export const meta: MetaFunction = () => {
   return [
-    { title: "404 Not Found | エフジョブ求人" },
+    { title: "404 Not Found | 飲食店の正社員求人・転職はエフジョブ求人" },
     {
       name: "description",
       content: "理想の転職を飲食業界のプロと一緒に実現するエフジョブ求人",
     },
     {
       property: "og:title",
-      content: "404 Not Found | エフジョブ求人",
+      content: "404 Not Found | 飲食店の正社員求人・転職はエフジョブ求人",
     },
     {
       property: "og:description",

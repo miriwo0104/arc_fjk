@@ -7,12 +7,12 @@ const AboutUs = () => {
       <div className="max-w-[1040px] mx-auto">
         <div className="sp:px-2">
           <div className="mb-1">
-            <h3 className="relative inline-block pt-1.5 pr-3 pb-1.5 pl-1.5 bg-white text-[15px] text-primary font-black rounded shadow-[1px_1px_6px_0_rgba(51,51,51,0.10)] md:text-lg">
+            <h2 className="relative inline-block pt-1.5 pr-3 pb-1.5 pl-1.5 bg-white text-[15px] text-primary font-black rounded shadow-[1px_1px_6px_0_rgba(51,51,51,0.10)] md:text-lg">
               『エフジョブ求人』とは？
               <svg className="absolute -top-2 -left-3 aspect-square w-[22px] fill-primary md:-top-2.5 md:-left-4 md:w-7">
                 <use xlinkHref="/symbol-defs.svg#icon-quote"></use>
               </svg>
-            </h3>
+            </h2>
           </div>
           <p className="mb-4 font-black text-lg leading-normal md:text-[26px] md:leading-normal">
             『エフジョブ求人』は、

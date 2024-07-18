@@ -8,14 +8,14 @@ import Contact2 from "./components/top/Contact2";
 
 export const meta: MetaFunction = () => {
   return [
-    { title: "500 Internal Server Error | エフジョブ求人" },
+    { title: "500 Internal Server Error | 飲食店の正社員求人・転職はエフジョブ求人" },
     {
       name: "description",
       content: "理想の転職を飲食業界のプロと一緒に実現するエフジョブ求人",
     },
     {
       property: "og:title",
-      content: "500 Internal Server Error | エフジョブ求人",
+      content: "500 Internal Server Error | 飲食店の正社員求人・転職はエフジョブ求人",
     },
     {
       property: "og:description",
