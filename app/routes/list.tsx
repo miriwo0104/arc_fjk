@@ -86,7 +86,25 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
           }
         }
       }
-    })
+    }),
+    // 一覧に出さない求人を弾く設定
+    access_level: 1, // 一般公開のみ取得
+    is_company_not_public: 0, // 企業名が公開状態のみ取得
+    title: {
+      not: "-", // タイトルがハイフン（システムで設定しているデフォルト値）のものは除外
+    },
+    salary_max: {
+      not: 0, // 月給の下限が0円のもの（テーブルカラムデフォルト値 or 本当に0円）は除外
+    },
+    prefecture_id: {
+      not: 48, // 都道府県が指定なしのものは除外
+    },
+    search_area_id: {
+      not: 33, // エリアが指定なしのものは除外
+    },
+    job_service_types: {
+      some: {} // job_service_typesテーブルにレコードがある場合のみ
+    }
   };
 
   // クエリパラメーターの検証（型の検証）
