@@ -96,7 +96,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
     title: {
       not: "-", // タイトルがハイフン（システムで設定しているデフォルト値）のものは除外
     },
-    salary_max: {
+    salary_min: {
       not: 0, // 月給の下限が0円のもの（テーブルカラムデフォルト値 or 本当に0円）は除外
     },
     prefecture_id: {
