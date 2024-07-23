@@ -62,6 +62,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
         <ScrollRestoration />
         <Scripts />
+        {/* Lステップ サイト全体計測タグ */}
+        {/* eslint-disable-next-line */}
+        <img src='https://lstep.app/p/62139/NK3ptk' />
       </body>
     </html>
   );

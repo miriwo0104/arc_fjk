@@ -7,7 +7,7 @@ const Contact2 = () => {
       <div className="max-w-[1040px] mx-auto">
         <div className="sp:px-2">
           <h3 className="-indent-2 mb-4 font-black text-base leading-normal md:-indent-[13px] md:mb-6 md:text-[26px] md:leading-[1.3]">
-            「転職したいけど、どんな仕事が自分に向いているのかわからない」という方は
+            「飲食転職のプロと一緒に求人を探したい」という方は
             <span className="md:block md:-indent-[26px]">
               <strong className="text-primary text-2xl leading-[1.2] md:text-5xl md:leading-[1.3]">
                 『エフジョブ』
