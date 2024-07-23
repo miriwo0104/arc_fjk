@@ -99,4 +99,5 @@ export interface MastersAndJobs {
   parameterSearchAreaIds: string[];
   parameterServiceTypeIds: string[];
   currentPage: number;
+  currentEnvironment: string;
 }

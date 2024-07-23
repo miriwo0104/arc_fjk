@@ -15,6 +15,7 @@ import ZeroFound from "./components/list/ZeroFound";
 import SpSearchButton from "./components/list/SpSearchButton";
 import { useLoaderData } from "@remix-run/react";
 import type { MastersAndJobs, Condition } from "~/types";
+import { getCurrentEnvironment } from '~/utils/GetCurrentEnvironment';
 
 // TODO: 冗長性排除
 const initialState: Condition = {
@@ -59,6 +60,8 @@ export const meta: MetaFunction = () => {
 
 export const loader = async ({ request, context }: LoaderFunctionArgs) => {
   const url = new URL(request.url);
+  const currentDomain = url.hostname;
+  const currentEnvironment = getCurrentEnvironment(currentDomain);
   const parameterOccupationTypeIds = url.searchParams.get("occupation_type_ids")?.split(",").map(Number) || [];
   const parameterSearchAreaIds = url.searchParams.get("search_area_ids")?.split(",").map(Number) || [];
   const parameterServiceTypeIds = url.searchParams.get("service_type_ids")?.split(",").map(Number) || [];
@@ -86,7 +89,25 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
           }
         }
       }
-    })
+    }),
+    // 一覧に出さない求人を弾く設定
+    access_level: 1, // 一般公開のみ取得
+    is_company_not_public: 0, // 企業名が公開状態のみ取得
+    title: {
+      not: "-", // タイトルがハイフン（システムで設定しているデフォルト値）のものは除外
+    },
+    salary_min: {
+      not: 0, // 月給の下限が0円のもの（テーブルカラムデフォルト値 or 本当に0円）は除外
+    },
+    prefecture_id: {
+      not: 48, // 都道府県が指定なしのものは除外
+    },
+    search_area_id: {
+      not: 33, // エリアが指定なしのものは除外
+    },
+    job_service_types: {
+      some: {} // job_service_typesテーブルにレコードがある場合のみ
+    }
   };
 
   // クエリパラメーターの検証（型の検証）
@@ -193,6 +214,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
       pagingJobs,
       jobsCount,
       currentPage, 
+      currentEnvironment,
     };
   } catch (error) {
     console.error("Failed to load masters and jobs:", error);
@@ -213,6 +235,8 @@ export default function Result() {
   });
 
   const mastersAndJobs = useLoaderData<MastersAndJobs>();
+  const r2PreviewPublicBucketDomain = mastersAndJobs.r2PreviewPublicBucketDomain;
+  const currentEnvironment = mastersAndJobs.currentEnvironment;
   const masters = {
     searchAreaCategories: mastersAndJobs.searchAreaCategories,
     searchAreas: mastersAndJobs.searchAreas,
@@ -351,7 +375,9 @@ export default function Result() {
                         : (pagingJob.salary_min / 10000).toFixed(1) + "万~"}
                       location={pagingJob.location_city === null ? pagingJob.prefectures.name : pagingJob.prefectures.name + pagingJob.location_city}
                       holiday={pagingJob.holiday_schedule === null ? "" : pagingJob.holiday_schedule}
-                      linkUrl={`/detail/${pagingJob.job_key}.html`}
+                      linkUrl={currentEnvironment === 'production'
+                        ? `/detail/${pagingJob.job_key}.html` 
+                        : `https://preview.public.fjob-kyujin.com/detail/${pagingJob.job_key}.html`}
                     >
                       <li>{pagingJob.occupation_types.name}</li>
                       {pagingJob.job_service_types.map(serviceType => (
