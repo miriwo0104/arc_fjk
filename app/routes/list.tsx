@@ -73,21 +73,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
   const jobsWhereCondition = {
     ...(parameterOccupationTypeIds.length > 0 && {
       occupation_type_id: {
-        in: parameterOccupationTypeIds.map(id => id)
-      }
-    }),
-    ...(parameterSearchAreaIds.length > 0 && {
-      search_area_id: {
-        in: parameterSearchAreaIds.map(id => id)
-      }
-    }),
-    ...(parameterServiceTypeIds.length > 0 && {
-      job_service_types: {
-        some: {
-          service_type_id: {
-            in: parameterServiceTypeIds.map(id => id)
-          }
-        }
+        in: parameterOccupationTypeIds
       }
     }),
     // 一覧に出さない求人を弾く設定
@@ -104,9 +90,18 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
     },
     search_area_id: {
       not: 33, // エリアが指定なしのものは除外
+      ...(parameterSearchAreaIds.length > 0 && {
+        in: parameterSearchAreaIds
+      })
     },
     job_service_types: {
-      some: {} // job_service_typesテーブルにレコードがある場合のみ
+      some: {
+        ...(parameterServiceTypeIds.length > 0 && {
+          service_type_id: {
+            in: parameterServiceTypeIds
+          }
+        })
+      }
     }
   };
 
@@ -137,7 +132,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
       // クエリパラメーターのIDの値がマスターテーブルのIDに含まれていない場合は400エラーを返す
       // ただし、本try catchのcatch側で500が返るようになっている
     }
-  
+
     const [
       searchAreaCategories,
       searchAreas,
