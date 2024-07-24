@@ -100,4 +100,5 @@ export interface MastersAndJobs {
   parameterServiceTypeIds: string[];
   currentPage: number;
   currentEnvironment: string;
+  pageSize: number;
 }
