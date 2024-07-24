@@ -397,7 +397,11 @@ export default function Result() {
                 }
               </div>
               {/* 求人がない場合はPaginationコンポーネントを非表示 */}
-              {pagingJobsCount !== 0 ? <Pagination currentPage={currentPage} totalPages={totalPages} /> : null}
+              {pagingJobsCount !== 0 ? <Pagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                selectedConditions={selectedConditions}
+              /> : null}
             </section>
             <aside>
               <Sidebar
