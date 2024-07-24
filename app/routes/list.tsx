@@ -215,6 +215,7 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
       jobsCount,
       currentPage, 
       currentEnvironment,
+      pageSize,
     };
   } catch (error) {
     console.error("Failed to load masters and jobs:", error);
@@ -267,8 +268,14 @@ export default function Result() {
   const jobsCountText = jobsCount.toLocaleString();
 
   const currentPage = mastersAndJobs.currentPage;
+
+  const pageSize = mastersAndJobs.pageSize;
   // TODO: マジックナンバー排除
-  const totalPages = Math.ceil(jobsCount / 20);
+  const totalPages = Math.ceil(jobsCount / pageSize);
+
+  // 何件〜何件の部分の表示データ作成
+  const startItem = (currentPage - 1) * pageSize + 1;
+  const endItem = Math.min(currentPage * pageSize, jobsCount);
 
   // 検索条件の追加
   const handleAddCondition = (
@@ -344,7 +351,7 @@ export default function Result() {
                   <strong className="mr-1 text-2xl text-primary font-bold">
                     { jobsCountText }
                   </strong>
-                  件中 <strong className="mx-1 text-lg font-bold">{pagingJobsCount === 0 ? "0" : "1~" + pagingJobsCountText}</strong>
+                  件中 <strong className="mx-1 text-lg font-bold">{pagingJobsCount === 0 ? "0" : `${startItem}~${endItem}`}</strong>
                   件表示
                 </p>
                 <div className="relative text-sm leading-tight font-bold rounded border-[1.5px] border-default bg-gray-light">
