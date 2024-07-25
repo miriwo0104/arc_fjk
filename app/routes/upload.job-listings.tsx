@@ -66,6 +66,9 @@ export default function Upload() {
           <input type="checkbox" name="truncate" className="form-checkbox" />
           <span>求人リストを空にしてから、データを入れる</span>
         </label>
+        <p className="flex items-center space-x-2">
+          ※エフジョブ求人に登録にtrueが入っていない行はインポートされません
+        </p>
       </Form>
       <div className="relative mt-4 w-full md:w-1/2">
         <div className="h-16 flex items-center justify-center">
@@ -458,7 +461,11 @@ export function parseCSV(
   const prefectureIndex = headers.indexOf("勤務地住所(都道府県)");
   const jobIdIndex = headers.indexOf("求人ID");
   const holidayScheduleIndex = headers.indexOf("休日休暇");
-  return rows.slice(1).map((row: string) => {
+  const registerToFjob = headers.indexOf("エフジョブ求人に登録");
+  return rows.slice(1).filter(row => {
+    const registerToFjobValue = convertStringBooleanToNumber(row[registerToFjob]);
+    return registerToFjobValue === 1; // true の行のみ残す
+  }).map((row: string) => {
     const values: unknown[] = row; // split by delimiter directly
     // Create a dictionary using headers and values
     const obj: { [x: string]: string } = {};
