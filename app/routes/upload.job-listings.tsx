@@ -94,7 +94,7 @@ export default function Upload() {
                   {actionData.data.parsedData.length}件のデータが保存されました。
                 </p>
               )}
-              {actionData.success && actionData.data.skipped && (
+              {actionData.success && actionData.data.skipped.length > 0 && (
                 <p className="text-yellow-400 text-center font-bold">
                   {actionData.data.skipped.length}件のデータがスキップされました。
                 </p>
