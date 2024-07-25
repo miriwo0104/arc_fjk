@@ -89,9 +89,14 @@ export default function Upload() {
           )}
           {actionData && !isSubmitting && (
             <div className="text-center w-full">
-              {actionData.success && actionData.data && (
+              {actionData.success && actionData.data.parsedData && (
                 <p className="text-green text-center font-bold">
-                  {actionData.data.length}件のデータが保存されました。
+                  {actionData.data.parsedData.length}件のデータが保存されました。
+                </p>
+              )}
+              {actionData.success && actionData.data.skipped.length > 0 && (
+                <p className="text-yellow-400 text-center font-bold">
+                  {actionData.data.skipped.length}件のデータがスキップされました。
                 </p>
               )}
               {!actionData.success && actionData.data && (
@@ -182,9 +187,9 @@ export const action = async ({request, context}: ActionFunctionArgs & { context:
     // 最初の行をヘッダーとして分割
     const delimiter = ',';
     const headers = rows[0];
+    skipped = [];
     const parsedData = parseCSV(
       rows, headers, delimiter, csvKeysAndTableColumns, serviceTypeNameAndIdList, occupationTypeNameAndIdList, twentyThreeWardNameAndIdList, specificPrefIdAndSearchAreaId, prefectureIdList);
-
     if (truncate) {
       //データを空にしてから保存
       await truncateTable(context, 'job_service_types');
@@ -192,7 +197,10 @@ export const action = async ({request, context}: ActionFunctionArgs & { context:
     }
     await createJobs(context, parsedData);
 
-    return json({success: true, data: parsedData});
+    return json({success: true, data: {
+        parsedData : parsedData,
+        skipped : skipped,
+      }});
   } catch (e) {
     return json({
       success: false,
@@ -446,7 +454,7 @@ function removeSurroundingQuotes(str: string): string {
   }
   return str;
 }
-
+let skipped : Array<string> = [];
 export function parseCSV(
   rows: string[],
   headers: string[],
@@ -464,6 +472,9 @@ export function parseCSV(
   const registerToFjob = headers.indexOf("エフジョブ求人に登録");
   return rows.slice(1).filter(row => {
     const registerToFjobValue = convertStringBooleanToNumber(row[registerToFjob]);
+    if(registerToFjobValue !== 1){
+      skipped.push(row[jobIdIndex]);
+    }
     return registerToFjobValue === 1; // true の行のみ残す
   }).map((row: string) => {
     const values: unknown[] = row; // split by delimiter directly
