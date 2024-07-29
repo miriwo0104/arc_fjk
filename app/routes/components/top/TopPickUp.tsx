@@ -52,6 +52,7 @@ const TopPickUp = () => {
               holiday="週休2日制（シフト制／月8～9日）、7連休制度あり。慶弔休暇、有給休暇。"
             >
               <li>AM（直営）</li>
+              <li>カフェ（フルサービス）</li>
             </TopPickUpItem>
           </SwiperSlide>
           <SwiperSlide>
@@ -64,6 +65,7 @@ const TopPickUp = () => {
               holiday="シフト制で取得。有給休暇（入社6か月後に付与、初年度10日）、慶弔休暇、産前産後休暇、育児休暇、介護休暇。"
             >
               <li>ホール</li>
+              <li>ホテル/旅館</li>
             </TopPickUpItem>
           </SwiperSlide>
           <SwiperSlide>
@@ -76,6 +78,7 @@ const TopPickUp = () => {
               holiday="休日：月8日休み。休暇：有給休暇、リフレッシュ休暇（年2回×各4日）。"
             >
               <li>ホール</li>
+              <li>和食（割烹/懐石/会席）</li>
             </TopPickUpItem>
           </SwiperSlide>
           <SwiperSlide>
@@ -88,6 +91,7 @@ const TopPickUp = () => {
               holiday="月6〜10日休　※月目安8日休み。元旦定休、有給休暇（年間5日間）、産休・育休（実績有り）。"
             >
               <li>料理長</li>
+              <li>フランス料理</li>
             </TopPickUpItem>
           </SwiperSlide>
           <SwiperSlide>
@@ -100,6 +104,7 @@ const TopPickUp = () => {
               holiday="月8日休み、有給休暇。"
             >
               <li>キッチン</li>
+              <li>鉄板焼き（高単価・肉/魚）</li>
             </TopPickUpItem>
           </SwiperSlide>
           <SwiperSlide>
@@ -112,6 +117,7 @@ const TopPickUp = () => {
               holiday="公休：最大月9日、有給休暇：年間13日、春季休暇：3日、夏季休暇：3日、冬季休暇：3日、リフレッシュ休暇、アニバーサリー休暇、結婚休暇、育児休暇制度、その他、会社独自の休暇制度多数有り。"
             >
               <li>営業部長</li>
+              <li>焼き鳥（低単価）</li>
             </TopPickUpItem>
           </SwiperSlide>
           <SwiperSlide>
@@ -124,6 +130,7 @@ const TopPickUp = () => {
               holiday="月8日休み、有給休暇。"
             >
               <li>ホール</li>
+              <li>鉄板焼き（高単価・肉/魚）</li>
             </TopPickUpItem>
           </SwiperSlide>
           <SwiperSlide>
@@ -136,6 +143,7 @@ const TopPickUp = () => {
               holiday="月8～9休日 シフト制／ご家庭の事情等に合わせて就業時間の柔軟に対応。慶弔休暇、産前産後休暇、育児介護休暇、トリプルファイブ。※産前産後休暇希望者取得100%"
             >
               <li>店長</li>
+              <li>カフェ（フルサービス）</li>
             </TopPickUpItem>
           </SwiperSlide>
           <SwiperSlide>
@@ -148,6 +156,7 @@ const TopPickUp = () => {
               holiday="月8日休み～月9日休み（週休2日制）。夏季休暇、年末年始、慶弔休暇、有給休暇。"
             >
               <li>料理長</li>
+              <li>焼肉/ホルモン焼き</li>
             </TopPickUpItem>
           </SwiperSlide>
           <SwiperSlide>
@@ -160,6 +169,7 @@ const TopPickUp = () => {
               holiday="月8日休み（シフト制）。有給休暇（入社6か月後、10日以上）、産休・育児休暇。"
             >
               <li>キッチン</li>
+              <li>イタリア料理</li>
             </TopPickUpItem>
           </SwiperSlide>
         </Swiper>
