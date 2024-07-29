@@ -29,7 +29,7 @@ const isAuthorized = (request: Request, context: { cloudflare: { env: Env } }) =
 export const loader = async ({ request, context }: LoaderFunctionArgs) => {
   const url = new URL(request.url);
   const environment = context.cloudflare.env.ENVIRONMENT;
-  const requiresPartialAuthEnv = '' //リリースの際、ここにproductionという文字列を入れる
+  const requiresPartialAuthEnv = 'production' //リリースの際、ここにproductionという文字列を入れる
   const requiresAuth = (environment === requiresPartialAuthEnv && url.pathname === '/upload/job-listings') || (environment !== requiresPartialAuthEnv);
 
   if (requiresAuth) {
