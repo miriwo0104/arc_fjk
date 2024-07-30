@@ -79,6 +79,8 @@ const TopPickUp = () => {
             >
               <li>ホール</li>
               <li>和食（割烹/懐石/会席）</li>
+              <li>そば</li>
+              <li>居酒屋</li>
             </TopPickUpItem>
           </SwiperSlide>
           <SwiperSlide>
@@ -92,6 +94,9 @@ const TopPickUp = () => {
             >
               <li>料理長</li>
               <li>フランス料理</li>
+              <li>イタリア料理</li>
+              <li>ピザ/パスタ</li>
+              <li>カフェ（フルサービス）</li>
             </TopPickUpItem>
           </SwiperSlide>
           <SwiperSlide>
@@ -118,6 +123,7 @@ const TopPickUp = () => {
             >
               <li>営業部長</li>
               <li>焼き鳥（低単価）</li>
+              <li>居酒屋</li>
             </TopPickUpItem>
           </SwiperSlide>
           <SwiperSlide>
@@ -170,6 +176,9 @@ const TopPickUp = () => {
             >
               <li>キッチン</li>
               <li>イタリア料理</li>
+              <li>カフェ（フルサービス）</li>
+              <li>メキシコ料理</li>
+              <li>居酒屋</li>
             </TopPickUpItem>
           </SwiperSlide>
         </Swiper>
