@@ -1,7 +1,7 @@
 -- InsertTable
 INSERT INTO "service_types" ("name", "key", "display_order", "service_type_category_id") VALUES ("和食（割烹/懐石/会席）", "japanese-cuisine-kappo-kaiseki-kaiseki", 1, 1);
-INSERT INTO "service_types" ("name", "key", "display_order", "service_type_category_id") VALUES ("すし（低単価・回転/立ち）", "sushi-low-price-rotation-standing", 2, 1);
-INSERT INTO "service_types" ("name", "key", "display_order", "service_type_category_id") VALUES ("すし（高単価・カウンター）", "sushi-high-price-counter", 3, 1);
+INSERT INTO "service_types" ("name", "key", "display_order", "service_type_category_id") VALUES ("すし（低単価・回転/立ち）", "sushi-low-price-rotation-standing", 3, 1);
+INSERT INTO "service_types" ("name", "key", "display_order", "service_type_category_id") VALUES ("すし（高単価・カウンター）", "sushi-high-price-counter", 2, 1);
 INSERT INTO "service_types" ("name", "key", "display_order", "service_type_category_id") VALUES ("定食・食堂", "set-meal-diner", 4, 1);
 INSERT INTO "service_types" ("name", "key", "display_order", "service_type_category_id") VALUES ("鉄板焼き（高単価・肉/魚）", "teppanyaki-high-price-meat-fish", 5, 1);
 INSERT INTO "service_types" ("name", "key", "display_order", "service_type_category_id") VALUES ("鉄板焼き（低単価・お好み焼き/焼きそば/もんじゃ）", "teppanyaki-low-price-okonomiyaki-yakisoba-monja", 6, 1);
