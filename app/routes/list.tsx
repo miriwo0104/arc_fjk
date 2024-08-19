@@ -232,7 +232,7 @@ export default function Result() {
 
   const mastersAndJobs = useLoaderData<MastersAndJobs>();
   const r2PreviewPublicBucketDomain = mastersAndJobs.r2PreviewPublicBucketDomain;
-  const currentEnvironment = mastersAndJobs.currentEnvironment;
+  const currentEnvironment = mastersAndJobs.currentEnvironment; //TODO: いずれroot.tsxだけで取得してくる
   const masters = {
     searchAreaCategories: mastersAndJobs.searchAreaCategories,
     searchAreas: mastersAndJobs.searchAreas,
