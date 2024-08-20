@@ -13,6 +13,7 @@ import type { LoaderFunctionArgs, LinksFunction } from "@remix-run/cloudflare";
 import NotFound from "./routes/404";
 import InternalServerError from "./routes/500";
 import { json } from "@remix-run/cloudflare";
+import { getCurrentEnvironment } from '~/utils/GetCurrentEnvironment';
 
 const isAuthorized = (request: Request, context: { cloudflare: { env: Env } }) => {
   const header = request.headers.get('Authorization');
@@ -32,14 +33,17 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
   const requiresPartialAuthEnv = 'production' //リリースの際、ここにproductionという文字列を入れる
   const requiresAuth = (environment === requiresPartialAuthEnv && url.pathname === '/upload/job-listings') || (environment !== requiresPartialAuthEnv);
 
+  const currentDomain = url.hostname;
+  const currentEnvironment = getCurrentEnvironment(currentDomain);
+
   if (requiresAuth) {
     if (isAuthorized(request, context)) {
-      return json({authorized: true});
+      return json({authorized: true, currentEnvironment: currentEnvironment});
     } else {
       return json({authorized: false}, {status: 401, headers: {'WWW-Authenticate': 'Basic realm="Secure Area"'}});
     }
   }
-  return json({ authorized: true });
+  return json({authorized: true, currentEnvironment: currentEnvironment});
 };
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -49,6 +53,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
   if (authorized !== null && !authorized) {
     return <>Authorization Required</>;
   }
+
+  const currentEnvironment = loaderData?.currentEnvironment ?? null;
+  if (currentEnvironment === null) {
+    return <>Current environment is null</>
+  }
+
   return (
     <html lang="ja">
       <head>
@@ -57,8 +67,38 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
+        {currentEnvironment === 'production' && (
+          <>
+            {/* Google Tag Manager */}
+            <script dangerouslySetInnerHTML={{
+              __html: `
+                (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                })(window,document,'script','dataLayer','GTM-M6SCDWV2');
+              `
+            }} />
+            {/* End Google Tag Manager */}
+          </>
+        )}
       </head>
       <body>
+        {currentEnvironment === 'production' && (
+          <>
+            {/* Google Tag Manager (noscript) */}
+            <noscript>
+              <iframe 
+                src="https://www.googletagmanager.com/ns.html?id=GTM-M6SCDWV2" 
+                height="0"
+                width="0"
+                style={{ display: 'none', visibility: 'hidden' }} 
+                title="Google Tag Manager"
+              ></iframe>
+            </noscript>
+            {/* End Google Tag Manager (noscript) */}
+          </>
+        )}
         {children}
         <ScrollRestoration />
         <Scripts />

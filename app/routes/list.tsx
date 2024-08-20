@@ -231,8 +231,7 @@ export default function Result() {
   });
 
   const mastersAndJobs = useLoaderData<MastersAndJobs>();
-  const r2PreviewPublicBucketDomain = mastersAndJobs.r2PreviewPublicBucketDomain;
-  const currentEnvironment = mastersAndJobs.currentEnvironment;
+  const currentEnvironment = mastersAndJobs.currentEnvironment; //TODO: いずれroot.tsxだけで取得してくる
   const masters = {
     searchAreaCategories: mastersAndJobs.searchAreaCategories,
     searchAreas: mastersAndJobs.searchAreas,
@@ -257,7 +256,6 @@ export default function Result() {
   const pagingJobs = mastersAndJobs.pagingJobs;
 
   const pagingJobsCount = pagingJobs.length;
-  const pagingJobsCountText = pagingJobsCount.toLocaleString();
 
   const jobsCount = mastersAndJobs.jobsCount;
   const jobsCountText = jobsCount.toLocaleString();
