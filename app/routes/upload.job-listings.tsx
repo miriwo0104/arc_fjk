@@ -519,6 +519,8 @@ export function parseCSV(
           case 'salary_min' :
           case 'salary_max':
             try {
+              values[i] = removeSurroundingQuotes(values[i])
+              values[i] = values[i].trim()
               const numberValue = Number(values[i]);
               if (!Number.isNaN(numberValue)) {
                 obj[columnName] = numberValue;
