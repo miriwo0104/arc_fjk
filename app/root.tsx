@@ -58,16 +58,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
   if (currentEnvironment === null) {
     return <>Current environment is null</>
   }
+  const isProduction = currentEnvironment === 'production';
 
   return (
     <html lang="ja">
       <head>
         <meta charSet="utf-8" />
-        <meta name="robots" content="noindex, nofollow" />
+        {!isProduction && (
+          <>
+            <meta name="robots" content="noindex, nofollow" />
+          </>
+        )}
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
-        {currentEnvironment === 'production' && (
+        {isProduction && (
           <>
             {/* Google Tag Manager */}
             <script dangerouslySetInnerHTML={{
@@ -84,7 +89,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         )}
       </head>
       <body>
-        {currentEnvironment === 'production' && (
+        {isProduction && (
           <>
             {/* Google Tag Manager (noscript) */}
             <noscript>
