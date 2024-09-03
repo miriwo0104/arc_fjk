@@ -503,7 +503,7 @@ export function parseCSV(
               if (!values[i]) {
                 values[i] = '-';
               }
-              obj[columnName] = values[i].trim();
+              obj[columnName] = removeSurroundingQuotes(values[i].trim()).trim();
             } catch (e) {
               obj[columnName] = '-';
             }
@@ -618,7 +618,7 @@ export function parseCSV(
           }
           case 'location_city': {
             try {
-              const searchAreaId = determineLocationAreaId(values[i], prefectureId, twentyThreeWardNameAndIdList, specificPrefIdAndSearchAreaId, prefectureIdList);
+              const searchAreaId = determineLocationAreaId(removeSurroundingQuotes(values[i].trim()).trim(), prefectureId, twentyThreeWardNameAndIdList, specificPrefIdAndSearchAreaId, prefectureIdList);
               // console.log(columnName+' : '+searchAreaId);
               if (searchAreaId) {
                 obj['search_areas'] = {
