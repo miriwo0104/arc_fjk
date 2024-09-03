@@ -18,7 +18,7 @@ const TopPickUpItem: React.FC<Props> = (props) => {
           <p className="mb-1 text-gray text-sm leading-[1.8]">
             {props.company}
           </p>
-          <h4 className="mb-3 text-xl font-bold leading-normal md:mb-4 md:text-2xl">
+          <h4 className="mb-3 text-xl font-bold leading-normal md:mb-4">
             {props.title}
           </h4>
           <ul className="mt-3 mb-2 flex flex-wrap md:mt-4 md:mb-3 [&_li]:mr-2 [&_li]:mb-1 [&_li]:border [&_li]:border-brown [&_li]:rounded-[3px] [&_li]:bg-gray-light [&_li]:text-brown [&_li]:text-xs [&_li]:font-bold [&_li]:leading-[1.2] [&_li]:py-0.5 [&_li]:px-2">
