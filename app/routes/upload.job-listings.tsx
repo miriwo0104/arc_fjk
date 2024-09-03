@@ -629,7 +629,7 @@ export function parseCSV(
 
             }
             if (values[i]) {
-              obj[columnName] = values[i].trim();
+              obj[columnName] = removeSurroundingQuotes(values[i].trim()).trim();
             }
             break;
           }
