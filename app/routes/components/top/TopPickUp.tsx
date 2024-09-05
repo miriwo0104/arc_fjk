@@ -99,7 +99,7 @@ const TopPickUp = () => {
           </SwiperSlide>
           <SwiperSlide>
             <TopPickUpItem
-              linkUrl="/detail/FxWkC9Wirut1K3HO1C9A21mJ1xSgcUJfACwCeO8vNzQ=.html"
+              linkUrl="/detail/nz6mGUFohwvMP9mtyZhrpwCVgrSKN2pUj3Sr3kRrePM=.html"
               company="常盤興産株式会社"
               title="【年収630万円】大阪ミナミの老舗鉄板ステーキ店「ニュー松坂」のキッチン（焼き手）募集！1店舗あたり６～７名の社員を配属・休みが取りやすい環境です！店舗毎のメニュー開発も可能です！"
               payment="30万円〜45万円"
@@ -112,7 +112,7 @@ const TopPickUp = () => {
           </SwiperSlide>
           <SwiperSlide>
             <TopPickUpItem
-              linkUrl="/detail/nz6mGUFohwvMP9mtyZhrpwCVgrSKN2pUj3Sr3kRrePM=.html"
+              linkUrl="/detail/FxWkC9Wirut1K3HO1C9A21mJ1xSgcUJfACwCeO8vNzQ=.html"
               company="常盤興産株式会社"
               title="【年収630万円】大阪ミナミの老舗鉄板ステーキ店「ニュー松坂」のサービス募集！1店舗あたり６～７名の社員を配属・休みが取りやすい環境です！出店計画も複数あり店長・マネージャーへのキャリアアップも可能です"
               payment="30万円〜45万円"
@@ -123,7 +123,7 @@ const TopPickUp = () => {
               <li>鉄板焼き（高単価・肉/魚）</li>
             </TopPickUpItem>
           </SwiperSlide>
-          <SwiperSlide>
+{/*           <SwiperSlide>
             <TopPickUpItem
               linkUrl="/detail/6vA3iqxc4HLa7ZwTIBI0YUPKSXzYluxphv0j403TVjU=.html"
               company="北野合同建物株式会社"
@@ -135,7 +135,7 @@ const TopPickUp = () => {
               <li>ホール</li>
               <li>ホテル/旅館</li>
             </TopPickUpItem>
-          </SwiperSlide>
+          </SwiperSlide> */}
           <SwiperSlide>
             <TopPickUpItem
               linkUrl="/detail/DT7ySIWLrl4seLJ7FBIfmoW7TTA3rMXu7A1l9GU2Ygc=.html"
