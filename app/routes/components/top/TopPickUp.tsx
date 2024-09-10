@@ -156,7 +156,7 @@ const TopPickUp = () => {
             <TopPickUpItem
               linkUrl="/detail/UzNXMzgzaG0O6RbB5rzPYAOtwskHExK2NcVVd9rbOZg=.html"
               company="株式会社ダイゴインターナショナル"
-              title="【年収510万円】「焼肉とワイン醍醐」銀座店の料理長候補募集！残業手当全額支給・インセンティブ支給あり・業績賞与あり。評価が給与に還元される環境です！"
+              title="【年収480万円】「焼肉とワイン醍醐」銀座店の料理長候補募集！残業手当全額支給・インセンティブ支給あり・業績賞与あり。評価が給与に還元される環境です！"
               payment="35万円〜40万円"
               location="東京都中央区"
               holiday="月8日休み～月9日休み（週休2日制）、夏季休暇、年末年始、慶弔休暇、有給休暇"
