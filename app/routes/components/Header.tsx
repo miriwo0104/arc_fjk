@@ -21,11 +21,18 @@ const Header: React.FC<Props> = (props) => {
 
   return (
     <>
+      { props.page === "top" && 
+        <div className="fixed top-0 left-0 w-full bg-white z-[31]">
+          <a href="https://www.fs-job.net/contact_corporate/" target="_blank" rel="noopener" className="block py-2.5 px-1 bg-primary text-[10px] text-center font-bold transition-[background] underline md:text-xs hover:bg-opacity-80 hover:no-underline">
+            掲載費無料！飲食業界の求人・採用のお問い合わせはこちらから。
+          </a>
+        </div>
+      }
       <HideSticky placement="top">
         <header
           className={`group sticky top-0 bg-white z-30 ${
             props.page
-          } [&.top]:bg-transparent [.top]:transition-[background-color] duration-500 ${
+          } [&.top]:pt-8 [&.top]:bg-transparent [&.top]:transition-[background-color] duration-500 ${
             inView ? "" : "scrolled"
           } [&.top.scrolled]:bg-white`}
         >
@@ -57,7 +64,7 @@ const Header: React.FC<Props> = (props) => {
       <div ref={ref} className="absolute top-[500px]"></div>
       <button
         onClick={() => transitionToggle(true)}
-        className="fixed top-2 right-2 z-30 md:top-4 md:right-14"
+        className={`fixed right-2 z-30 md:right-14 ${props.page === "top" ? "top-11 md:top-12" : "top-2 md:top-4"}`}
       >
         <span className="flex items-center justify-center rounded-full bg-primary w-[72px] aspect-square md:w-20">
           <span className="block">
