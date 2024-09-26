@@ -15,7 +15,6 @@ import AboutUs from "./components/top/AboutUs";
 import Recommend from "./components/top/Recommend";
 import Flow from "./components/top/Flow";
 import Contact2 from "./components/top/Contact2";
-import Loading from "./components/Loading";
 
 import { useLoaderData } from "@remix-run/react";
 import type { Masters } from "~/types";
@@ -150,7 +149,6 @@ export default function Index() {
         <Contact2></Contact2>
       </main>
       <Footer></Footer>
-      <Loading></Loading>
     </div>
   );
 }
