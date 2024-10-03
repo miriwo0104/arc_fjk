@@ -81,17 +81,18 @@ const Contact1: React.FC<Props> = (props) => {
   // コンテキストから静的画像バケットのエンドポイントを取得
   const { staticImageBucketEndpoint } = useEnvironment();
 
+  // NOTE: className周りでうまく画像取得できない問題があり、環境関係なく本番のR2を見に行くようにしているためコメントアウト
   // 画像URLを変数に格納（classNameで呼び出すため事前に変数に格納）
-  const bgGreenImageDesktop = `${staticImageBucketEndpoint}/public/top/contact1-bg-green_pc.webp`;
-  const bgGreenImageMobile = `${staticImageBucketEndpoint}/public/top/contact1-bg-green_sp.webp`;
-  const bgOrangeImageDesktop = `${staticImageBucketEndpoint}/public/top/contact1-bg-orange_pc.webp`;
-  const bgOrangeImageMobile = `${staticImageBucketEndpoint}/public/top/contact1-bg-orange_sp.webp`;
+  //const bgGreenImageDesktopURL = `url(${staticImageBucketEndpoint}/public/top/contact1-bg-green_pc.webp)`;
+  //const bgGreenImageMobileURL = `url(${staticImageBucketEndpoint}/public/top/contact1-bg-green_sp.webp)`;
+  //const bgOrangeImageDesktopURL = `url(${staticImageBucketEndpoint}/public/top/contact1-bg-orange_pc.webp)`;
+  //const bgOrangeImageMobileURL = `url(${staticImageBucketEndpoint}/public/top/contact1-bg-orange_sp.webp)`;
 
   return (
     <>
       <div className="md:my-[104px] md:px-7">
         <div className="md:max-w-[1040px] md:mx-auto">
-          <section className={`py-14 px-4 bg-[url('${bgOrangeImageMobile}')] bg-[length:480px_auto] bg-repeat md:pt-12 md:pb-[30px] md:px-10 md:bg-[url('${bgOrangeImageDesktop}')] md:bg-[length:1110px_auto] md:rounded-3xl`}>
+          <section className={`py-14 px-4 bg-[url(https://public.fjob-kyujin.com/public/top/contact1-bg-orange_sp.webp)] bg-[length:480px_auto] bg-repeat md:pt-12 md:pb-[30px] md:px-10 md:bg-[url(https://public.fjob-kyujin.com/public/top/contact1-bg-orange_pc.webp)] md:bg-[length:1110px_auto] md:rounded-3xl`}>
             <div className="mb-8 text-center md:mb-10">
               <h2 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-[40px] md:leading-[1.3]">
                 あなたに合うやり方で、
@@ -151,7 +152,7 @@ const Contact1: React.FC<Props> = (props) => {
               </Contact1Item>
             </div>
           </section>
-          <section className={`py-14 px-4 bg-[url('${bgGreenImageMobile}')] bg-[length:480px_auto] bg-repeat md:mt-20 md:pt-12 md:pb-[30px] md:px-10 md:bg-[url('${bgGreenImageDesktop}')] md:bg-[length:1110px_auto] md:rounded-3xl`}>
+          <section className={`py-14 px-4 bg-[url(https://public.fjob-kyujin.com/public/top/contact1-bg-green_sp.webp)] bg-[length:480px_auto] bg-repeat md:mt-20 md:pt-12 md:pb-[30px] md:px-10 md:bg-[url(https://public.fjob-kyujin.com/public/top/contact1-bg-green_pc.webp)] md:bg-[length:1110px_auto] md:rounded-3xl`}>
             <div className="mb-8 text-center">
               <h2 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-[40px] md:leading-[1.3]">
                 LINE公式

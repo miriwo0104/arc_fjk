@@ -5,12 +5,13 @@ const Logos = () => {
   // コンテキストから静的画像バケットのエンドポイントを取得
   const { staticImageBucketEndpoint } = useEnvironment();
 
+  // NOTE: className周りでうまく画像取得できない問題があり、環境関係なく本番のR2を見に行くようにしているためコメントアウト
   // 画像URLを変数に格納（classNameで呼び出すため事前に変数に格納）
-  const bgLogosDesktopImage = `${staticImageBucketEndpoint}/public/top/logos-bg_pc.webp`;
-  const bgLogosMobileImage = `${staticImageBucketEndpoint}/public/top/logos-bg_sp.webp`;
+  //const bgLogosDesktopImageURL = `url(${staticImageBucketEndpoint}/public/top/logos-bg_pc.webp)`;
+  //const bgLogosMobileImageURL = `url(${staticImageBucketEndpoint}/public/top/logos-bg_sp.webp)`;
 
   return (
-    <section className={`my-14 py-8 bg-primary bg-[url('${bgLogosMobileImage}')] bg-[length:auto_100%] bg-center bg-no-repeat md:my-[104px] md:py-10 md:bg-[url('${bgLogosDesktopImage}')]`}>
+    <section className={`my-14 py-8 bg-primary bg-[url(https://public.fjob-kyujin.com/public/top/logos-bg_sp.webp)] bg-[length:auto_100%] bg-center bg-no-repeat md:my-[104px] md:py-10 md:bg-[url(https://public.fjob-kyujin.com/public/top/logos-bg_pc.webp)]`}>
       <div className="md:max-w-[1040px] md:mx-auto md:px-7">
         <h3 className="mb-6 text-2xl text-white text-center leading-normal font-black sp:px-4 md:text-[32px] md:leading-normal md:mb-8">
           取引先企業例
