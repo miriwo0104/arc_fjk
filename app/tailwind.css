@@ -101,14 +101,6 @@ select {
   background-repeat: no-repeat;
 }
 
-#pickupSlider .swiper-button-prev::after {
-  background-image: url(/top/pickup-arrow-left.webp);
-}
-
-#pickupSlider .swiper-button-next::after {
-  background-image: url(/top/pickup-arrow-right.webp);
-}
-
 #pickupSlider .swiper-button-next {
   right: 24px;
 }

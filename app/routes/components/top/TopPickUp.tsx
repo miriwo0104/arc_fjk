@@ -4,8 +4,16 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import TopPickUpItem from "./TopPickUpItem";
+import { useEnvironment } from "~/context/EnvironmentContext";
 
 const TopPickUp = () => {
+
+  // コンテキストから静的画像バケットのエンドポイントを取得
+  const { staticImageBucketEndpoint } = useEnvironment();
+
+  const pickupArrowImageLeft = `${staticImageBucketEndpoint}/public/top/pickup-arrow-left.webp`;
+  const pickupArrowImageRight = `${staticImageBucketEndpoint}/public/top/pickup-arrow-right.webp`;
+
   return (
     <section className="my-14 md:mt-20 md:mb-[104px]">
       <div className="px-4 md:px-7">
@@ -23,7 +31,7 @@ const TopPickUp = () => {
           </h2>
         </div>
       </div>
-      <div id="pickupSlider">
+      <div id="pickupSlider" className={`[&_.swiper-button-prev:after]:bg-[url(${pickupArrowImageLeft})] [&_.swiper-button-next:after]:bg-[url(${pickupArrowImageRight})]`}>
         <Swiper
           modules={[Navigation, Pagination]}
           navigation
