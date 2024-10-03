@@ -1,6 +1,16 @@
+import { useEnvironment } from "~/context/EnvironmentContext";
+
 const Logos = () => {
+
+  // コンテキストから静的画像バケットのエンドポイントを取得
+  const { staticImageBucketEndpoint } = useEnvironment();
+
+  // 画像URLを変数に格納（classNameで呼び出すため事前に変数に格納）
+  const bgLogosDesktopImage = `${staticImageBucketEndpoint}/public/top/logos-bg_pc.webp`;
+  const bgLogosMobileImage = `${staticImageBucketEndpoint}/public/top/logos-bg_sp.webp`;
+
   return (
-    <section className="my-14 py-8 bg-primary bg-[url('/top/logos-bg_sp.webp')] bg-[length:auto_100%] bg-center bg-no-repeat md:my-[104px] md:py-10 md:bg-[url('/top/logos-bg_pc.webp')]">
+    <section className={`my-14 py-8 bg-primary bg-[url('${bgLogosMobileImage}')] bg-[length:auto_100%] bg-center bg-no-repeat md:my-[104px] md:py-10 md:bg-[url('${bgLogosDesktopImage}')]`}>
       <div className="md:max-w-[1040px] md:mx-auto md:px-7">
         <h3 className="mb-6 text-2xl text-white text-center leading-normal font-black sp:px-4 md:text-[32px] md:leading-normal md:mb-8">
           取引先企業例
@@ -11,7 +21,7 @@ const Logos = () => {
           <li>
             <figure>
               <img
-                src="/top/logos/logo-teatrino.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-teatrino.webp`}
                 width="160"
                 height="78"
                 alt="イル テアトリーノ ダ サローネ"
@@ -19,7 +29,7 @@ const Logos = () => {
             </figure>
             <figure>
               <img
-                src="/top/logos/logo-hankyu.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-hankyu.webp`}
                 width="160"
                 height="78"
                 alt="阪急阪神第一ホテルグループ"
@@ -29,7 +39,7 @@ const Logos = () => {
           <li>
             <figure>
               <img
-                src="/top/logos/logo-series.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-series.webp`}
                 width="160"
                 height="78"
                 alt="Chinese restaurant Series"
@@ -37,7 +47,7 @@ const Logos = () => {
             </figure>
             <figure>
               <img
-                src="/top/logos/logo-baycrews.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-baycrews.webp`}
                 width="160"
                 height="78"
                 alt="BAYCREW'S GROUP"
@@ -47,7 +57,7 @@ const Logos = () => {
           <li>
             <figure>
               <img
-                src="/top/logos/logo-kohou.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-kohou.webp`}
                 width="160"
                 height="78"
                 alt="虎峰"
@@ -55,7 +65,7 @@ const Logos = () => {
             </figure>
             <figure>
               <img
-                src="/top/logos/logo-sasaya.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-sasaya.webp`}
                 width="160"
                 height="78"
                 alt="SASAYAホールディングス"
@@ -65,7 +75,7 @@ const Logos = () => {
           <li>
             <figure>
               <img
-                src="/top/logos/logo-db.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-db.webp`}
                 width="160"
                 height="78"
                 alt="ドミニク・ブシェ トーキョー"
@@ -73,7 +83,7 @@ const Logos = () => {
             </figure>
             <figure>
               <img
-                src="/top/logos/logo-tanta.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-tanta.webp`}
                 width="160"
                 height="78"
                 alt="トラットリア タンタボッカ"
@@ -83,7 +93,7 @@ const Logos = () => {
           <li>
             <figure>
               <img
-                src="/top/logos/logo-liaison.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-liaison.webp`}
                 width="160"
                 height="78"
                 alt="LIASON Cuisine Francaise"
@@ -91,7 +101,7 @@ const Logos = () => {
             </figure>
             <figure>
               <img
-                src="/top/logos/logo-latte.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-latte.webp`}
                 width="160"
                 height="78"
                 alt="LATTE GRAPHIC"
@@ -101,7 +111,7 @@ const Logos = () => {
           <li>
             <figure>
               <img
-                src="/top/logos/logo-ldh.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-ldh.webp`}
                 width="160"
                 height="78"
                 alt="LDH"
@@ -109,7 +119,7 @@ const Logos = () => {
             </figure>
             <figure>
               <img
-                src="/top/logos/logo-mercer.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-mercer.webp`}
                 width="160"
                 height="78"
                 alt="マーサーブランチ"
@@ -119,7 +129,7 @@ const Logos = () => {
           <li>
             <figure>
               <img
-                src="/top/logos/logo-transit.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-transit.webp`}
                 width="160"
                 height="78"
                 alt="TRANSIT GENERAL OFFICE INC."
@@ -127,7 +137,7 @@ const Logos = () => {
             </figure>
             <figure>
               <img
-                src="/top/logos/logo-oreno.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-oreno.webp`}
                 width="160"
                 height="78"
                 alt="俺の株式会社"
@@ -137,7 +147,7 @@ const Logos = () => {
           <li>
             <figure>
               <img
-                src="/top/logos/logo-global.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-global.webp`}
                 width="160"
                 height="78"
                 alt="株式会社グローバルダイニング"
@@ -145,7 +155,7 @@ const Logos = () => {
             </figure>
             <figure>
               <img
-                src="/top/logos/logo-dd.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-dd.webp`}
                 width="160"
                 height="78"
                 alt="DDホールディングス"
@@ -155,7 +165,7 @@ const Logos = () => {
           <li>
             <figure>
               <img
-                src="/top/logos/logo-mihaku.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-mihaku.webp`}
                 width="160"
                 height="78"
                 alt="株式会社mihaku"
@@ -163,7 +173,7 @@ const Logos = () => {
             </figure>
             <figure>
               <img
-                src="/top/logos/logo-osho.webp"
+                src={`${staticImageBucketEndpoint}/public/top/logos/logo-osho.webp`}
                 width="160"
                 height="78"
                 alt="餃子の王将"

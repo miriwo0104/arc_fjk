@@ -1,9 +1,10 @@
-import React from "react";
+import React from "react"; // TODO: あれ？ import { useLoaderData } from "@remix-run/react";じゃないか？
 import Contact1Button from "./Contact1Button";
 import Contact1Item from "./Contact1Item";
 import DirectSearchModal from "../search/DirectSearchModal";
 import { useTransition } from "react-transition-state";
 import type { Masters, Condition } from "~/types";
+import { useEnvironment } from "~/context/EnvironmentContext";
 
 type Props = { masters: Masters };
 
@@ -77,11 +78,20 @@ const Contact1: React.FC<Props> = (props) => {
     }, 1000);
   };
 
+  // コンテキストから静的画像バケットのエンドポイントを取得
+  const { staticImageBucketEndpoint } = useEnvironment();
+
+  // 画像URLを変数に格納（classNameで呼び出すため事前に変数に格納）
+  const bgGreenImageDesktop = `${staticImageBucketEndpoint}/public/top/contact1-bg-green_pc.webp`;
+  const bgGreenImageMobile = `${staticImageBucketEndpoint}/public/top/contact1-bg-green_sp.webp`;
+  const bgOrangeImageDesktop = `${staticImageBucketEndpoint}/public/top/contact1-bg-orange_pc.webp`;
+  const bgOrangeImageMobile = `${staticImageBucketEndpoint}/public/top/contact1-bg-orange_sp.webp`;
+
   return (
     <>
       <div className="md:my-[104px] md:px-7">
         <div className="md:max-w-[1040px] md:mx-auto">
-          <section className="py-14 px-4 bg-[url('/top/contact1-bg-orange_sp.webp')] bg-[length:480px_auto] bg-repeat md:pt-12 md:pb-[30px] md:px-10 md:bg-[url('/top/contact1-bg-orange_pc.webp')] md:bg-[length:1110px_auto] md:rounded-3xl">
+          <section className={`py-14 px-4 bg-[url('${bgOrangeImageMobile}')] bg-[length:480px_auto] bg-repeat md:pt-12 md:pb-[30px] md:px-10 md:bg-[url('${bgOrangeImageDesktop}')] md:bg-[length:1110px_auto] md:rounded-3xl`}>
             <div className="mb-8 text-center md:mb-10">
               <h2 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-[40px] md:leading-[1.3]">
                 あなたに合うやり方で、
@@ -89,7 +99,7 @@ const Contact1: React.FC<Props> = (props) => {
                 転職を始めよう。
                 <span className="absolute -top-5 -right-3 w-9 md:-top-5 md:-right-4 md:w-10">
                   <img
-                    src="/top/contact1-accent.webp"
+                    src={`${staticImageBucketEndpoint}/public/top/contact1-accent.webp`}
                     width="60"
                     height="60"
                     alt=""
@@ -99,7 +109,7 @@ const Contact1: React.FC<Props> = (props) => {
             </div>
             <div className="grid grid-cols-1 gap-6 md:gap-4">
               <Contact1Item
-                imgUrl="/top/contact1-img-fjob-1.webp"
+                imgUrl={`${staticImageBucketEndpoint}/public/top/contact1-img-fjob-1.webp`}
                 color="primary"
                 titleStrong="「自分に合う仕事がわからない」"
                 titleSmall="というあなたに。"
@@ -120,7 +130,7 @@ const Contact1: React.FC<Props> = (props) => {
                 </div>
               </Contact1Item>
               <Contact1Item
-                imgUrl="/top/contact1-img-fjob-2.webp"
+                imgUrl={`${staticImageBucketEndpoint}/public/top/contact1-img-fjob-2.webp`}
                 color="primary"
                 titleStrong="「今すぐ求人を見たい！」"
                 titleSmall="というあなたに。"
@@ -141,7 +151,7 @@ const Contact1: React.FC<Props> = (props) => {
               </Contact1Item>
             </div>
           </section>
-          <section className="py-14 px-4 bg-[url('/top/contact1-bg-green_sp.webp')] bg-[length:480px_auto] bg-repeat md:mt-20 md:pt-12 md:pb-[30px] md:px-10 md:bg-[url('/top/contact1-bg-green_pc.webp')] md:bg-[length:1110px_auto] md:rounded-3xl">
+          <section className={`py-14 px-4 bg-[url('${bgGreenImageMobile}')] bg-[length:480px_auto] bg-repeat md:mt-20 md:pt-12 md:pb-[30px] md:px-10 md:bg-[url('${bgGreenImageDesktop}')] md:bg-[length:1110px_auto] md:rounded-3xl`}>
             <div className="mb-8 text-center">
               <h2 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-[40px] md:leading-[1.3]">
                 LINE公式
@@ -149,7 +159,7 @@ const Contact1: React.FC<Props> = (props) => {
                 アカウントはこちら
                 <span className="absolute top-6 -right-7 w-9 md:-top-5 md:-right-9 md:w-10">
                   <img
-                    src="/top/contact1-accent.webp"
+                    src={`${staticImageBucketEndpoint}/public/top/contact1-accent.webp`}
                     width="60"
                     height="60"
                     alt=""
@@ -159,7 +169,7 @@ const Contact1: React.FC<Props> = (props) => {
             </div>
             <div className="grid grid-cols-1 gap-6 [&_h5_br]:hidden">
               <Contact1Item
-                imgUrl="/top/contact1-img-line.webp"
+                imgUrl={`${staticImageBucketEndpoint}/public/top/contact1-img-line.webp`}
                 color="green"
                 titleStrong="「気になる求人情報があれば転職を考えたい」"
                 titleSmall="というあなたに。"
