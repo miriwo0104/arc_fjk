@@ -1,7 +1,12 @@
 import Contact1Button from "./Contact1Button";
 import Contact2Item from "./Contact2Item";
+import { useEnvironment } from "~/context/EnvironmentContext";
 
 const Contact2 = () => {
+
+  // コンテキストから静的画像バケットのエンドポイントを取得
+  const { staticImageBucketEndpoint } = useEnvironment();
+
   return (
     <section className="px-4 py-14 bg-gray-light md:px-7 md:py-[120px]">
       <div className="max-w-[1040px] mx-auto">
@@ -62,7 +67,7 @@ const Contact2 = () => {
             </div>
           </Contact2Item>
           <Contact2Item
-            imgUrl="/top/contact1-img-line.webp"
+            imgUrl={`${staticImageBucketEndpoint}/public/top/contact1-img-line.webp`}
             titleSmall="「気になる求人情報があれば転職を考えたい」という方は、"
             titleSmallIndent={true}
             titleStrong="LINE公式アカウントでお友達登録！"
