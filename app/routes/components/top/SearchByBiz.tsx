@@ -2,6 +2,7 @@ import SearchItem from "./SearchItem";
 import TopHeading from "./TopHeading";
 import SimpleBarWrap from "./SimpleBarWrap";
 import type { ServiceType, Masters } from "~/types";
+import { useEnvironment } from "~/context/EnvironmentContext";
 
 const SearchByBiz = ({ masters }: { masters: Masters }) => {
   const serviceTypes = masters.serviceTypes;
@@ -12,6 +13,9 @@ const SearchByBiz = ({ masters }: { masters: Masters }) => {
     params.append("service_type_ids", serviceTypeIds);
     return params.toString();
   };
+
+  // コンテキストから静的画像バケットのエンドポイントを取得
+  const { staticImageBucketEndpoint } = useEnvironment();
 
   return (
     <section className="my-20 md:my-[104px] md:px-7">
@@ -29,7 +33,7 @@ const SearchByBiz = ({ masters }: { masters: Masters }) => {
               <SearchItem
                 key={serviceType.id}
                 linkUrl={`/list/?${generateQueryParams(serviceType.id)}`}
-                imageUrl={`/top/biz/biz-${serviceType.key}.webp`}
+                imageUrl={`${staticImageBucketEndpoint}/public/top/biz/biz-${serviceType.key}.webp`}
                 text={serviceType.name}
               ></SearchItem>
             ))}
