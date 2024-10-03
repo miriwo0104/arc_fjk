@@ -14,6 +14,8 @@ import NotFound from "./routes/404";
 import InternalServerError from "./routes/500";
 import { json } from "@remix-run/cloudflare";
 import { getCurrentEnvironment } from '~/utils/GetCurrentEnvironment';
+import { EnvironmentProvider } from '~/context/EnvironmentContext';
+import { getStaticImageBucketEndpoint } from '~/utils/GetStaticImageBucketEndpoint';
 
 const isAuthorized = (request: Request, context: { cloudflare: { env: Env } }) => {
   const header = request.headers.get('Authorization');
@@ -58,7 +60,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
   if (currentEnvironment === null) {
     return <>Current environment is null</>
   }
+
   const isProduction = currentEnvironment === 'production';
+  const staticImageBucketEndpoint = getStaticImageBucketEndpoint(isProduction);
 
   return (
     <html lang="ja">
@@ -104,7 +108,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
             {/* End Google Tag Manager (noscript) */}
           </>
         )}
-        {children}
+        <EnvironmentProvider staticImageBucketEndpoint={staticImageBucketEndpoint}>
+          {children}
+        </EnvironmentProvider>
         <ScrollRestoration />
         <Scripts />
         {/* Lステップ サイト全体計測タグ */}
