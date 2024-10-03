@@ -6,6 +6,7 @@ import LabelDeletable from "../LabelDeletable";
 import SearchModal from "../search/SearchModal";
 import { useTransition } from "react-transition-state";
 import type { Masters, Condition } from "~/types";
+import { useEnvironment } from "~/context/EnvironmentContext";
 
 type Props = { masters: Masters };
 
@@ -116,15 +117,18 @@ const TopSearch: React.FC<Props> = (props) => {
     setIsSearching(false);
   };
 
+  // コンテキストから静的画像バケットのエンドポイントを取得
+  const { staticImageBucketEndpoint } = useEnvironment();
+
   return (
     <>
       <section className="relative z-10 -mt-4 mb-16 px-4 drop-shadow-lg md:-mt-14 md:mb-18 md:px-7">
         <div className="relative max-w-[400px] mx-auto px-3 py-8 rounded-2xl bg-primary-light z-10 overflow-hidden md:max-w-[1040px] md:px-6 lg:px-14 md:pt-6 md:pb-9 md:rounded-tr-lg md:rounded-tl-lg">
           <div className="absolute -right-5 -top-5 w-[100px] md:top-[-60px] md:right-[-36px] md:w-[233px]">
-            <img src="/top/search-bg-1.webp" width="233" height="289" alt="" />
+            <img src={`${staticImageBucketEndpoint}/public/top/search-bg-1.webp`} width="233" height="289" alt="" />
           </div>
           <div className="absolute -left-4 -bottom-1 w-[90px] md:bottom-[-70px] md:left-[144px] md:w-[144px]">
-            <img src="/top/search-bg-2.webp" width="144" height="165" alt="" />
+            <img src={`${staticImageBucketEndpoint}/public/top/search-bg-2.webp`} width="144" height="165" alt="" />
           </div>
           <div className="relative">
             <div className="text-center">

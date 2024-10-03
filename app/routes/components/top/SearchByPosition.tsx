@@ -2,6 +2,7 @@ import SearchItem from "./SearchItem";
 import TopHeading from "./TopHeading";
 import SimpleBarWrap from "./SimpleBarWrap";
 import type { OccupationType, Masters } from "~/types";
+import { useEnvironment } from "~/context/EnvironmentContext";
 
 const SearchByPosition = ({ masters }: { masters: Masters }) => {
   const occupationTypes = masters.occupationTypes;
@@ -12,6 +13,9 @@ const SearchByPosition = ({ masters }: { masters: Masters }) => {
     params.append("occupation_type_ids", occupationTypeIds);
     return params.toString();
   };
+
+  // コンテキストから静的画像バケットのエンドポイントを取得
+  const { staticImageBucketEndpoint } = useEnvironment();
 
   return (
     <section className="my-20 md:my-[104px] md:px-7">
@@ -29,7 +33,7 @@ const SearchByPosition = ({ masters }: { masters: Masters }) => {
               <SearchItem
                 key={occupationType.id}
                 linkUrl={`/list?${generateQueryParams(occupationType.id)}`}
-                imageUrl={`/top/position/position-${occupationType.key}.webp`}
+                imageUrl={`${staticImageBucketEndpoint}/public/top/position/position-${occupationType.key}.webp`}
                 text={occupationType.name}
               ></SearchItem>
             ))}

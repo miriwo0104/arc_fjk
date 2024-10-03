@@ -1,4 +1,11 @@
+import { useEnvironment } from "~/context/EnvironmentContext";
+
+
 const AboutUs = () => {
+
+  // コンテキストから静的画像バケットのエンドポイントを取得
+  const { staticImageBucketEndpoint } = useEnvironment();
+
   return (
     <section
       id="sect-about"
@@ -29,7 +36,7 @@ const AboutUs = () => {
         </div>
         <figure className="block mt-6 pt-4 px-4 pb-6 bg-white rounded-lg shadow-[1px_1px_6px_0_rgba(51,51,51,0.10)] text-center md:mt-8 md:pt-10 md:pb-12">
           <span className="inline-block max-w-[708px]">
-            <img src="/top/aboutus-img.webp" width="708" height="254" alt="" />
+            <img src={`${staticImageBucketEndpoint}/public/top/aboutus-img.webp`} width="708" height="254" alt="" />
           </span>
         </figure>
       </div>
