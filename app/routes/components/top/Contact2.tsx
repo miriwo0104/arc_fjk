@@ -34,7 +34,7 @@ const Contact2 = () => {
           <div className="mb-5 text-center md:mb-6">
             <span className="inline-block w-[104px] md:w-[144px]">
               <img
-                src="/top/contact2-triangle.webp"
+                src={`${staticImageBucketEndpoint}/public/top/contact2-triangle.webp`}
                 width="144"
                 height="32"
                 alt=""
@@ -44,7 +44,7 @@ const Contact2 = () => {
         </div>
         <div className="grid grid-cols-1 gap-10">
           <Contact2Item
-            imgUrl="/top/contact1-img-fjob-1.webp"
+            imgUrl={`${staticImageBucketEndpoint}/public/top/contact1-img-fjob-1.webp`}
             titleSmall="ご相談を検討される方は、"
             titleStrong="『エフジョブ』のお問い合わせページへ！"
             titleStrongIndent={true}

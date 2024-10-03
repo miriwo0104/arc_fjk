@@ -4,8 +4,18 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import TopPickUpItem from "./TopPickUpItem";
+import { useEnvironment } from "~/context/EnvironmentContext";
 
 const TopPickUp = () => {
+
+  // コンテキストから静的画像バケットのエンドポイントを取得
+  const { staticImageBucketEndpoint } = useEnvironment();
+
+  // NOTE: className周りでうまく画像取得できない問題があり、環境関係なく本番のR2を見に行くようにしているためコメントアウト
+  // 画像URLを変数に格納（classNameで呼び出すため事前に変数に格納）
+  //const pickupArrowImageLeftURL = `url(${staticImageBucketEndpoint}/public/top/pickup-arrow-left.webp)`;
+  //const pickupArrowImageRightURL = `url(${staticImageBucketEndpoint}/public/top/pickup-arrow-right.webp)`;
+
   return (
     <section className="my-14 md:mt-20 md:mb-[104px]">
       <div className="px-4 md:px-7">
@@ -23,7 +33,7 @@ const TopPickUp = () => {
           </h2>
         </div>
       </div>
-      <div id="pickupSlider">
+      <div id="pickupSlider" className={`[&_.swiper-button-prev:after]:bg-[url(https://public.fjob-kyujin.com/public/top/pickup-arrow-left.webp)] [&_.swiper-button-next:after]:bg-[url(https://public.fjob-kyujin.com/public/top/pickup-arrow-right.webp)]`}>
         <Swiper
           modules={[Navigation, Pagination]}
           navigation

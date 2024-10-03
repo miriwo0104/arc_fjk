@@ -3,10 +3,16 @@ import { Autoplay, EffectFade } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-fade";
 import { Link } from "@remix-run/react";
+import { useEnvironment } from "~/context/EnvironmentContext";
 
 const KeyVisual = () => {
+
+  // コンテキストから静的画像バケットのエンドポイントを取得
+  const { staticImageBucketEndpoint } = useEnvironment();
+
   return (
     <section className="relative flex items-end justify-center h-[440px] mt-[-88px] overflow-hidden md:mt-[-112px] md:px-7">
+      <div>ぱやぱや</div>
       <div id="keyvusyakSlider" className="absolute inset-0">
         <Swiper
           modules={[Autoplay, EffectFade]}
@@ -21,12 +27,12 @@ const KeyVisual = () => {
           <SwiperSlide>
             <figure>
               <img
-                src="/top/keyvisual/keyvisual-1_sp.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-1_sp.webp`}
                 alt=""
                 className="md:hidden"
               />
               <img
-                src="/top/keyvisual/keyvisual-1_pc.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-1_pc.webp`}
                 alt=""
                 className="hidden md:block"
               />
@@ -35,12 +41,12 @@ const KeyVisual = () => {
           <SwiperSlide>
             <figure>
               <img
-                src="/top/keyvisual/keyvisual-2_sp.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-2_sp.webp`}
                 alt=""
                 className="md:hidden"
               />
               <img
-                src="/top/keyvisual/keyvisual-2_pc.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-2_pc.webp`}
                 alt=""
                 className="hidden md:block"
               />
@@ -49,12 +55,12 @@ const KeyVisual = () => {
           <SwiperSlide>
             <figure>
               <img
-                src="/top/keyvisual/keyvisual-3_sp.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-3_sp.webp`}
                 alt=""
                 className="md:hidden"
               />
               <img
-                src="/top/keyvisual/keyvisual-3_pc.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-3_pc.webp`}
                 alt=""
                 className="hidden md:block"
               />
@@ -63,12 +69,12 @@ const KeyVisual = () => {
           <SwiperSlide>
             <figure>
               <img
-                src="/top/keyvisual/keyvisual-4_sp.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-4_sp.webp`}
                 alt=""
                 className="md:hidden"
               />
               <img
-                src="/top/keyvisual/keyvisual-4_pc.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-4_pc.webp`}
                 alt=""
                 className="hidden md:block"
               />
@@ -77,12 +83,12 @@ const KeyVisual = () => {
           <SwiperSlide>
             <figure>
               <img
-                src="/top/keyvisual/keyvisual-5_sp.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-5_sp.webp`}
                 alt=""
                 className="md:hidden"
               />
               <img
-                src="/top/keyvisual/keyvisual-5_pc.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-5_pc.webp`}
                 alt=""
                 className="hidden md:block"
               />
@@ -91,12 +97,12 @@ const KeyVisual = () => {
           <SwiperSlide>
             <figure>
               <img
-                src="/top/keyvisual/keyvisual-6_sp.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-6_sp.webp`}
                 alt=""
                 className="md:hidden"
               />
               <img
-                src="/top/keyvisual/keyvisual-6_pc.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-6_pc.webp`}
                 alt=""
                 className="hidden md:block"
               />
@@ -105,12 +111,12 @@ const KeyVisual = () => {
           <SwiperSlide>
             <figure>
               <img
-                src="/top/keyvisual/keyvisual-7_sp.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-7_sp.webp`}
                 alt=""
                 className="md:hidden"
               />
               <img
-                src="/top/keyvisual/keyvisual-7_pc.webp"
+                src={`${staticImageBucketEndpoint}/public/top/keyvisual/keyvisual-7_pc.webp`}
                 alt=""
                 className="hidden md:block"
               />
