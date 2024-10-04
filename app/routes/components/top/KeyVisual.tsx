@@ -12,7 +12,6 @@ const KeyVisual = () => {
 
   return (
     <section className="relative flex items-end justify-center h-[440px] mt-[-88px] overflow-hidden md:mt-[-112px] md:px-7">
-      <div>ぱやぱや</div>
       <div id="keyvusyakSlider" className="absolute inset-0">
         <Swiper
           modules={[Autoplay, EffectFade]}
