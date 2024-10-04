@@ -1,4 +1,10 @@
+import { useEnvironment } from "~/context/EnvironmentContext";
+
 const Footer = () => {
+
+  // コンテキストから静的画像バケットのエンドポイントを取得
+  const { staticImageBucketEndpoint } = useEnvironment();
+
   return (
     <>
       <footer className="pt-20 px-6 pb-6 bg-white md:px-[clamp(28px,5vw,80px)] md:pb-10">
@@ -6,7 +12,7 @@ const Footer = () => {
           <div className="md:flex md:items-end md:justify-between">
             <a href="/" className="block w-[280px] mb-16 sp:mx-auto md:mb-0">
               <img
-                src="/logo-orange.webp"
+                src={`${staticImageBucketEndpoint}/public/logo-orange.webp`}
                 width="360"
                 height="65"
                 alt="エフジョブ求人"
@@ -19,7 +25,7 @@ const Footer = () => {
                 rel="noreferrer"
               >
                 <img
-                  src="/logo-instagram.webp"
+                  src={`${staticImageBucketEndpoint}/public/logo-instagram.webp`}
                   width="32"
                   height="32"
                   alt="Instagram"
@@ -30,7 +36,7 @@ const Footer = () => {
                 target="_blank"
                 rel="noreferrer"
               >
-                <img src="/logo-line.webp" width="32" height="32" alt="LINE" />
+                <img src={`${staticImageBucketEndpoint}/public/logo-line.webp`} width="32" height="32" alt="LINE" />
               </a>
               <a
                 href="https://www.tiktok.com/@fjob_agent?_t=8n6ItL5AuT1&_r=1"
@@ -38,7 +44,7 @@ const Footer = () => {
                 rel="noreferrer"
               >
                 <img
-                  src="/logo-tiktok.webp"
+                  src={`${staticImageBucketEndpoint}/public/logo-tiktok.webp`}
                   width="69"
                   height="32"
                   alt="TikTok"
@@ -58,6 +64,7 @@ const Footer = () => {
               >
                 エフジョブ（別サイト）
                 <svg className="inline-block w-4 h-4 -mt-1.5 ml-1 fill-default">
+                  {/* インラインSVGはネットワークからの取得を行うとセキュリティに引っかかって表示されないので暫定的にローカルを見る */}
                   <use xlinkHref="/symbol-defs.svg#icon-exlink2"></use>
                 </svg>
               </a>
@@ -70,6 +77,7 @@ const Footer = () => {
               >
                 求人掲載・採用をお考えの方はこちら
                 <svg className="inline-block w-4 h-4 -mt-1.5 ml-1 fill-default">
+                  {/* インラインSVGはネットワークからの取得を行うとセキュリティに引っかかって表示されないので暫定的にローカルを見る */}
                   <use xlinkHref="/symbol-defs.svg#icon-exlink2"></use>
                 </svg>
               </a>
@@ -86,7 +94,7 @@ const Footer = () => {
                 className="block w-[211px]"
               >
                 <img
-                  src="/logo-map.webp"
+                  src={`${staticImageBucketEndpoint}/public/logo-map.webp`}
                   width="211"
                   height="40"
                   alt="株式会社M&A Properties"

@@ -2,6 +2,7 @@ import React from "react";
 import { useInView } from "react-intersection-observer";
 import { HideSticky } from "./HideSticky";
 import { useTransition } from "react-transition-state";
+import { useEnvironment } from "~/context/EnvironmentContext";
 
 type Props = {
   page?: string;
@@ -18,6 +19,9 @@ const Header: React.FC<Props> = (props) => {
     preEnter: true,
     initialEntered: false,
   });
+
+  // コンテキストから静的画像バケットのエンドポイントを取得
+  const { staticImageBucketEndpoint } = useEnvironment();
 
   return (
     <>
@@ -42,14 +46,14 @@ const Header: React.FC<Props> = (props) => {
               <a href="/" className="block">
                 <span className="block w-[158px] md:w-[220px]">
                   <img
-                    src="/logo-orange.webp"
+                    src={`${staticImageBucketEndpoint}/public/logo-orange.webp`}
                     width="360"
                     height="65"
                     alt="エフジョブ求人"
                     className="group-[.top]:hidden group-[.scrolled]:!block"
                   />
                   <img
-                    src="/logo-white.webp"
+                    src={`${staticImageBucketEndpoint}/public/logo-white.webp`}
                     width="360"
                     height="65"
                     alt="エフジョブ求人"

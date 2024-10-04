@@ -149,18 +149,24 @@ export function ErrorBoundary() {
 }
 
 export const links: LinksFunction = () => [
-  { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+  // NOTE: 関数外で現環境を特定する方法がぱっとわからなかったので、ハードコーディング使用
+  // NOTE: 環境関係なく本番のR2を見に行くようにしている
+  { rel: "apple-touch-icon", href: "https://public.fjob-kyujin.com/public/apple-touch-icon.png" },
   {
     rel: "icon",
     type: "image/png",
     sizes: "192x192",
-    href: "/android-chrome-192x192.png",
+    // NOTE: 関数外で現環境を特定する方法がぱっとわからなかったので、ハードコーディング使用
+    // NOTE: 環境関係なく本番のR2を見に行くようにしている
+    href: "https://public.fjob-kyujin.com/public/android-chrome-192x192.png",
   },
   {
     rel: "icon",
     type: "image/png",
     sizes: "512x512",
-    href: "/android-chrome-512x512.png",
+    // NOTE: 関数外で現環境を特定する方法がぱっとわからなかったので、ハードコーディング使用
+    // NOTE: 環境関係なく本番のR2を見に行くようにしている
+    href: "https://public.fjob-kyujin.com/public/android-chrome-512x512.png",
   },
   { rel: "stylesheet", href: stylesheet },
 ];
