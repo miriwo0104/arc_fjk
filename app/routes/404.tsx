@@ -28,7 +28,9 @@ export const meta: MetaFunction = () => {
     },
     {
       property: "og:image",
-      content: "/ogimage.png",
+      // NOTE: 関数外で現環境を特定する方法がぱっとわからなかったので、ハードコーディング使用
+      // NOTE: 環境関係なく本番のR2を見に行くようにしている
+      content: "https://public.fjob-kyujin.com/public/ogimage.png",
     },
     {
       property: "og:url",
