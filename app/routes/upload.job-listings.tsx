@@ -8,7 +8,10 @@ import "../styles/loader.css";
 
 type ActionData = {
   success?: boolean;
-  data?: [];
+  data?: {
+    parsedData: JobData[];
+    skipped: JobData[];
+  };
   error?: string;
 };
 
@@ -447,7 +450,9 @@ function removeSurroundingQuotes(str: string): string {
   }
   return str;
 }
+
 let skipped : Array<string> = [];
+
 export function parseCSV(
   rows: string[],
   headers: string[],
@@ -518,10 +523,10 @@ export function parseCSV(
                 obj[columnName] = numberValue;
               }
             } catch (e) {
-
+              console.error(`Error processing value at index ${i}:`, e);
             }
             break;
-          case 'salary_display_type' :
+          case 'salary_display_type' : {
             const salaryDisplayYypeMap: Record<string, number> = {
               "範囲表示": 1,
               "最低額表示": 2,
@@ -530,7 +535,8 @@ export function parseCSV(
               obj[columnName] = salaryDisplayYypeMap[values[i]];
             }
             break;
-          case 'recruitment_status':
+          }
+          case 'recruitment_status': {
             const recruitmentStatusMap: Record<string, number> = {
               "募集中": 1,
               "緊急募集": 2,
@@ -539,13 +545,14 @@ export function parseCSV(
               obj[columnName] = recruitmentStatusMap[values[i]]
             }
             break;
+          }
           case 'posted_from':
           case 'posted_until':
           case 'last_update_datetime':
             try {
               obj[columnName] = convertToISO8601(values[i].trim());
-            } catch (error) {
-
+            } catch (e) {
+              console.error(`Error processing value at index ${i}:`, e);
             }
             break;
           case 'access_level': {
@@ -564,7 +571,7 @@ export function parseCSV(
                 obj[columnName] = accessLevel;
               }
             } catch (error) {
-
+              console.error(`Error processing value at index ${i}:`, error);
             }
             break;
           }
@@ -577,8 +584,8 @@ export function parseCSV(
                 .filter((id: number | undefined) => id !== undefined) as number[]; // idの型を明示
 
               obj[columnName] = Array.from(new Set(serviceTypeIds));
-            } catch (error) {
-              // エラー処理
+            } catch (e) {
+              console.error(`Error processing value at index ${i}:`, e);
             }
             break;
           case 'occupation_types': {
@@ -590,8 +597,8 @@ export function parseCSV(
                   connect: {id: occupationTypeId},
                 };
               }
-            } catch (error) {
-
+            } catch (e) {
+              console.error(`Error processing value at index ${i}:`, e);
             }
             break;
           }
@@ -603,8 +610,8 @@ export function parseCSV(
                   connect: {id: prefectureId},
                 };
               }
-            } catch (error) {
-
+            } catch (e) {
+              console.error(`Error processing value at index ${i}:`, e);
             }
             break;
           }
@@ -618,7 +625,7 @@ export function parseCSV(
                 };
               }
             } catch (e) {
-
+              console.error(`Error processing value at index ${i}:`, e);
             }
             if (values[i]) {
               obj[columnName] = removeSurroundingQuotes(values[i].trim()).trim();
