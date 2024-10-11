@@ -6,7 +6,6 @@ import {useState} from "react";
 import DotFlashing from './components/DotFlashing';
 import "../styles/loader.css";
 
-
 type ActionData = {
   success?: boolean;
   data?: [];
@@ -273,12 +272,6 @@ interface JobData {
   prefectures?: {
     connect: { id: number };
   };
-}
-
-// JobServiceTypeインターフェースを定義（他の場所で定義されている場合は不要）
-interface JobServiceType {
-  job_id: string; // または job_key
-  service_type_id: number;
 }
 
 export async function createJobs(context: Env, parsedData: JobData[]): Promise<void> {
