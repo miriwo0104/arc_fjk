@@ -461,7 +461,6 @@ export function parseCSV(
 ) {
   const prefectureIndex = headers.indexOf("勤務地住所(都道府県)");
   const jobIdIndex = headers.indexOf("求人ID");
-  const holidayScheduleIndex = headers.indexOf("休日休暇");
   const registerToFjob = headers.indexOf("エフジョブ求人に登録");
   return rows.slice(1).filter(row => {
     const registerToFjobValue = convertStringBooleanToNumber(row[registerToFjob]);
