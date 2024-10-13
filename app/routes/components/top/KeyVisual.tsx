@@ -20,8 +20,6 @@ const KeyVisual = () => {
           autoplay={{ delay: 5500 }}
           loop={true}
           spaceBetween={0}
-          // onSlideChange={() => console.log("slide change")}
-          // onSwiper={(swiper) => console.log(swiper)}
         >
           <SwiperSlide>
             <figure>
