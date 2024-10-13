@@ -76,7 +76,7 @@ const TopPickUp = () => {
               location="大阪府門真市"
               holiday="有給休暇（入社半年経過後10日～）、社員も土日休・連休取得が可能です、出産育児休暇、資格取得支援、慶弔休暇"
             >
-              <li>店長</li>
+              <li>店長・店長候補</li>
               <li>イタリアンバル</li>
             </TopPickUpItem>
           </SwiperSlide>
