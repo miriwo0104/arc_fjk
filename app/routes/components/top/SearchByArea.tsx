@@ -39,9 +39,12 @@ const SearchByArea = ({ masters }: { masters: Masters }) => {
   );
 
   // クエリパラメーターを生成
-  const generateQueryParams = (searchAreaIds: string) => {
+  const generateQueryParams = (searchAreaId: string) => {
     const params = new URLSearchParams();
-    params.append("search_area_ids", searchAreaIds);
+    // NOTE: 本コンポーネントでは単一のidを渡す
+    // NOTE: クエリパラメータの受取は複数のidの受取に対応しているためキー名が複数形
+    // NOTE: 下記のキー名と変数名にズレが有るように思えるが問題ない
+    params.append("search_area_ids", searchAreaId);
     return params.toString();
   };
 

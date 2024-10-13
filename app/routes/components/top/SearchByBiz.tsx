@@ -8,9 +8,12 @@ const SearchByBiz = ({ masters }: { masters: Masters }) => {
   const serviceTypes = masters.serviceTypes;
 
   // クエリパラメーターを生成
-  const generateQueryParams = (serviceTypeIds: string) => {
+  const generateQueryParams = (serviceTypeId: string) => {
     const params = new URLSearchParams();
-    params.append("service_type_ids", serviceTypeIds);
+    // NOTE: 本コンポーネントでは単一のidを渡す
+    // NOTE: クエリパラメータの受取は複数のidの受取に対応しているためキー名が複数形
+    // NOTE: 下記のキー名と変数名にズレが有るように思えるが問題ない
+    params.append("service_type_ids", serviceTypeId);
     return params.toString();
   };
 

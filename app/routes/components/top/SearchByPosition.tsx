@@ -8,9 +8,12 @@ const SearchByPosition = ({ masters }: { masters: Masters }) => {
   const occupationTypes = masters.occupationTypes;
 
   // クエリパラメーターを生成
-  const generateQueryParams = (occupationTypeIds: string) => {
+  const generateQueryParams = (occupationTypeId: string) => {
     const params = new URLSearchParams();
-    params.append("occupation_type_ids", occupationTypeIds);
+    // NOTE: 本コンポーネントでは単一のidを渡す
+    // NOTE: クエリパラメータの受取は複数のidの受取に対応しているためキー名が複数形
+    // NOTE: 下記のキー名と変数名にズレが有るように思えるが問題ない
+    params.append("occupation_type_ids", occupationTypeId);
     return params.toString();
   };
 
