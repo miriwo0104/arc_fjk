@@ -10,6 +10,10 @@ interface Env {
 	ENVIRONMENT: string
 }
 
+
+// NOTE: このファイルはwrangler.tomlの内容を使ってコマンドで自動生成される
+// NOTE: 直接人が修正しないこと
+// TODO: 下記の記載は別の場所に記載する予定
 interface D1Database {
 	[tableName: string]: {
 		deleteMany: <T>(filter?: Partial<T>) => Promise<T[]>;
