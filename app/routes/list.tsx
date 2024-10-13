@@ -14,7 +14,7 @@ import Contact2 from "./components/top/Contact2";
 import ZeroFound from "./components/list/ZeroFound";
 import SpSearchButton from "./components/list/SpSearchButton";
 import { useLoaderData } from "@remix-run/react";
-import type { MastersAndJobs, Condition } from "~/types";
+import type { MastersAndJobs, Condition} from "~/types";
 import { getCurrentEnvironment } from '~/utils/GetCurrentEnvironment';
 
 // TODO: 冗長性排除
@@ -265,7 +265,6 @@ export default function Result() {
   const currentPage = mastersAndJobs.currentPage;
 
   const pageSize = mastersAndJobs.pageSize;
-  // TODO: マジックナンバー排除
   const totalPages = Math.ceil(jobsCount / pageSize);
 
   // 何件〜何件の部分の表示データ作成
@@ -382,8 +381,8 @@ export default function Result() {
                         : `https://preview.public.fjob-kyujin.com/detail/${pagingJob.job_key}.html`}
                     >
                       <li>{pagingJob.occupation_types.name}</li>
-                      {pagingJob.job_service_types.map(serviceType => (
-                        <li key={serviceType.id}>{serviceType.service_types.name}</li>
+                      {pagingJob.job_service_types.map(jobServiceType => (
+                        <li key={jobServiceType.service_types.id}>{jobServiceType.service_types.name}</li>
                       ))}
                     </ResultItem>))
                   : <ZeroFound

@@ -1,3 +1,6 @@
+// NOTE: 本当はid系はnumberにしたい。だけどパスパラメーターで使っているところでstringである必要がある。
+// NOTE: そのためあえて id: string;を統一して選択
+
 export interface SearchAreaCategory {
   id: string;
   key: string;
@@ -71,6 +74,13 @@ export interface Prefecture {
   name: string;
 }
 
+export interface JobServiceType {
+  id: string;
+  job_id: string;
+  service_type_id: string;
+  service_types: ServiceType;
+}
+
 export interface Job {
   id: string;
   job_id: string;
@@ -81,18 +91,14 @@ export interface Job {
   salary_min: number;
   salary_max: number;
   salary_display_type: number;
+  location_city: string;
+  holiday_schedule: string;
   prefectures: Prefecture;
-  occupation_type: OccupationType;
-  job_service_types: ServiceType[];
+  occupation_types: OccupationType;
+  job_service_types: JobServiceType[];
 }
 
-export interface MastersAndJobs {
-  searchAreaCategories: SearchAreaCategories;
-  searchAreas: SearchArea[];
-  serviceTypeCategories: ServiceTypeCategory[];
-  serviceTypes: ServiceType[];
-  occupationTypeCategories: OccupationTypeCategory[];
-  occupationTypes: OccupationType[];
+export interface MastersAndJobs extends Masters {
   pagingJobs: Job[];
   jobsCount: number;
   parameterOccupationTypeIds: string[];
