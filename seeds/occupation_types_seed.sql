@@ -1,11 +1,11 @@
 -- InsertTable
 INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("ホール", "hall", 1, 1);
-INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("店長", "store-manager", 2, 1);
+INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("店長・店長候補", "store-manager", 2, 1);
 INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("販売スタッフ", "sales-staff", 3, 1);
 INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("個人オーナー", "individual-owner", 4, 1);
 INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("委託オーナー", "contract-owner", 5, 1);
 INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("キッチン", "kitchen", 1, 2);
-INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("料理長", "head-chef", 2, 2);
+INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("料理長・料理長候補", "head-chef", 2, 2);
 INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("ソムリエ", "sommelier", 1, 3);
 INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("バーテンダー", "bartender", 2, 3);
 INSERT INTO "occupation_types" ("name", "key", "display_order", "occupation_type_category_id") VALUES ("バリスタ", "barista", 3, 3);
