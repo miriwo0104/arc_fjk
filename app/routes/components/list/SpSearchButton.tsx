@@ -13,7 +13,6 @@ type Props = {
   handleAddCondition: (type: keyof Condition, value: string | string[]) => void;
   handleSubCondition: (type: keyof Condition, value: string | string[]) => void;
   handleResetConditions: () => void;
-  handleVisibleToFalse: () => void;
   selectedConditions: Condition;
   setSelectedConditions: Dispatch<React.SetStateAction<Condition>>;
   initialState: Condition;
