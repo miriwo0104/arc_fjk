@@ -155,7 +155,7 @@ const TopPickUp = () => {
               location="東京都町田市"
               holiday="月6〜10日休　※月目安8日休み、元旦定休、有給休暇（年間5日間）、産休・育休（実績有り）"
             >
-              <li>料理長</li>
+              <li>料理長・料理長候補</li>
               <li>フランス料理</li>
               <li>イタリア料理</li>
               <li>ピザ/パスタ</li>
@@ -171,7 +171,7 @@ const TopPickUp = () => {
               location="東京都中央区"
               holiday="月8日休み～月9日休み（週休2日制）、夏季休暇、年末年始、慶弔休暇、有給休暇"
             >
-              <li>料理長</li>
+              <li>料理長・料理長候補</li>
               <li>焼肉/ホルモン焼き</li>
             </TopPickUpItem>
           </SwiperSlide>
