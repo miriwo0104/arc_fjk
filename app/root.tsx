@@ -7,6 +7,7 @@ import {
   ScrollRestoration,
   useRouteError,
   useLoaderData,
+  useLocation,
 } from "@remix-run/react";
 import stylesheet from "~/tailwind.css?url";
 import type { LoaderFunctionArgs, LinksFunction } from "@remix-run/cloudflare";
@@ -16,6 +17,7 @@ import { json } from "@remix-run/cloudflare";
 import { getCurrentEnvironment } from '~/utils/GetCurrentEnvironment';
 import { EnvironmentProvider } from '~/context/EnvironmentContext';
 import { getStaticImageBucketEndpoint } from '~/utils/GetStaticImageBucketEndpoint';
+import { useEffect } from "react";
 
 const isAuthorized = (request: Request, context: { cloudflare: { env: Env } }) => {
   const header = request.headers.get('Authorization');
@@ -49,19 +51,30 @@ export const loader = async ({ request, context }: LoaderFunctionArgs) => {
 };
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
   const loaderData = useLoaderData<typeof loader>() ?? null;
   const authorized = loaderData?.authorized ?? null; // デフォルト値を false に設定
+  const currentEnvironment = loaderData?.currentEnvironment ?? null;
+  const isProduction = currentEnvironment === 'production';
+
+  useEffect(() => {
+    if (isProduction) {
+      eval(`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-M6SCDWV2');`)
+    }
+  }, [isProduction, location]);
 
   if (authorized !== null && !authorized) {
     return <>Authorization Required</>;
   }
 
-  const currentEnvironment = loaderData?.currentEnvironment ?? null;
   if (currentEnvironment === null) {
     return <>Current environment is null</>
   }
 
-  const isProduction = currentEnvironment === 'production';
   const staticImageBucketEndpoint = getStaticImageBucketEndpoint(isProduction);
 
   return (
@@ -76,21 +89,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
-        {isProduction && (
-          <>
-            {/* Google Tag Manager */}
-            <script dangerouslySetInnerHTML={{
-              __html: `
-                (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-                })(window,document,'script','dataLayer','GTM-M6SCDWV2');
-              `
-            }} />
-            {/* End Google Tag Manager */}
-          </>
-        )}
       </head>
       <body>
         {isProduction && (
