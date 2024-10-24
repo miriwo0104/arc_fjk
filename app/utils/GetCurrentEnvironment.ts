@@ -1,12 +1,12 @@
-import { Environment } from '~/types';
+import { Environments, Environment } from '~/types';
 
 export function getCurrentEnvironment(currentDomain: string): Environment {
   switch (currentDomain) {
     case 'fjob-kyujin.com':
-      return 'production';
+      return Environments.PRODUCTION;
     case 'localhost':
-      return 'local';
+      return Environments.LOCAL;
     default:
-      return 'preview';
+      return Environments.PREVIEW;
   }
 }

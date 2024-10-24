@@ -1,5 +1,6 @@
 // NOTE: 本当はid系はnumberにしたい。だけどパスパラメーターで使っているところでstringである必要がある。
 // NOTE: そのためあえて id: string;を統一して選択
+type ValueOf<T> = T[keyof T];
 
 export interface SearchAreaCategory {
   id: string;
@@ -109,4 +110,9 @@ export interface MastersAndJobs extends Masters {
   pageSize: number;
 }
 
-export type Environment = 'production' | 'preview' | 'local';
+export const Environments = {
+  PRODUCTION: "production",
+  PREVIEW: "preview",
+  LOCAL: "local",
+} as const;
+export type Environment = ValueOf<typeof Environments>;

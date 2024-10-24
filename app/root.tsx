@@ -18,6 +18,7 @@ import { getCurrentEnvironment } from '~/utils/GetCurrentEnvironment';
 import { EnvironmentProvider } from '~/context/EnvironmentContext';
 import { getStaticImageBucketEndpoint } from '~/utils/GetStaticImageBucketEndpoint';
 import { useEffect } from "react";
+import { Environments } from '~/types';
 
 const isAuthorized = (request: Request, context: { cloudflare: { env: Env } }) => {
   const header = request.headers.get('Authorization');
@@ -54,7 +55,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const loaderData = useLoaderData<typeof loader>() ?? null;
   const authorized = loaderData?.authorized ?? null; // デフォルト値を false に設定
-  const isProduction = loaderData?.currentEnvironment === 'production';
+  const isProduction = loaderData?.currentEnvironment === Environments.PRODUCTION;
 
   useEffect(() => {
     if (isProduction) {
