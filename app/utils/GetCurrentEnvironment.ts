@@ -1,17 +1,12 @@
-export function getCurrentEnvironment(currentDomain: string) {
-  let currentEnvironment = '';
+import { EnvironmentEnum } from '~/enums/EnvironmentEnum';
 
+export function getCurrentEnvironment(currentDomain: string): EnvironmentEnum {
   switch (currentDomain) {
     case 'fjob-kyujin.com':
-      currentEnvironment = 'production';
-      break;
+      return EnvironmentEnum.PRODUCTION;
     case 'localhost':
-      currentEnvironment = 'local';
-      break;
+      return EnvironmentEnum.LOCAL;
     default:
-      currentEnvironment = 'preview';
-      break;
+      return EnvironmentEnum.PREVIEW;
   }
-
-  return currentEnvironment;
 }
