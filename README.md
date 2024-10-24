@@ -46,7 +46,13 @@
 1. 下記を実行してマイグレーションを実行する
 
     ```shellscript
-    npm run local-migrate-reset-seed
+    npm run local-migrate
+    ```
+
+1. 下記を実行してシーディングを実行する
+
+    ```shellscript
+    npm run local-seed
     ```
 
 1. 下記を実行してローカルサーバーを起動し、ターミナルに表示されたURLにアクセス
