@@ -1,12 +1,12 @@
-import { EnvironmentEnum } from '~/enums/EnvironmentEnum';
+import { Environment } from '~/types';
 
-export function getCurrentEnvironment(currentDomain: string): EnvironmentEnum {
+export function getCurrentEnvironment(currentDomain: string): Environment {
   switch (currentDomain) {
     case 'fjob-kyujin.com':
-      return EnvironmentEnum.PRODUCTION;
+      return 'production';
     case 'localhost':
-      return EnvironmentEnum.LOCAL;
+      return 'local';
     default:
-      return EnvironmentEnum.PREVIEW;
+      return 'preview';
   }
 }

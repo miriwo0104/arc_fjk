@@ -108,3 +108,5 @@ export interface MastersAndJobs extends Masters {
   currentEnvironment: string;
   pageSize: number;
 }
+
+export type Environment = 'production' | 'preview' | 'local';
