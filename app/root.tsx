@@ -54,8 +54,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const loaderData = useLoaderData<typeof loader>() ?? null;
   const authorized = loaderData?.authorized ?? null; // デフォルト値を false に設定
-  const currentEnvironment = loaderData?.currentEnvironment ?? null;
-  const isProduction = currentEnvironment === 'production';
+  const isProduction = loaderData?.currentEnvironment === 'production';
 
   useEffect(() => {
     if (isProduction) {
@@ -71,7 +70,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
     return <>Authorization Required</>;
   }
 
-  if (currentEnvironment === null) {
+  // loaderDataがnull or undefinedの場合undefinedが返るのであえて==で判定
+  if (loaderData?.currentEnvironment == null) {
     return <>Current environment is null</>
   }
 
