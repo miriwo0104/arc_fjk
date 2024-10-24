@@ -61,6 +61,10 @@
     npm run dev
     ```
 
+1. Basic認証は下記の情報を使用
+    - username: `fjob`
+    - password: `arcana`
+
 ## DB系
 
 ### マイグレーション（ローカル）
