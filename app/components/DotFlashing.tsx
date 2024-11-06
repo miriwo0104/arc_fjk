@@ -1,4 +1,4 @@
-import '../../styles/dotflashing.css'; // CSSファイルをインポート
+import '../styles/dotflashing.css'; // CSSファイルをインポート
 
 const DotFlashing = () => {
   return (
