@@ -1,18 +1,11 @@
-import React from "react";
-import type { Condition } from "~/types";
+import React from 'react';
+import { useSearch } from '~/context/SearchContext';
+import type { Condition } from '~/types';
 
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
-  selectedConditions: Condition;
 }
-
-// TODO: 冗長性排除
-const initialState: Condition = {
-  occupation_type_ids: [],
-  search_area_ids: [],
-  service_type_ids: [],
-};
 
 // クエリパラメーターを生成
 const generateQueryParams = (conditions: Condition) => {
@@ -20,16 +13,18 @@ const generateQueryParams = (conditions: Condition) => {
   Object.keys(conditions).forEach((key) => {
     const value = conditions[key as keyof Condition];
     if (value.length > 0) {
-      params.append(key, value.join(","));
+      params.append(key, value.join(','));
     }
   });
   return params.toString();
 };
 
-const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages ,selectedConditions}) => {
+const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages }) => {
+  const { conditions: selectedConditions, initialState } = useSearch();
+
   const conditionQueryParams =
     JSON.stringify(selectedConditions) === JSON.stringify(initialState)
-      ? ""
+      ? ''
       : `&${generateQueryParams(selectedConditions)}`;
   const createPageLinks = () => {
     const pages = [];
@@ -44,7 +39,10 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages ,select
                 {i}
               </span>
             ) : (
-              <a className="page-numbers" href={`/list?page=${i}${conditionQueryParams}`}>
+              <a
+                className="page-numbers"
+                href={`/list?page=${i}${conditionQueryParams}`}
+              >
                 {i}
               </a>
             )}
@@ -60,7 +58,10 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages ,select
                 {i}
               </span>
             ) : (
-              <a className="page-numbers" href={`/list?page=${i}${conditionQueryParams}`}>
+              <a
+                className="page-numbers"
+                href={`/list?page=${i}${conditionQueryParams}`}
+              >
                 {i}
               </a>
             )}
@@ -75,7 +76,10 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages ,select
               {totalPages}
             </span>
           ) : (
-            <a className="page-numbers" href={`/list?page=${totalPages}${conditionQueryParams}`}>
+            <a
+              className="page-numbers"
+              href={`/list?page=${totalPages}${conditionQueryParams}`}
+            >
               {totalPages}
             </a>
           )}

@@ -1,34 +1,27 @@
-import React from "react";
-import { type Dispatch } from "react";
-import MediumButton from "../MediumButton";
-import DirectSearchModal from "../search/DirectSearchModal";
-import { useTransition } from "react-transition-state";
-import type {
-  Masters,
-  Condition,
-} from "~/types";
+import React from 'react';
+import { type Dispatch } from 'react';
+import MediumButton from '../MediumButton';
+import DirectSearchModal from '../search/DirectSearchModal';
+import { useTransition } from 'react-transition-state';
+import type { Masters, Condition } from '~/types';
+import { useSearch } from '~/context/SearchContext';
 
 type Props = {
   masters: Masters;
-  handleAddCondition: (type: keyof Condition, value: string | string[]) => void;
-  handleSubCondition: (type: keyof Condition, value: string | string[]) => void;
-  handleResetConditions: () => void;
-  selectedConditions: Condition;
-  setSelectedConditions: Dispatch<React.SetStateAction<Condition>>;
-  initialState: Condition;
 };
 
-const ZeroFound: React.FC<Props> = (props) => {
+const ZeroFound: React.FC<Props> = ({ masters }) => {
   const [visible, setVisible] = React.useState(false);
   const [number, setNumber] = React.useState(0);
 
-  const handleAddCondition = props.handleAddCondition;
-  const handleSubCondition = props.handleSubCondition;
-  const handleResetConditions = props.handleResetConditions;
-  const selectedConditions = props.selectedConditions;
-  const setSelectedConditions = props.setSelectedConditions;
-  const masters = props.masters;
-  const initialState = props.initialState;
+  const {
+    conditions: selectedConditions,
+    addCondition: handleAddCondition,
+    removeCondition: handleSubCondition,
+    resetConditions: handleResetConditions,
+    setConditions: setSelectedConditions,
+    initialState,
+  } = useSearch();
 
   // モーダル開閉アニメーション用
   const [{ status }, transitionToggle] = useTransition({
@@ -89,7 +82,7 @@ const ZeroFound: React.FC<Props> = (props) => {
             selectedConditions={selectedConditions}
             setSelectedConditions={setSelectedConditions}
             initialState={initialState}
-          ></DirectSearchModal>
+          />
         )}
       </div>
     </>

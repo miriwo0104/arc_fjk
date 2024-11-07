@@ -1,11 +1,11 @@
 import type { MetaFunction, LoaderFunctionArgs } from '@remix-run/cloudflare';
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useScrollToAnchor } from '../components/useScrollToAnchor';
 import { useInView } from 'react-intersection-observer';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import TopicPath from '../components/TopicPath';
-import Sidebar from '../components/list/Sidebar';
+import Sidebar from '../components/list/sidebar/Sidebar';
 import SelectedArea from '../components/list/SelectedArea';
 import ResultItem from '../components/list/ResultItem';
 import Pagination from '../components/list/Pagination';
@@ -14,15 +14,9 @@ import Contact2 from '../components/top/Contact2';
 import ZeroFound from '../components/list/ZeroFound';
 import SpSearchButton from '../components/list/SpSearchButton';
 import { useLoaderData } from '@remix-run/react';
-import type { MastersAndJobs, Condition } from '~/types';
+import type { MastersAndJobs } from '~/types';
 import { getCurrentEnvironment } from '~/utils/GetCurrentEnvironment';
-
-// TODO: 冗長性排除
-const initialState: Condition = {
-  occupation_type_ids: [],
-  search_area_ids: [],
-  service_type_ids: [],
-};
+import { SearchProvider } from '~/context/SearchContext';
 
 export const meta: MetaFunction = () => {
   return [
@@ -247,7 +241,8 @@ export default function Result() {
   });
 
   const mastersAndJobs = useLoaderData<MastersAndJobs>();
-  const currentEnvironment = mastersAndJobs.currentEnvironment; //TODO: いずれroot.tsxだけで取得してくる
+  const currentEnvironment = mastersAndJobs.currentEnvironment;
+
   const masters = {
     searchAreaCategories: mastersAndJobs.searchAreaCategories,
     searchAreas: mastersAndJobs.searchAreas,
@@ -256,221 +251,133 @@ export default function Result() {
     occupationTypeCategories: mastersAndJobs.occupationTypeCategories,
     occupationTypes: mastersAndJobs.occupationTypes,
   };
-  const parameterOccupationTypeIds = mastersAndJobs.parameterOccupationTypeIds;
-  const parameterSearchAreaIds = mastersAndJobs.parameterSearchAreaIds;
-  const parameterServiceTypeIds = mastersAndJobs.parameterServiceTypeIds;
-  const listLoadConditions = {
-    occupation_type_ids: parameterOccupationTypeIds,
-    search_area_ids: parameterSearchAreaIds,
-    service_type_ids: parameterServiceTypeIds,
+
+  const initialConditions = {
+    occupation_type_ids: mastersAndJobs.parameterOccupationTypeIds,
+    search_area_ids: mastersAndJobs.parameterSearchAreaIds,
+    service_type_ids: mastersAndJobs.parameterServiceTypeIds,
   };
-  const [selectedConditions, setSelectedConditions] = useState({
-    occupation_type_ids: parameterOccupationTypeIds,
-    search_area_ids: parameterSearchAreaIds,
-    service_type_ids: parameterServiceTypeIds,
-  });
+
   const pagingJobs = mastersAndJobs.pagingJobs;
-
   const pagingJobsCount = pagingJobs.length;
-
   const jobsCount = mastersAndJobs.jobsCount;
   const jobsCountText = jobsCount.toLocaleString();
-
   const currentPage = mastersAndJobs.currentPage;
-
   const pageSize = mastersAndJobs.pageSize;
   const totalPages = Math.ceil(jobsCount / pageSize);
 
-  // 何件〜何件の部分の表示データ作成
+  // Calculate pagination display numbers
   const startItem = (currentPage - 1) * pageSize + 1;
   const endItem = Math.min(currentPage * pageSize, jobsCount);
 
-  // 検索条件の追加
-  const handleAddCondition = (
-    type: keyof Condition,
-    value: string | string[]
-  ) => {
-    setSelectedConditions((prevConditions) => {
-      const newValue = Array.isArray(value) ? value : [value];
-      const updateValue = newValue.filter(
-        (id) => !prevConditions[type].includes(id)
-      );
-      return {
-        ...prevConditions,
-        [type]: [...prevConditions[type], ...updateValue],
-      };
-    });
-  };
-
-  // 検索条件の削除
-  const handleSubCondition = (
-    type: keyof Condition,
-    value: string | string[]
-  ) => {
-    setSelectedConditions((prevConditions) => {
-      const newValues = Array.isArray(value) ? value : [value];
-      return {
-        ...prevConditions,
-        [type]: prevConditions[type].filter((id) => !newValues.includes(id)),
-      };
-    });
-  };
-
-  // 検索条件のリセット
-  const handleResetConditions = () => {
-    setSelectedConditions(initialState);
-  };
-
   return (
-    <div>
-      <Header></Header>
-      <TopicPath>
-        <li>
-          <a href="/">TOP</a>
-        </li>
-        <li>求人一覧</li>
-      </TopicPath>
-      <main ref={ref}>
-        <div className="px-4 mt-14 pb-20 md:px-7 md:pb-[104px]">
-          <div className="md:grid md:grid-cols-[1fr_238px] md:gap-10 md:max-w-[1040px] md:mx-auto">
-            <section>
-              <h2 className="mb-8 text-center text-[32px] leading-normal font-black md:text-5xl md:leading-normal">
-                求人一覧
-              </h2>
-              <div className="my-8">
-                <SelectedArea
-                  listLoadConditions={listLoadConditions}
-                  masters={masters}
-                ></SelectedArea>
-              </div>
-              <div className="md:hidden flex justify-center mt-8 mb-14 [&>button]:w-[280px]">
-                <SpSearchButton
-                  masters={masters}
-                  handleAddCondition={handleAddCondition}
-                  handleSubCondition={handleSubCondition}
-                  handleResetConditions={handleResetConditions}
-                  selectedConditions={selectedConditions}
-                  setSelectedConditions={setSelectedConditions}
-                  initialState={initialState}
-                ></SpSearchButton>
-              </div>
-              <div className="flex items-center justify-between mt-8 mb-6">
-                <p className="text-sm font-bold leading-normal">
-                  <strong className="mr-1 text-2xl text-primary font-bold">
-                    {jobsCountText}
-                  </strong>
-                  件中{' '}
-                  <strong className="mx-1 text-lg font-bold">
-                    {pagingJobsCount === 0 ? '0' : `${startItem}~${endItem}`}
-                  </strong>
-                  件表示
-                </p>
-                <div className="relative text-sm leading-tight font-bold rounded border-[1.5px] border-default bg-gray-light">
-                  <select
-                    name=""
-                    id=""
-                    className="relative bg-transparent z-10 py-2 pl-5 pr-10"
-                  >
-                    <option value="">新着順</option>
-                  </select>
-                  <svg className="absolute right-4 top-[50%] translate-y-[-50%] block w-3 h-3 mx-auto fill-default">
-                    <use xlinkHref="/symbol-defs.svg#icon-chevron-bottom"></use>
-                  </svg>
+    <SearchProvider initialConditions={initialConditions}>
+      <div>
+        <Header />
+        <TopicPath>
+          <li>
+            <a href="/">TOP</a>
+          </li>
+          <li>求人一覧</li>
+        </TopicPath>
+        <main ref={ref}>
+          <div className="px-4 mt-14 pb-20 md:px-7 md:pb-[104px]">
+            <div className="md:grid md:grid-cols-[1fr_238px] md:gap-10 md:max-w-[1040px] md:mx-auto">
+              <section>
+                <h2 className="mb-8 text-center text-[32px] leading-normal font-black md:text-5xl md:leading-normal">
+                  求人一覧
+                </h2>
+                <div className="my-8">
+                  <SelectedArea masters={masters} />
                 </div>
-              </div>
-              <div className="grid grid-cols-1 gap-6">
-                {/* 求人がない場合はZeroFoundコンポーネントを表示 */}
-                {pagingJobsCount !== 0 ? (
-                  pagingJobs.map((pagingJob) => (
-                    <ResultItem
-                      key={pagingJob.id}
-                      // is_company_not_publicが1の場合企業名非公開
-                      company={
-                        pagingJob.is_company_not_public
-                          ? '企業名非公開'
-                          : pagingJob.company_name
-                      }
-                      title={pagingJob.title}
-                      // salary_display_typeが1の場合範囲表示 2の場合最低額表示（万円単位の少数第一位までの表示）
-                      payment={
-                        pagingJob.salary_display_type === 1
-                          ? (pagingJob.salary_min / 10000).toFixed(1) +
-                            '万~' +
-                            (pagingJob.salary_max / 10000).toFixed(1) +
-                            '万'
-                          : (pagingJob.salary_min / 10000).toFixed(1) + '万~'
-                      }
-                      location={
-                        pagingJob.location_city === null
-                          ? pagingJob.prefectures.name
-                          : pagingJob.prefectures.name + pagingJob.location_city
-                      }
-                      holiday={
-                        pagingJob.holiday_schedule === null
-                          ? ''
-                          : pagingJob.holiday_schedule
-                      }
-                      linkUrl={
-                        currentEnvironment === 'production'
-                          ? `/detail/${pagingJob.job_key}.html`
-                          : `https://preview.public.fjob-kyujin.com/detail/${pagingJob.job_key}.html`
-                      }
+                <div className="md:hidden flex justify-center mt-8 mb-14 [&>button]:w-[280px]">
+                  <SpSearchButton masters={masters} />
+                </div>
+                <div className="flex items-center justify-between mt-8 mb-6">
+                  <p className="text-sm font-bold leading-normal">
+                    <strong className="mr-1 text-2xl text-primary font-bold">
+                      {jobsCountText}
+                    </strong>
+                    件中{' '}
+                    <strong className="mx-1 text-lg font-bold">
+                      {pagingJobsCount === 0 ? '0' : `${startItem}~${endItem}`}
+                    </strong>
+                    件表示
+                  </p>
+                  <div className="relative text-sm leading-tight font-bold rounded border-[1.5px] border-default bg-gray-light">
+                    <select
+                      name=""
+                      id=""
+                      className="relative bg-transparent z-10 py-2 pl-5 pr-10"
                     >
-                      <li>{pagingJob.occupation_types.name}</li>
-                      {pagingJob.job_service_types.map((jobServiceType) => (
-                        <li key={jobServiceType.service_types.id}>
-                          {jobServiceType.service_types.name}
-                        </li>
-                      ))}
-                    </ResultItem>
-                  ))
-                ) : (
-                  <ZeroFound
-                    masters={masters}
-                    handleAddCondition={handleAddCondition}
-                    handleSubCondition={handleSubCondition}
-                    handleResetConditions={handleResetConditions}
-                    selectedConditions={selectedConditions}
-                    setSelectedConditions={setSelectedConditions}
-                    initialState={initialState}
-                  ></ZeroFound>
+                      <option value="">新着順</option>
+                    </select>
+                    <svg className="absolute right-4 top-[50%] translate-y-[-50%] block w-3 h-3 mx-auto fill-default">
+                      <use xlinkHref="/symbol-defs.svg#icon-chevron-bottom"></use>
+                    </svg>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 gap-6">
+                  {pagingJobsCount !== 0 ? (
+                    pagingJobs.map((pagingJob) => (
+                      <ResultItem
+                        key={pagingJob.id}
+                        company={
+                          pagingJob.is_company_not_public
+                            ? '企業名非公開'
+                            : pagingJob.company_name
+                        }
+                        title={pagingJob.title}
+                        payment={
+                          pagingJob.salary_display_type === 1
+                            ? (pagingJob.salary_min / 10000).toFixed(1) +
+                              '万~' +
+                              (pagingJob.salary_max / 10000).toFixed(1) +
+                              '万'
+                            : (pagingJob.salary_min / 10000).toFixed(1) + '万~'
+                        }
+                        location={
+                          pagingJob.location_city === null
+                            ? pagingJob.prefectures.name
+                            : pagingJob.prefectures.name +
+                              pagingJob.location_city
+                        }
+                        holiday={pagingJob.holiday_schedule ?? ''}
+                        linkUrl={
+                          currentEnvironment === 'production'
+                            ? `/detail/${pagingJob.job_key}.html`
+                            : `https://preview.public.fjob-kyujin.com/detail/${pagingJob.job_key}.html`
+                        }
+                      >
+                        <li>{pagingJob.occupation_types.name}</li>
+                        {pagingJob.job_service_types.map((jobServiceType) => (
+                          <li key={jobServiceType.service_types.id}>
+                            {jobServiceType.service_types.name}
+                          </li>
+                        ))}
+                      </ResultItem>
+                    ))
+                  ) : (
+                    <ZeroFound masters={masters} />
+                  )}
+                </div>
+                {pagingJobsCount !== 0 && (
+                  <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                  />
                 )}
-              </div>
-              {/* 求人がない場合はPaginationコンポーネントを非表示 */}
-              {pagingJobsCount !== 0 ? (
-                <Pagination
-                  currentPage={currentPage}
-                  totalPages={totalPages}
-                  selectedConditions={selectedConditions}
-                />
-              ) : null}
-            </section>
-            <aside>
-              <Sidebar
-                masters={masters}
-                handleAddCondition={handleAddCondition}
-                handleSubCondition={handleSubCondition}
-                selectedConditions={selectedConditions}
-                setSelectedConditions={setSelectedConditions}
-                initialState={initialState}
-              ></Sidebar>
-            </aside>
+              </section>
+              <aside>
+                <Sidebar masters={masters} />
+              </aside>
+            </div>
           </div>
-        </div>
-        <Contact2></Contact2>
-      </main>
-      <Footer></Footer>
-      {inView && (
-        <SpFixedArea
-          masters={masters}
-          handleAddCondition={handleAddCondition}
-          handleSubCondition={handleSubCondition}
-          handleResetConditions={handleResetConditions}
-          selectedConditions={selectedConditions}
-          setSelectedConditions={setSelectedConditions}
-          initialState={initialState}
-        ></SpFixedArea>
-      )}
-    </div>
+          <Contact2 />
+        </main>
+        <Footer />
+        {inView && <SpFixedArea masters={masters} />}
+      </div>
+    </SearchProvider>
   );
 }
