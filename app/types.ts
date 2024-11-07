@@ -114,3 +114,23 @@ export const Environments = {
 } as const;
 
 export type Environment = ValueOf<typeof Environments>;
+
+// Job payment & ocation related
+export type JobPaymentInfo = {
+  salary_min: number;
+  salary_max: number;
+  salary_display_type: 1 | 2;
+};
+
+export type JobLocationInfo = {
+  location_city: string | null;
+  prefectures: {
+    name: string;
+  };
+};
+
+export type ResultsListProps = {
+  pagingJobs: Job[];
+  masters: Masters;
+  currentEnvironment: Environment;
+};
