@@ -18,7 +18,8 @@ import AboutUs from '../components/top/AboutUs';
 import Recommend from '../components/top/Recommend';
 import Flow from '../components/top/Flow';
 import Contact2 from '../components/top/Contact2';
-import { useScrollToAnchor } from '../components/useScrollToAnchor';
+
+import { useScrollToAnchor } from '~/hooks';
 
 import type { Masters } from '~/types';
 import { loadMasters } from '~/lib/queries/masters';

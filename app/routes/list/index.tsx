@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLoaderData } from '@remix-run/react';
 import { useInView } from 'react-intersection-observer';
-import { useScrollToAnchor } from '~/components/useScrollToAnchor';
+import { useScrollToAnchor } from '~/hooks';
 import { SearchProvider } from '~/context/SearchContext';
 
 // Layout Components
@@ -16,10 +16,10 @@ import SelectedArea from '~/components/list/SelectedArea';
 import Pagination from '~/components/list/Pagination';
 import SpFixedArea from '~/components/list/SpFixedArea';
 import SpSearchButton from '~/components/list/SpSearchButton';
+import { ResultsList } from '~/components/list/ResultsList';
 
 // Types
 import type { MastersAndJobs } from '~/types';
-import { ResultsList } from '~/components/list/ResultsList';
 
 export { meta } from './meta';
 export { loader } from './loader';
