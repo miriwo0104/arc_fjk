@@ -1,12 +1,21 @@
-import React, { createContext, useContext } from 'react';
+import { createContext, ReactNode, useContext } from 'react';
 
-interface EnvironmentContextProps {
+type EnvironmentContextType = {
+  staticImageBucketEndpoint: string;
+};
+
+const EnvironmentContext = createContext<EnvironmentContextType | undefined>(
+  undefined
+);
+interface EnvironmentProviderProps {
+  children: ReactNode;
   staticImageBucketEndpoint: string;
 }
 
-const EnvironmentContext = createContext<EnvironmentContextProps | undefined>(undefined);
-
-export const EnvironmentProvider: React.FC<{ staticImageBucketEndpoint: string }> = ({ staticImageBucketEndpoint, children }) => {
+export const EnvironmentProvider = ({
+  children,
+  staticImageBucketEndpoint,
+}: EnvironmentProviderProps) => {
   return (
     <EnvironmentContext.Provider value={{ staticImageBucketEndpoint }}>
       {children}
@@ -17,7 +26,9 @@ export const EnvironmentProvider: React.FC<{ staticImageBucketEndpoint: string }
 export const useEnvironment = () => {
   const context = useContext(EnvironmentContext);
   if (!context) {
-    throw new Error('useEnvironment must be used within an EnvironmentProvider');
+    throw new Error(
+      'useEnvironment must be used within an EnvironmentProvider'
+    );
   }
   return context;
 };
