@@ -4,7 +4,7 @@ import Footer from '~/components/Footer';
 import TopicPath from '~/components/TopicPath';
 import Contact2 from '~/components/top/Contact2';
 import MediumButton from '~/components/MediumButton';
-import { useScrollToAnchor } from '~/components/useScrollToAnchor';
+import { useScrollToAnchor } from '~/hooks';
 import { useEffect } from 'react';
 import { useRouteError, isRouteErrorResponse } from '@remix-run/react';
 import { captureRemixErrorBoundaryError } from '@sentry/remix';
