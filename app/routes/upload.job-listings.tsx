@@ -103,6 +103,7 @@ export default function Upload() {
         method="post"
         encType="multipart/form-data"
         className="flex flex-col items-center space-y-4 w-full md:w-1/2"
+        data-discover="true"
       >
         <label
           htmlFor="file"
