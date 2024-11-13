@@ -28,61 +28,69 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages }) => {
       : `&${generateQueryParams(selectedConditions)}`;
   const createPageLinks = () => {
     const pages = [];
-    const maxPagesToShow = 4; // 4ページ以上だったら「...」で省略する
+    const maxPagesToShow = 3; // 一度に表示するページの合計
+    const halfRange = Math.floor(maxPagesToShow / 2);
 
-    if (totalPages <= maxPagesToShow) {
-      for (let i = 1; i <= totalPages; i++) {
-        pages.push(
-          <li key={i}>
-            {i === currentPage ? (
-              <span aria-current="page" className="page-numbers current">
-                {i}
-              </span>
-            ) : (
-              <a
-                className="page-numbers"
-                href={`/list?page=${i}${conditionQueryParams}`}
-              >
-                {i}
-              </a>
-            )}
-          </li>
-        );
-      }
-    } else {
-      for (let i = 1; i <= maxPagesToShow - 1; i++) {
-        pages.push(
-          <li key={i}>
-            {i === currentPage ? (
-              <span aria-current="page" className="page-numbers current">
-                {i}
-              </span>
-            ) : (
-              <a
-                className="page-numbers"
-                href={`/list?page=${i}${conditionQueryParams}`}
-              >
-                {i}
-              </a>
-            )}
-          </li>
-        );
-      }
-      pages.push(<li key="ellipsis">…</li>);
+    let startPage = Math.max(1, currentPage - halfRange);
+    let endPage = Math.min(totalPages, currentPage + halfRange);
+
+    // 開始または終了に近づいたら調整します
+    if (currentPage <= halfRange) {
+      endPage = Math.min(totalPages, maxPagesToShow);
+    } else if (currentPage + halfRange >= totalPages) {
+      startPage = Math.max(1, totalPages - maxPagesToShow + 1);
+    }
+
+    // 必要に応じて「1」と省略記号を追加します
+    if (startPage > 1) {
       pages.push(
-        <li key={totalPages}>
-          {totalPages === currentPage ? (
+        <li key={1}>
+          <a
+            className="page-numbers"
+            href={`/list?page=1${conditionQueryParams}`}
+          >
+            1
+          </a>
+        </li>
+      );
+      if (startPage > 2) {
+        pages.push(<li key="start-ellipsis">…</li>);
+      }
+    }
+
+    // ページの範囲
+    for (let i = startPage; i <= endPage; i++) {
+      pages.push(
+        <li key={i}>
+          {i === currentPage ? (
             <span aria-current="page" className="page-numbers current">
-              {totalPages}
+              {i}
             </span>
           ) : (
             <a
               className="page-numbers"
-              href={`/list?page=${totalPages}${conditionQueryParams}`}
+              href={`/list?page=${i}${conditionQueryParams}`}
             >
-              {totalPages}
+              {i}
             </a>
           )}
+        </li>
+      );
+    }
+
+    // 必要に応じて省略記号と最終ページを追加します
+    if (endPage < totalPages) {
+      if (endPage < totalPages - 1) {
+        pages.push(<li key="end-ellipsis">…</li>);
+      }
+      pages.push(
+        <li key={totalPages}>
+          <a
+            className="page-numbers"
+            href={`/list?page=${totalPages}${conditionQueryParams}`}
+          >
+            {totalPages}
+          </a>
         </li>
       );
     }
