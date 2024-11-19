@@ -1,7 +1,6 @@
 import React, { ReactNode } from "react";
 import { useEnvironment } from "~/context/EnvironmentContext";
 
-
 type Props = {
   imgUrl: string;
   color: string;
@@ -13,7 +12,6 @@ type Props = {
   notice?: string;
 };
 const Contact2Item: React.FC<Props> = (props) => {
-
   // コンテキストから静的画像バケットのエンドポイントを取得
   const { staticImageBucketEndpoint } = useEnvironment();
 
@@ -30,7 +28,12 @@ const Contact2Item: React.FC<Props> = (props) => {
       </figure>
       <div className="relative p-5 text-white group-[.primary]:bg-primary group-[.green]:bg-green md:pt-10 md:pb-[22px] md:px-9">
         <div className="absolute -bottom-12 -right-7 w-[235px]">
-          <img src={`${staticImageBucketEndpoint}/public/top/contact2-bg.webp`} width="235" height="292" alt="" />
+          <img
+            src={`${staticImageBucketEndpoint}/public/top/contact2-bg.webp`}
+            width="235"
+            height="292"
+            alt=""
+          />
         </div>
         <div className="relative">
           <h2 className="mb-3 font-black md:mb-5">

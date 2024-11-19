@@ -1,5 +1,5 @@
-import type { LoaderFunctionArgs } from '@remix-run/cloudflare';
-import { getCurrentEnvironment } from '~/utils/GetCurrentEnvironment';
+import type { LoaderFunctionArgs } from "@remix-run/cloudflare";
+import { getCurrentEnvironment } from "~/utils/GetCurrentEnvironment";
 
 const PAGE_SIZE = 20;
 
@@ -19,12 +19,12 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
   // Get and parse query parameters
   const params = {
     occupationTypeIds:
-      url.searchParams.get('occupation_type_ids')?.split(',').map(Number) || [],
+      url.searchParams.get("occupation_type_ids")?.split(",").map(Number) || [],
     searchAreaIds:
-      url.searchParams.get('search_area_ids')?.split(',').map(Number) || [],
+      url.searchParams.get("search_area_ids")?.split(",").map(Number) || [],
     serviceTypeIds:
-      url.searchParams.get('service_type_ids')?.split(',').map(Number) || [],
-    page: Number(url.searchParams.get('page')) || 1,
+      url.searchParams.get("service_type_ids")?.split(",").map(Number) || [],
+    page: Number(url.searchParams.get("page")) || 1,
   };
 
   // Validate query parameters structure
@@ -34,7 +34,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
     !isValidIdArray(params.serviceTypeIds) ||
     !isValidPage(params.page)
   ) {
-    throw new Response('Invalid query parameters', { status: 400 });
+    throw new Response("Invalid query parameters", { status: 400 });
   }
 
   const jobsWhereCondition = {
@@ -46,7 +46,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
     access_level: 1,
     is_company_not_public: 0,
     title: {
-      not: '-',
+      not: "-",
     },
     salary_min: {
       not: 0,
@@ -91,7 +91,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       !isValidIds(params.searchAreaIds, validSearchAreaIds) ||
       !isValidIds(params.serviceTypeIds, validServiceTypeIds)
     ) {
-      throw new Response('Invalid query parameters', { status: 400 });
+      throw new Response("Invalid query parameters", { status: 400 });
     }
 
     // Fetch all required data
@@ -108,26 +108,26 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       context.db.search_area_categories.findMany(),
       context.db.search_areas.findMany({
         where: { id: { not: 33 } },
-        orderBy: [{ search_area_category_id: 'asc' }, { display_order: 'asc' }],
+        orderBy: [{ search_area_category_id: "asc" }, { display_order: "asc" }],
       }),
       context.db.service_type_categories.findMany(),
       context.db.service_types.findMany({
         orderBy: [
-          { service_type_category_id: 'asc' },
-          { display_order: 'asc' },
+          { service_type_category_id: "asc" },
+          { display_order: "asc" },
         ],
       }),
       context.db.occupation_type_categories.findMany(),
       context.db.occupation_types.findMany({
         where: { id: { not: 53 } },
         orderBy: [
-          { occupation_type_category_id: 'asc' },
-          { display_order: 'asc' },
+          { occupation_type_category_id: "asc" },
+          { display_order: "asc" },
         ],
       }),
       context.db.jobs.findMany({
         where: jobsWhereCondition,
-        orderBy: [{ last_update_datetime: 'desc' }],
+        orderBy: [{ last_update_datetime: "desc" }],
         include: {
           prefectures: true,
           occupation_types: true,
@@ -162,7 +162,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       pageSize: PAGE_SIZE,
     };
   } catch (error) {
-    console.error('Failed to load masters and jobs:', error);
-    throw new Response('Internal Server Error', { status: 500 });
+    console.error("Failed to load masters and jobs:", error);
+    throw new Response("Internal Server Error", { status: 500 });
   }
 }

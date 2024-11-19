@@ -3,7 +3,7 @@ interface LStepTrackingPixelProps {
 }
 
 export const LStepTrackingPixel = ({
-  pixelId = '62139/NK3ptk',
+  pixelId = "62139/NK3ptk",
 }: LStepTrackingPixelProps) => {
   return (
     <img
@@ -12,15 +12,15 @@ export const LStepTrackingPixel = ({
       width="1"
       height="1"
       style={{
-        position: 'absolute',
-        width: '1px',
-        height: '1px',
-        padding: '0',
-        margin: '-1px',
-        overflow: 'hidden',
-        clip: 'rect(0, 0, 0, 0)',
-        whiteSpace: 'nowrap',
-        border: '0',
+        position: "absolute",
+        width: "1px",
+        height: "1px",
+        padding: "0",
+        margin: "-1px",
+        overflow: "hidden",
+        clip: "rect(0, 0, 0, 0)",
+        whiteSpace: "nowrap",
+        border: "0",
       }}
     />
   );

@@ -1,6 +1,6 @@
-import React from 'react';
-import { useSearch } from '~/context/SearchContext';
-import type { Condition } from '~/types';
+import React from "react";
+import { useSearch } from "~/context/SearchContext";
+import type { Condition } from "~/types";
 
 interface PaginationProps {
   currentPage: number;
@@ -13,7 +13,7 @@ const generateQueryParams = (conditions: Condition) => {
   Object.keys(conditions).forEach((key) => {
     const value = conditions[key as keyof Condition];
     if (value.length > 0) {
-      params.append(key, value.join(','));
+      params.append(key, value.join(","));
     }
   });
   return params.toString();
@@ -24,7 +24,7 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages }) => {
 
   const conditionQueryParams =
     JSON.stringify(selectedConditions) === JSON.stringify(initialState)
-      ? ''
+      ? ""
       : `&${generateQueryParams(selectedConditions)}`;
   const createPageLinks = () => {
     const pages = [];

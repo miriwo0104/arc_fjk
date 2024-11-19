@@ -1,5 +1,5 @@
 // import type { Env } from './types';  Env Typeを実装する方が良いでしょう
-import type { JobData, JobFields, JobServiceTypesData } from './types';
+import type { JobData, JobFields, JobServiceTypesData } from "./types";
 
 export async function truncateTable(
   context: Env,
@@ -9,8 +9,8 @@ export async function truncateTable(
 }
 
 export async function truncateJobs(context: Env): Promise<void> {
-  await truncateTable(context, 'job_service_types');
-  await truncateTable(context, 'jobs');
+  await truncateTable(context, "job_service_types");
+  await truncateTable(context, "jobs");
 }
 
 export async function createJobs(

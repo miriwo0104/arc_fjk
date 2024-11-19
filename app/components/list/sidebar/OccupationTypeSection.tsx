@@ -1,8 +1,8 @@
-import React from 'react';
-import SidebarSubHeading from './SidebarSubHeading';
-import SidebarLabel from './SidebarLabel';
-import type { OccupationType, OccupationTypeCategories } from '~/types';
-import { useSearch } from '~/context/SearchContext';
+import React from "react";
+import SidebarSubHeading from "./SidebarSubHeading";
+import SidebarLabel from "./SidebarLabel";
+import type { OccupationType, OccupationTypeCategories } from "~/types";
+import { useSearch } from "~/context/SearchContext";
 
 type Props = {
   occupationTypes: OccupationType[];

@@ -6,7 +6,6 @@ import { Link } from "@remix-run/react";
 import { useEnvironment } from "~/context/EnvironmentContext";
 
 const KeyVisual = () => {
-
   // コンテキストから静的画像バケットのエンドポイントを取得
   const { staticImageBucketEndpoint } = useEnvironment();
 

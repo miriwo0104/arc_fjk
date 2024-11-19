@@ -1,8 +1,8 @@
 // App paths
 
 export const PATHS = {
-  ROOT: '/',
+  ROOT: "/",
   UPLOAD: {
-    JOB_LISTINGS: '/upload/job-listings',
+    JOB_LISTINGS: "/upload/job-listings",
   },
 } as const;

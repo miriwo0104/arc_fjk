@@ -1,4 +1,4 @@
-import { createContext, ReactNode, useContext } from 'react';
+import { createContext, ReactNode, useContext } from "react";
 
 type EnvironmentContextType = {
   staticImageBucketEndpoint: string;
@@ -27,7 +27,7 @@ export const useEnvironment = () => {
   const context = useContext(EnvironmentContext);
   if (!context) {
     throw new Error(
-      'useEnvironment must be used within an EnvironmentProvider'
+      "useEnvironment must be used within an EnvironmentProvider"
     );
   }
   return context;

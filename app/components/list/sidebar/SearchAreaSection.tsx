@@ -1,8 +1,8 @@
-import React from 'react';
-import { useSearch } from '~/context/SearchContext';
-import SidebarSubHeading from './SidebarSubHeading';
-import SidebarLabel from './SidebarLabel';
-import type { SearchArea, SearchAreaCategories } from '~/types';
+import React from "react";
+import { useSearch } from "~/context/SearchContext";
+import SidebarSubHeading from "./SidebarSubHeading";
+import SidebarLabel from "./SidebarLabel";
+import type { SearchArea, SearchAreaCategories } from "~/types";
 
 type Props = {
   searchAreas: SearchArea[];
@@ -32,7 +32,7 @@ const SearchAreaSection: React.FC<Props> = ({
         return (
           <React.Fragment key={category.key}>
             <SidebarSubHeading text={category.name} />
-            {category.key === 'tokyo' && (
+            {category.key === "tokyo" && (
               <SidebarLabel
                 text="東京都全域"
                 type="search_area_ids"

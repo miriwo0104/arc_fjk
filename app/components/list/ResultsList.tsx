@@ -2,9 +2,9 @@ import type {
   JobLocationInfo,
   JobPaymentInfo,
   ResultsListProps,
-} from '~/types';
-import ResultItem from './ResultItem';
-import ZeroFound from './ZeroFound';
+} from "~/types";
+import ResultItem from "./ResultItem";
+import ZeroFound from "./ZeroFound";
 
 const formatPayment = ({
   salary_min,
@@ -39,15 +39,15 @@ export const ResultsList = ({
         key={pagingJob.id}
         company={
           pagingJob.is_company_not_public
-            ? '企業名非公開'
+            ? "企業名非公開"
             : pagingJob.company_name
         }
         title={pagingJob.title}
         payment={formatPayment(pagingJob)}
         location={formatLocation(pagingJob)}
-        holiday={pagingJob.holiday_schedule ?? ''}
+        holiday={pagingJob.holiday_schedule ?? ""}
         linkUrl={
-          currentEnvironment === 'production'
+          currentEnvironment === "production"
             ? `/detail/${pagingJob.job_key}.html`
             : `https://preview.public.fjob-kyujin.com/detail/${pagingJob.job_key}.html`
         }

@@ -1,4 +1,4 @@
-import type { NameAndIdList, Prefecture, SearchArea } from '~/lib/csv/types';
+import type { NameAndIdList, Prefecture, SearchArea } from "~/lib/csv/types";
 
 export function makeNameAndIdList(
   data: Array<{ name: string; id: number }>

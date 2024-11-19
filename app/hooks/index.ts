@@ -1,1 +1,1 @@
-export * from './useScrollToAnchor';
+export * from "./useScrollToAnchor";

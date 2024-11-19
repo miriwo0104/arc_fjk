@@ -8,7 +8,7 @@ import type {
   OccupationTypeCategory,
   OccupationTypeCategories,
   OccupationType,
-} from '~/types';
+} from "~/types";
 
 export const createCategoryMap = <T extends { key: string }>(
   categories: T[]

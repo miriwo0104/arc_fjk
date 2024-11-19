@@ -8,7 +8,6 @@ import TopPickUpItem from "./TopPickUpItem";
 //import { useEnvironment } from "~/context/EnvironmentContext";
 
 const TopPickUp = () => {
-
   // コンテキストから静的画像バケットのエンドポイントを取得
   // NOTE: className周りでうまく画像取得できない問題があり、環境関係なく本番のR2を見に行くようにしているためコメントアウト
   // const { staticImageBucketEndpoint } = useEnvironment();
@@ -35,7 +34,10 @@ const TopPickUp = () => {
           </h2>
         </div>
       </div>
-      <div id="pickupSlider" className={`[&_.swiper-button-prev:after]:bg-[url(https://public.fjob-kyujin.com/public/top/pickup-arrow-left.webp)] [&_.swiper-button-next:after]:bg-[url(https://public.fjob-kyujin.com/public/top/pickup-arrow-right.webp)]`}>
+      <div
+        id="pickupSlider"
+        className={`[&_.swiper-button-prev:after]:bg-[url(https://public.fjob-kyujin.com/public/top/pickup-arrow-left.webp)] [&_.swiper-button-next:after]:bg-[url(https://public.fjob-kyujin.com/public/top/pickup-arrow-right.webp)]`}
+      >
         <Swiper
           modules={[Navigation, Pagination]}
           navigation
@@ -133,7 +135,7 @@ const TopPickUp = () => {
               <li>鉄板焼き（高単価・肉/魚）</li>
             </TopPickUpItem>
           </SwiperSlide>
-{/*           <SwiperSlide>
+          {/*           <SwiperSlide>
             <TopPickUpItem
               linkUrl="/detail/6vA3iqxc4HLa7ZwTIBI0YUPKSXzYluxphv0j403TVjU=.html"
               company="北野合同建物株式会社"

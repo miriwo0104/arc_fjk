@@ -4,8 +4,8 @@ import {
   ReactNode,
   useContext,
   useState,
-} from 'react';
-import { Condition } from '~/types';
+} from "react";
+import { Condition } from "~/types";
 
 // context type
 type SearchContextType = {
@@ -77,7 +77,7 @@ export function SearchProvider({
 export function useSearch() {
   const context = useContext(SearchContext);
   if (context === undefined) {
-    throw new Error('useSearch must be used within a SearchProvider');
+    throw new Error("useSearch must be used within a SearchProvider");
   }
   return context;
 }

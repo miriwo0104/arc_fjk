@@ -1,6 +1,6 @@
-import { useSearch } from '~/context/SearchContext';
-import LabelDeletable from '../LabelDeletable';
-import type { Masters, Condition } from '~/types';
+import { useSearch } from "~/context/SearchContext";
+import LabelDeletable from "../LabelDeletable";
+import type { Masters, Condition } from "~/types";
 
 type Props = {
   masters: Masters;
@@ -11,26 +11,26 @@ const SelectedArea = ({ masters }: Props) => {
 
   const getLabelColor = (key: keyof Condition) => {
     switch (key) {
-      case 'occupation_type_ids':
-        return 'primary';
-      case 'service_type_ids':
-        return 'secondary';
-      case 'search_area_ids':
-        return 'tertiary';
+      case "occupation_type_ids":
+        return "primary";
+      case "service_type_ids":
+        return "secondary";
+      case "search_area_ids":
+        return "tertiary";
       default:
-        return 'default';
+        return "default";
     }
   };
 
   const getText = (key: keyof Condition, id: string) => {
     switch (key) {
-      case 'occupation_type_ids':
+      case "occupation_type_ids":
         return (
           masters.occupationTypes.find((item) => item.id === id)?.name || id
         );
-      case 'service_type_ids':
+      case "service_type_ids":
         return masters.serviceTypes.find((item) => item.id === id)?.name || id;
-      case 'search_area_ids':
+      case "search_area_ids":
         return masters.searchAreas.find((item) => item.id === id)?.name || id;
       default:
         return id;

@@ -1,13 +1,13 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useSearch } from '~/context/SearchContext';
-import type { Masters } from '~/types';
-import { createCategoryMap } from '~/utils/categoryProcessing';
-import ServiceTypeSection from './ServiceTypeSection';
-import OccupationTypeSection from './OccupationTypeSection';
-import SearchAreaSection from './SearchAreaSection';
-import MediumButton from '~/components/MediumButton';
-import SidebarListWrap from './SidebarListWrap';
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { useSearch } from "~/context/SearchContext";
+import type { Masters } from "~/types";
+import { createCategoryMap } from "~/utils/categoryProcessing";
+import ServiceTypeSection from "./ServiceTypeSection";
+import OccupationTypeSection from "./OccupationTypeSection";
+import SearchAreaSection from "./SearchAreaSection";
+import MediumButton from "~/components/MediumButton";
+import SidebarListWrap from "./SidebarListWrap";
 
 type Props = {
   masters: Masters;
@@ -57,12 +57,12 @@ const Sidebar: React.FC<Props> = ({ masters }) => {
             .reduce(
               (acc, [key, value]) => ({
                 ...acc,
-                [key]: value.join(','),
+                [key]: value.join(","),
               }),
               {}
             )
         )}`
-      : '';
+      : "";
 
     navigate(`/list${queryParams}`);
     setIsSearching(false);

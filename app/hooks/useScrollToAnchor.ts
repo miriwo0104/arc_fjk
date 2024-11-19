@@ -1,5 +1,5 @@
-import { useCallback } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useCallback } from "react";
+import { useLocation } from "react-router-dom";
 
 interface ScrollToAnchorOptions {
   smooth?: boolean;
@@ -21,8 +21,8 @@ export const useScrollToAnchor = ({
     if (target) {
       setTimeout(() => {
         target.scrollIntoView({
-          behavior: smooth ? 'smooth' : 'auto',
-          block: 'start',
+          behavior: smooth ? "smooth" : "auto",
+          block: "start",
         });
       }, 100);
     }

@@ -3,17 +3,17 @@ import {
   convertToISO8601,
   isNumberBoolean,
   splitCsvText,
-} from './converters';
+} from "./converters";
 import {
   removeSurroundingQuotes,
   determineLocationAreaId,
-} from './fieldProcessors';
+} from "./fieldProcessors";
 import type {
   NameAndIdList,
   CsvKeysAndTableColumns,
   Connectable,
   Skipped,
-} from './types';
+} from "./types";
 
 let skipped: Skipped = [];
 
@@ -28,9 +28,9 @@ export function parseCSV(
   specificPrefIdAndSearchAreaId: NameAndIdList,
   prefectureIdList: Array<number>
 ) {
-  const prefectureIndex = headers.indexOf('勤務地住所(都道府県)');
-  const jobIdIndex = headers.indexOf('求人ID');
-  const registerToFjob = headers.indexOf('エフジョブ求人に登録');
+  const prefectureIndex = headers.indexOf("勤務地住所(都道府県)");
+  const jobIdIndex = headers.indexOf("求人ID");
+  const registerToFjob = headers.indexOf("エフジョブ求人に登録");
 
   return rows
     .slice(1)
@@ -56,9 +56,9 @@ export function parseCSV(
           if (
             !values[i] &&
             !(
-              columnName === 'title' ||
-              columnName === 'company_name' ||
-              columnName === 'location_city'
+              columnName === "title" ||
+              columnName === "company_name" ||
+              columnName === "location_city"
             )
           ) {
             continue; // 次のループへ
@@ -70,29 +70,29 @@ export function parseCSV(
           const prefectureId = Number(values[prefectureIndex]);
           let trimmedValue: string | undefined;
           switch (columnName) {
-            case 'title':
-            case 'company_name':
+            case "title":
+            case "company_name":
               try {
                 if (!values[i]) {
-                  values[i] = '-';
+                  values[i] = "-";
                 }
                 obj[columnName] = removeSurroundingQuotes(
                   values[i] as string
                 ).trim();
               } catch (e) {
-                obj[columnName] = '-';
+                obj[columnName] = "-";
               }
               break;
-            case 'is_company_not_public':
-            case 'is_pickup_job': {
+            case "is_company_not_public":
+            case "is_pickup_job": {
               const isBoolean = isNumberBoolean(values[i]);
               if (isBoolean) {
                 obj[columnName] = Number(values[i]);
               }
               break;
             }
-            case 'salary_min':
-            case 'salary_max':
+            case "salary_min":
+            case "salary_max":
               try {
                 values[i] = removeSurroundingQuotes(values[i] as string).trim();
                 const numberValue = Number(values[i]);
@@ -107,7 +107,7 @@ export function parseCSV(
                 );
               }
               break;
-            case 'salary_display_type': {
+            case "salary_display_type": {
               const salaryDisplayYypeMap: NameAndIdList = {
                 範囲表示: 1,
                 最低額表示: 2,
@@ -117,7 +117,7 @@ export function parseCSV(
               }
               break;
             }
-            case 'recruitment_status': {
+            case "recruitment_status": {
               const recruitmentStatusMap: NameAndIdList = {
                 募集中: 1,
                 緊急募集: 2,
@@ -127,9 +127,9 @@ export function parseCSV(
               }
               break;
             }
-            case 'posted_from':
-            case 'posted_until':
-            case 'last_update_datetime':
+            case "posted_from":
+            case "posted_until":
+            case "last_update_datetime":
               try {
                 const value: string = values[i] as string;
                 obj[columnName] = convertToISO8601(value.trim());
@@ -141,7 +141,7 @@ export function parseCSV(
                 );
               }
               break;
-            case 'access_level': {
+            case "access_level": {
               try {
                 const accessLevelRaw = Number(values[i]);
                 let accessLevel = null;
@@ -165,13 +165,13 @@ export function parseCSV(
               }
               break;
             }
-            case 'job_service_types':
+            case "job_service_types":
               try {
                 const value: string = values[i] as string;
                 const serviceTypeIds = value
-                  .split(';')
+                  .split(";")
                   .map((s: string) => s.trim())
-                  .filter((s: string) => s !== '')
+                  .filter((s: string) => s !== "")
                   .map((s: string) => serviceTypeNameAndIdList[s])
                   .filter(
                     (id: number | undefined) => id !== undefined
@@ -189,7 +189,7 @@ export function parseCSV(
                 );
               }
               break;
-            case 'occupation_types': {
+            case "occupation_types": {
               try {
                 const value: string = values[i] as string;
                 trimmedValue = value?.trim(); // values[i] が undefined の場合も考慮
@@ -210,7 +210,7 @@ export function parseCSV(
               }
               break;
             }
-            case 'prefectures': {
+            case "prefectures": {
               try {
                 const prefectureId = Number(values[i]);
                 if (prefectureIdList.includes(prefectureId)) {
@@ -228,7 +228,7 @@ export function parseCSV(
               }
               break;
             }
-            case 'location_city': {
+            case "location_city": {
               try {
                 const value: string = values[i] as string;
                 const searchAreaId = determineLocationAreaId(
@@ -239,7 +239,7 @@ export function parseCSV(
                   prefectureIdList
                 );
                 if (searchAreaId) {
-                  obj['search_areas'] = {
+                  obj["search_areas"] = {
                     connect: { id: searchAreaId },
                   };
                 }
@@ -256,16 +256,16 @@ export function parseCSV(
               }
               break;
             }
-            case 'holiday_schedule':
-            case 'job_description': {
-              if (typeof values[i] === 'string') {
+            case "holiday_schedule":
+            case "job_description": {
+              if (typeof values[i] === "string") {
                 const value: string = values[i] as string;
                 obj[columnName] = removeSurroundingQuotes(value).trim();
               }
               break;
             }
             default:
-              if (typeof values[i] === 'string') {
+              if (typeof values[i] === "string") {
                 const value: string = values[i] as string;
                 values[i] = value.trim();
               }

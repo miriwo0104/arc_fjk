@@ -1,10 +1,10 @@
-import React from 'react';
+import React from "react";
 
-import MediumButton from '../MediumButton';
-import DirectSearchModal from '../search/DirectSearchModal';
-import { useTransition } from 'react-transition-state';
-import type { Masters } from '~/types';
-import { useSearch } from '~/context/SearchContext';
+import MediumButton from "../MediumButton";
+import DirectSearchModal from "../search/DirectSearchModal";
+import { useTransition } from "react-transition-state";
+import type { Masters } from "~/types";
+import { useSearch } from "~/context/SearchContext";
 
 type Props = {
   masters: Masters;

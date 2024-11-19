@@ -8,9 +8,9 @@ export function isNumberBoolean(value: unknown): boolean {
 }
 
 export function convertStringBooleanToNumber(str: string): number | string {
-  return str === 'true' || str === 'TRUE'
+  return str === "true" || str === "TRUE"
     ? 1
-    : str === 'false' || str === 'FALSE'
+    : str === "false" || str === "FALSE"
     ? 0
     : str;
 }
@@ -19,7 +19,7 @@ export function splitCsvText(text: string): string[][] {
   const rows: string[][] = [];
   let currentRow: string[] = [];
   let inQuotes = false;
-  let currentField = '';
+  let currentField = "";
 
   for (const char of text) {
     switch (char) {
@@ -27,23 +27,23 @@ export function splitCsvText(text: string): string[][] {
         inQuotes = !inQuotes;
         currentField += char;
         break;
-      case ',':
+      case ",":
         if (inQuotes) {
           currentField += char;
         } else {
           currentRow.push(currentField);
-          currentField = '';
+          currentField = "";
         }
         break;
-      case '\r': // CR（キャリッジリターン）を無視
+      case "\r": // CR（キャリッジリターン）を無視
         break;
-      case '\n':
+      case "\n":
         if (inQuotes) {
           currentField += char; // 引用符内の改行はフィールドの一部として扱う
         } else {
           currentRow.push(currentField);
           rows.push(currentRow);
-          currentField = '';
+          currentField = "";
           currentRow = [];
         }
         break;

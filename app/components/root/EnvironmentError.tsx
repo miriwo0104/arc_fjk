@@ -5,8 +5,8 @@ interface EnvironmentErrorProps {
 }
 
 export const EnvironmentError = ({
-  message = '環境設定エラーが発生しました',
-  className = '',
+  message = "環境設定エラーが発生しました",
+  className = "",
   showTechnicalDetails = false,
 }: EnvironmentErrorProps) => {
   return (

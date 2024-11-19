@@ -1,34 +1,34 @@
-import { useEffect } from 'react';
-import { useLoaderData } from '@remix-run/react';
-import { useInView } from 'react-intersection-observer';
-import { useScrollToAnchor } from '~/hooks';
-import { SearchProvider } from '~/context/SearchContext';
+import { useEffect } from "react";
+import { useLoaderData } from "@remix-run/react";
+import { useInView } from "react-intersection-observer";
+import { useScrollToAnchor } from "~/hooks";
+import { SearchProvider } from "~/context/SearchContext";
 
 // Layout Components
-import Header from '~/components/Header';
-import Footer from '~/components/Footer';
-import TopicPath from '~/components/TopicPath';
-import Contact2 from '~/components/top/Contact2';
+import Header from "~/components/Header";
+import Footer from "~/components/Footer";
+import TopicPath from "~/components/TopicPath";
+import Contact2 from "~/components/top/Contact2";
 
 // List-specific Components
-import Sidebar from '~/components/list/sidebar/Sidebar';
-import SelectedArea from '~/components/list/SelectedArea';
-import Pagination from '~/components/list/Pagination';
-import SpFixedArea from '~/components/list/SpFixedArea';
-import SpSearchButton from '~/components/list/SpSearchButton';
-import { ResultsList } from '~/components/list/ResultsList';
+import Sidebar from "~/components/list/sidebar/Sidebar";
+import SelectedArea from "~/components/list/SelectedArea";
+import Pagination from "~/components/list/Pagination";
+import SpFixedArea from "~/components/list/SpFixedArea";
+import SpSearchButton from "~/components/list/SpSearchButton";
+import { ResultsList } from "~/components/list/ResultsList";
 
 // Types
-import type { MastersAndJobs } from '~/types';
+import type { MastersAndJobs } from "~/types";
 
-export { meta } from './meta';
-export { loader } from './loader';
+export { meta } from "./meta";
+export { loader } from "./loader";
 
 export default function List() {
   const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
   const { ref, inView } = useInView({
     root: null,
-    rootMargin: '-1% 0% -99% 0%',
+    rootMargin: "-1% 0% -99% 0%",
     threshold: 0,
   });
 
@@ -103,9 +103,9 @@ export default function List() {
                     <strong className="mr-1 text-2xl text-primary font-bold">
                       {jobsCount.toLocaleString()}
                     </strong>
-                    件中{' '}
+                    件中{" "}
                     <strong className="mx-1 text-lg font-bold">
-                      {pagingJobsCount === 0 ? '0' : `${startItem}~${endItem}`}
+                      {pagingJobsCount === 0 ? "0" : `${startItem}~${endItem}`}
                     </strong>
                     件表示
                   </p>

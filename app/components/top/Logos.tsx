@@ -1,7 +1,6 @@
 import { useEnvironment } from "~/context/EnvironmentContext";
 
 const Logos = () => {
-
   // コンテキストから静的画像バケットのエンドポイントを取得
   const { staticImageBucketEndpoint } = useEnvironment();
 
@@ -11,7 +10,9 @@ const Logos = () => {
   //const bgLogosMobileImageURL = `url(${staticImageBucketEndpoint}/public/top/logos-bg_sp.webp)`;
 
   return (
-    <section className={`my-14 py-8 bg-primary bg-[url(https://public.fjob-kyujin.com/public/top/logos-bg_sp.webp)] bg-[length:auto_100%] bg-center bg-no-repeat md:my-[104px] md:py-10 md:bg-[url(https://public.fjob-kyujin.com/public/top/logos-bg_pc.webp)]`}>
+    <section
+      className={`my-14 py-8 bg-primary bg-[url(https://public.fjob-kyujin.com/public/top/logos-bg_sp.webp)] bg-[length:auto_100%] bg-center bg-no-repeat md:my-[104px] md:py-10 md:bg-[url(https://public.fjob-kyujin.com/public/top/logos-bg_pc.webp)]`}
+    >
       <div className="md:max-w-[1040px] md:mx-auto md:px-7">
         <h3 className="mb-6 text-2xl text-white text-center leading-normal font-black sp:px-4 md:text-[32px] md:leading-normal md:mb-8">
           取引先企業例

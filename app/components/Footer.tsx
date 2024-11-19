@@ -1,7 +1,6 @@
 import { useEnvironment } from "~/context/EnvironmentContext";
 
 const Footer = () => {
-
   // コンテキストから静的画像バケットのエンドポイントを取得
   const { staticImageBucketEndpoint } = useEnvironment();
 
@@ -36,7 +35,12 @@ const Footer = () => {
                 target="_blank"
                 rel="noreferrer"
               >
-                <img src={`${staticImageBucketEndpoint}/public/logo-line.webp`} width="32" height="32" alt="LINE" />
+                <img
+                  src={`${staticImageBucketEndpoint}/public/logo-line.webp`}
+                  width="32"
+                  height="32"
+                  alt="LINE"
+                />
               </a>
               <a
                 href="https://www.tiktok.com/@fjob_agent?_t=8n6ItL5AuT1&_r=1"

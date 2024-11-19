@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useLocation } from '@remix-run/react';
+import { useEffect } from "react";
+import { useLocation } from "@remix-run/react";
 
 interface GoogleTagManagerProps {
   isProduction: boolean;
@@ -20,13 +20,13 @@ export const GoogleTagManager = ({
 
     // GTM initialization
     const gtmScript = {
-      'gtm.start': new Date().getTime(),
-      event: 'gtm.js',
+      "gtm.start": new Date().getTime(),
+      event: "gtm.js",
     };
     window.dataLayer.push(gtmScript);
 
     // Add GTM script to document
-    const script = document.createElement('script');
+    const script = document.createElement("script");
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`;
 
@@ -45,7 +45,7 @@ export const GoogleTagManager = ({
         src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
         height="0"
         width="0"
-        style={{ display: 'none', visibility: 'hidden' }}
+        style={{ display: "none", visibility: "hidden" }}
         title="Google Tag Manager"
       />
     </noscript>

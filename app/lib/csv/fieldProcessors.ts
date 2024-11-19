@@ -1,4 +1,4 @@
-import type { NameAndIdList } from './types';
+import type { NameAndIdList } from "./types";
 
 export function removeSurroundingQuotes(str: string): string {
   if (str.startsWith('"') && str.endsWith('"')) {

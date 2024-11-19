@@ -5,7 +5,10 @@ import type { Condition } from "~/types";
 type Props = {
   text: string;
   labelColor: string /* primaryが職種、secondaryが業態、tertiaryがエリア */;
-  handleSubCondition?: (type: keyof Condition, value: string | string[]) => void; // オプショナルに変更
+  handleSubCondition?: (
+    type: keyof Condition,
+    value: string | string[]
+  ) => void; // オプショナルに変更
   type: keyof Condition;
   value: string | string[];
 };

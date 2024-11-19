@@ -4,8 +4,8 @@ interface AuthorizationRequiredProps {
 }
 
 export const AuthorizationRequired = ({
-  message = '認証が必要です', // Default message in Japanese
-  className = '',
+  message = "認証が必要です", // Default message in Japanese
+  className = "",
 }: AuthorizationRequiredProps) => {
   return (
     <div

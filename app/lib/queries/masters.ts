@@ -1,6 +1,6 @@
-import type { Masters } from '~/types';
-import { DB_CONSTANTS } from '~/constants/db';
-import type { PrismaClient } from '@prisma/client';
+import type { Masters } from "~/types";
+import { DB_CONSTANTS } from "~/constants/db";
+import type { PrismaClient } from "@prisma/client";
 
 type DbClient = PrismaClient;
 

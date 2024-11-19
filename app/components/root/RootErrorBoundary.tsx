@@ -1,50 +1,50 @@
-import type { MetaFunction } from '@remix-run/cloudflare';
-import Header from '~/components/Header';
-import Footer from '~/components/Footer';
-import TopicPath from '~/components/TopicPath';
-import Contact2 from '~/components/top/Contact2';
-import MediumButton from '~/components/MediumButton';
-import { useScrollToAnchor } from '~/hooks';
-import { useEffect } from 'react';
-import { useRouteError, isRouteErrorResponse } from '@remix-run/react';
-import { captureRemixErrorBoundaryError } from '@sentry/remix';
-import { AuthorizationRequired } from './AuthorizationRequired';
+import type { MetaFunction } from "@remix-run/cloudflare";
+import Header from "~/components/Header";
+import Footer from "~/components/Footer";
+import TopicPath from "~/components/TopicPath";
+import Contact2 from "~/components/top/Contact2";
+import MediumButton from "~/components/MediumButton";
+import { useScrollToAnchor } from "~/hooks";
+import { useEffect } from "react";
+import { useRouteError, isRouteErrorResponse } from "@remix-run/react";
+import { captureRemixErrorBoundaryError } from "@sentry/remix";
+import { AuthorizationRequired } from "./AuthorizationRequired";
 
 export const errorPageMeta: MetaFunction = ({ error }) => {
   const status = isRouteErrorResponse(error) ? error.status : 500;
   const title =
     status === 404
-      ? '404 Not Found | 飲食店の正社員求人・転職はエフジョブ求人'
-      : '500 Server Error | 飲食店の正社員求人・転職はエフジョブ求人';
+      ? "404 Not Found | 飲食店の正社員求人・転職はエフジョブ求人"
+      : "500 Server Error | 飲食店の正社員求人・転職はエフジョブ求人";
   return [
     { title },
     {
-      name: 'description',
-      content: '理想の転職を飲食業界のプロと一緒に実現するエフジョブ求人',
+      name: "description",
+      content: "理想の転職を飲食業界のプロと一緒に実現するエフジョブ求人",
     },
     {
-      property: 'og:title',
+      property: "og:title",
       content: title,
     },
     {
-      property: 'og:description',
-      content: '理想の転職を飲食業界のプロと一緒に実現するエフジョブ求人',
+      property: "og:description",
+      content: "理想の転職を飲食業界のプロと一緒に実現するエフジョブ求人",
     },
     {
-      property: 'og:type',
-      content: 'article',
+      property: "og:type",
+      content: "article",
     },
     {
-      property: 'og:image',
-      content: 'https://public.fjob-kyujin.com/public/ogimage.png',
+      property: "og:image",
+      content: "https://public.fjob-kyujin.com/public/ogimage.png",
     },
     {
-      property: 'og:url',
-      content: 'https://fjob-kyujin.com/',
+      property: "og:url",
+      content: "https://fjob-kyujin.com/",
     },
     {
-      name: 'twitter:card',
-      content: 'summary_large_image',
+      name: "twitter:card",
+      content: "summary_large_image",
     },
   ];
 };
@@ -67,7 +67,7 @@ const ErrorPageLayout = ({
   }, [scrollToAnchor]);
 
   const linkToTop = () => {
-    location.href = '/';
+    location.href = "/";
   };
 
   return (
@@ -107,7 +107,7 @@ const ErrorPageLayout = ({
 
 export const RootErrorBoundary = () => {
   const error = useRouteError();
-  const isProduction = process.env.NODE_ENV === 'production';
+  const isProduction = process.env.NODE_ENV === "production";
 
   if (isRouteErrorResponse(error)) {
     switch (error.status) {

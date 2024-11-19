@@ -2,7 +2,6 @@ import RecommendItem from "./RecommendItem";
 import { useEnvironment } from "~/context/EnvironmentContext";
 
 const Recommend = () => {
-
   // コンテキストから静的画像バケットのエンドポイントを取得
   const { staticImageBucketEndpoint } = useEnvironment();
 

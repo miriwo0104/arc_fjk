@@ -9,12 +9,12 @@ export const DB_CONSTANTS = {
     OCCUPATION_TYPES: 53, // 指定なし系情報を取得タイミングで排除する（search_areasのidの33を除外、occupation_typesのid53を除外）
   },
   ORDER: {
-    ASC: 'asc' as const,
+    ASC: "asc" as const,
   },
   ORDER_FIELDS: {
-    DISPLAY_ORDER: 'display_order' as const,
-    SEARCH_AREA_CATEGORY_ID: 'search_area_category_id' as const,
-    SERVICE_TYPE_CATEGORY_ID: 'service_type_category_id' as const,
-    OCCUPATION_TYPE_CATEGORY_ID: 'occupation_type_category_id' as const,
+    DISPLAY_ORDER: "display_order" as const,
+    SEARCH_AREA_CATEGORY_ID: "search_area_category_id" as const,
+    SERVICE_TYPE_CATEGORY_ID: "service_type_category_id" as const,
+    OCCUPATION_TYPE_CATEGORY_ID: "occupation_type_category_id" as const,
   },
 } as const;

@@ -1,6 +1,6 @@
-import React from 'react';
-import { useSearch } from '~/context/SearchContext';
-import type { Condition } from '~/types';
+import React from "react";
+import { useSearch } from "~/context/SearchContext";
+import type { Condition } from "~/types";
 
 type Props = {
   text: string;
@@ -43,11 +43,11 @@ const SidebarLabel: React.FC<Props> = ({ text, type, value }) => {
   return (
     <div
       onClick={handleToggle}
-      onKeyDown={(e) => e.key === 'Enter' && handleToggle()}
+      onKeyDown={(e) => e.key === "Enter" && handleToggle()}
       role="button"
       tabIndex={0}
       className={`group block rounded ${
-        selected ? 'selected' : ''
+        selected ? "selected" : ""
       } hover:bg-primary-light hover:text-primary [&.selected]:text-primary`}
     >
       <div className="flex items-center py-1 px-2 text-xs font-medium leading-[1.4]">

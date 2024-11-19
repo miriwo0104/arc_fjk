@@ -1,8 +1,8 @@
-import { useActionData, useNavigation, Form } from '@remix-run/react';
-import { useState } from 'react';
-import DotFlashing from '~/components/DotFlashing';
-import { ActionData } from '~/lib/csv/types';
-import { action } from './action';
+import { useActionData, useNavigation, Form } from "@remix-run/react";
+import { useState } from "react";
+import DotFlashing from "~/components/DotFlashing";
+import { ActionData } from "~/lib/csv/types";
+import { action } from "./action";
 
 export { action };
 
@@ -10,7 +10,7 @@ export default function Upload() {
   const [file, setFile] = useState<File | null>(null);
   const actionData = useActionData<ActionData>();
   const transition = useNavigation();
-  const isSubmitting = transition.state === 'submitting';
+  const isSubmitting = transition.state === "submitting";
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -48,14 +48,14 @@ export default function Upload() {
         <button
           type="submit"
           className={`bg-orange-500 text-white font-bold py-2 px-4 rounded w-40 h-10 flex items-center justify-center ${
-            isSubmitting ? 'cursor-not-allowed' : 'hover:bg-orange-600'
+            isSubmitting ? "cursor-not-allowed" : "hover:bg-orange-600"
           }`}
           disabled={isSubmitting}
         >
           {isSubmitting ? (
             <div className="loader ease-linear rounded-full border-4 border-t-4 border-white h-6 w-6"></div>
           ) : (
-            'アップロード'
+            "アップロード"
           )}
         </button>
         <label className="flex items-center space-x-2">

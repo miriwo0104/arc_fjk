@@ -1,10 +1,10 @@
-import React from 'react';
-import { type Dispatch } from 'react';
-import MediumButton from '../MediumButton';
-import DirectSearchModal from '../search/DirectSearchModal';
-import { useTransition } from 'react-transition-state';
-import type { Masters, Condition } from '~/types';
-import { useSearch } from '~/context/SearchContext';
+import React from "react";
+import { type Dispatch } from "react";
+import MediumButton from "../MediumButton";
+import DirectSearchModal from "../search/DirectSearchModal";
+import { useTransition } from "react-transition-state";
+import type { Masters, Condition } from "~/types";
+import { useSearch } from "~/context/SearchContext";
 
 type Props = {
   masters: Masters;
