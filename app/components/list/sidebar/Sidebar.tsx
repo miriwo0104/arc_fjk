@@ -35,7 +35,7 @@ const SearchButton: React.FC<SearchButtonProps> = ({
 const Sidebar: React.FC<Props> = ({ masters }) => {
   const [isSearching, setIsSearching] = React.useState(false);
   const navigate = useNavigate();
-  const { conditions: selectedConditions, initialState } = useSearch();
+  const { conditions, setAppliedConditions, initialState } = useSearch();
 
   // Transform category data into more usable format
   const categoryMaps = {
@@ -47,12 +47,14 @@ const Sidebar: React.FC<Props> = ({ masters }) => {
   // Handle search action
   const handleSearchClick = () => {
     setIsSearching(true);
+    setAppliedConditions(conditions);
+
     const hasConditions =
-      JSON.stringify(selectedConditions) !== JSON.stringify(initialState);
+      JSON.stringify(conditions) !== JSON.stringify(initialState);
 
     const queryParams = hasConditions
       ? `?${new URLSearchParams(
-          Object.entries(selectedConditions)
+          Object.entries(conditions)
             .filter(([_, value]) => value.length > 0)
             .reduce(
               (acc, [key, value]) => ({

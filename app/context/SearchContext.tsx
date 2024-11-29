@@ -10,10 +10,12 @@ import { Condition } from "~/types";
 // context type
 type SearchContextType = {
   conditions: Condition;
+  appliedConditions: Condition;
   addCondition: (type: keyof Condition, value: string | string[]) => void;
   removeCondition: (type: keyof Condition, value: string | string[]) => void;
   resetConditions: () => void;
   setConditions: Dispatch<React.SetStateAction<Condition>>;
+  setAppliedConditions: Dispatch<React.SetStateAction<Condition>>;
   initialState: Condition;
 };
 
@@ -36,6 +38,8 @@ export function SearchProvider({
   initialConditions?: Condition;
 }) {
   const [conditions, setConditions] = useState<Condition>(initialConditions);
+  const [appliedConditions, setAppliedConditions] =
+    useState<Condition>(initialConditions);
 
   const addCondition = (type: keyof Condition, value: string | string[]) => {
     setConditions((prev) => {
@@ -63,10 +67,12 @@ export function SearchProvider({
   };
   const value = {
     conditions,
+    appliedConditions,
     addCondition,
     removeCondition,
     resetConditions,
     setConditions,
+    setAppliedConditions,
     initialState,
   };
   return (

@@ -7,7 +7,7 @@ type Props = {
 };
 
 const SelectedArea = ({ masters }: Props) => {
-  const { conditions: listLoadConditions } = useSearch();
+  const { appliedConditions: listLoadConditions } = useSearch();
 
   const getLabelColor = (key: keyof Condition) => {
     switch (key) {
