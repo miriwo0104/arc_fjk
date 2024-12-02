@@ -1,12 +1,12 @@
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import TopSearchButton from "./TopSearchButton";
-import MediumButton from "../MediumButton";
-import LabelDeletable from "../LabelDeletable";
-import SearchModal from "../search/SearchModal";
-import { useTransition } from "react-transition-state";
-import type { Masters, Condition } from "~/types";
-import { useEnvironment } from "~/context/EnvironmentContext";
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import TopSearchButton from './TopSearchButton';
+import MediumButton from '../MediumButton';
+import LabelDeletable from '../LabelDeletable';
+import SearchModal from '../search/SearchModal';
+import { useTransition } from 'react-transition-state';
+import type { Masters, Condition } from '~/types';
+import { useEnvironment } from '~/context/EnvironmentContext';
 
 type Props = { masters: Masters };
 
@@ -99,7 +99,7 @@ const TopSearch: React.FC<Props> = (props) => {
     Object.keys(conditions).forEach((key) => {
       const value = conditions[key as keyof Condition];
       if (value.length > 0) {
-        params.append(key, value.join(","));
+        params.append(key, value.join(','));
       }
     });
     return params.toString();
@@ -110,7 +110,7 @@ const TopSearch: React.FC<Props> = (props) => {
     setIsSearching(true);
     const queryParams =
       JSON.stringify(selectedConditions) === JSON.stringify(initialState)
-        ? ""
+        ? ''
         : `?${generateQueryParams(selectedConditions)}`;
 
     navigate(`/list${queryParams}`);
@@ -125,10 +125,20 @@ const TopSearch: React.FC<Props> = (props) => {
       <section className="relative z-10 -mt-4 mb-16 px-4 drop-shadow-lg md:-mt-14 md:mb-18 md:px-7">
         <div className="relative max-w-[400px] mx-auto px-3 py-8 rounded-2xl bg-primary-light z-10 overflow-hidden md:max-w-[1040px] md:px-6 lg:px-14 md:pt-6 md:pb-9 md:rounded-tr-lg md:rounded-tl-lg">
           <div className="absolute -right-5 -top-5 w-[100px] md:top-[-60px] md:right-[-36px] md:w-[233px]">
-            <img src={`${staticImageBucketEndpoint}/public/top/search-bg-1.webp`} width="233" height="289" alt="" />
+            <img
+              src={`${staticImageBucketEndpoint}/public/top/search-bg-1.webp`}
+              width="233"
+              height="289"
+              alt=""
+            />
           </div>
           <div className="absolute -left-4 -bottom-1 w-[90px] md:bottom-[-70px] md:left-[144px] md:w-[144px]">
-            <img src={`${staticImageBucketEndpoint}/public/top/search-bg-2.webp`} width="144" height="165" alt="" />
+            <img
+              src={`${staticImageBucketEndpoint}/public/top/search-bg-2.webp`}
+              width="144"
+              height="165"
+              alt=""
+            />
           </div>
           <div className="relative">
             <div className="text-center">
@@ -160,6 +170,7 @@ const TopSearch: React.FC<Props> = (props) => {
               {/* PC用[この条件で検索する]ボタン start */}
               <div className="sp:hidden text-center max-w-[210px] [&_button]:w-full [&_button]:px-1 [&_button]:py-4 [&_button]:text-base">
                 <MediumButton
+                  id="search_cv"
                   text="この条件で検索する"
                   handler={handleSearchClick}
                   disabled={isSearching}
@@ -177,26 +188,26 @@ const TopSearch: React.FC<Props> = (props) => {
                 <dd className="[&>div]:m-2 md:[&>div]:m-1">
                   {Object.keys(selectedConditions).map((key) => {
                     const labelColor =
-                      key === "occupation_type_ids"
-                        ? "primary"
-                        : key === "service_type_ids"
-                        ? "secondary"
-                        : key === "search_area_ids"
-                        ? "tertiary"
-                        : "default";
+                      key === 'occupation_type_ids'
+                        ? 'primary'
+                        : key === 'service_type_ids'
+                        ? 'secondary'
+                        : key === 'search_area_ids'
+                        ? 'tertiary'
+                        : 'default';
                     return selectedConditions[key as keyof Condition].map(
                       (id) => {
                         let text = id;
-                        if (key === "occupation_type_ids") {
+                        if (key === 'occupation_type_ids') {
                           text =
                             masters.occupationTypes.find(
                               (item) => item.id === id
                             )?.name || id;
-                        } else if (key === "service_type_ids") {
+                        } else if (key === 'service_type_ids') {
                           text =
                             masters.serviceTypes.find((item) => item.id === id)
                               ?.name || id;
-                        } else if (key === "search_area_ids") {
+                        } else if (key === 'search_area_ids') {
                           text =
                             masters.searchAreas.find((item) => item.id === id)
                               ?.name || id;
@@ -220,6 +231,7 @@ const TopSearch: React.FC<Props> = (props) => {
             {/* SP用[この条件で検索する]ボタン start */}
             <div className="md:hidden mt-4 text-center max-w-[280px] mx-auto [&_button]:w-full">
               <MediumButton
+                id="search_cv"
                 text="この条件で検索する"
                 handler={handleSearchClick}
                 disabled={isSearching}

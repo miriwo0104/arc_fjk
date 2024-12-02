@@ -1,10 +1,10 @@
-import React from "react"; // TODO: あれ？ import { useLoaderData } from "@remix-run/react";じゃないか？
-import Contact1Button from "./Contact1Button";
-import Contact1Item from "./Contact1Item";
-import DirectSearchModal from "../search/DirectSearchModal";
-import { useTransition } from "react-transition-state";
-import type { Masters, Condition } from "~/types";
-import { useEnvironment } from "~/context/EnvironmentContext";
+import React from 'react'; // TODO: あれ？ import { useLoaderData } from "@remix-run/react";じゃないか？
+import Contact1Button from './Contact1Button';
+import Contact1Item from './Contact1Item';
+import DirectSearchModal from '../search/DirectSearchModal';
+import { useTransition } from 'react-transition-state';
+import type { Masters, Condition } from '~/types';
+import { useEnvironment } from '~/context/EnvironmentContext';
 
 type Props = { masters: Masters };
 
@@ -92,7 +92,9 @@ const Contact1: React.FC<Props> = (props) => {
     <>
       <div className="md:my-[104px] md:px-7">
         <div className="md:max-w-[1040px] md:mx-auto">
-          <section className={`py-14 px-4 bg-[url(https://public.fjob-kyujin.com/public/top/contact1-bg-orange_sp.webp)] bg-[length:480px_auto] bg-repeat md:pt-12 md:pb-[30px] md:px-10 md:bg-[url(https://public.fjob-kyujin.com/public/top/contact1-bg-orange_pc.webp)] md:bg-[length:1110px_auto] md:rounded-3xl`}>
+          <section
+            className={`py-14 px-4 bg-[url(https://public.fjob-kyujin.com/public/top/contact1-bg-orange_sp.webp)] bg-[length:480px_auto] bg-repeat md:pt-12 md:pb-[30px] md:px-10 md:bg-[url(https://public.fjob-kyujin.com/public/top/contact1-bg-orange_pc.webp)] md:bg-[length:1110px_auto] md:rounded-3xl`}
+          >
             <div className="mb-8 text-center md:mb-10">
               <h2 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-[40px] md:leading-[1.3]">
                 あなたに合うやり方で、
@@ -122,6 +124,7 @@ const Contact1: React.FC<Props> = (props) => {
                 </p>
                 <div className="mt-4 text-center md:mt-5">
                   <Contact1Button
+                    id="fjob_cv"
                     color="primary"
                     text="エフジョブのサイトへ"
                     icon="exlink"
@@ -152,7 +155,9 @@ const Contact1: React.FC<Props> = (props) => {
               </Contact1Item>
             </div>
           </section>
-          <section className={`py-14 px-4 bg-[url(https://public.fjob-kyujin.com/public/top/contact1-bg-green_sp.webp)] bg-[length:480px_auto] bg-repeat md:mt-20 md:pt-12 md:pb-[30px] md:px-10 md:bg-[url(https://public.fjob-kyujin.com/public/top/contact1-bg-green_pc.webp)] md:bg-[length:1110px_auto] md:rounded-3xl`}>
+          <section
+            className={`py-14 px-4 bg-[url(https://public.fjob-kyujin.com/public/top/contact1-bg-green_sp.webp)] bg-[length:480px_auto] bg-repeat md:mt-20 md:pt-12 md:pb-[30px] md:px-10 md:bg-[url(https://public.fjob-kyujin.com/public/top/contact1-bg-green_pc.webp)] md:bg-[length:1110px_auto] md:rounded-3xl`}
+          >
             <div className="mb-8 text-center">
               <h2 className="relative inline-block text-white text-[28px] leading-normal font-black md:text-[40px] md:leading-[1.3]">
                 LINE公式
@@ -180,6 +185,7 @@ const Contact1: React.FC<Props> = (props) => {
                 </p>
                 <div className="mt-4 text-center">
                   <Contact1Button
+                    id="line_cv"
                     color="green"
                     text="LINEでお友達登録"
                     icon="exlink"
