@@ -111,9 +111,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
     <html lang="ja">
       <head>
         <MetaTags isProduction={isProduction} />
+        <GoogleTagManager isProduction={isProduction} gtmId={GTM.ID} />
       </head>
       <body>
-        <GoogleTagManager isProduction={isProduction} gtmId={GTM.ID} />
+        {isProduction && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${GTM.ID}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+              title="Google Tag Manager"
+            />
+          </noscript>
+        )}
         <EnvironmentProvider
           staticImageBucketEndpoint={staticImageBucketEndpoint}
         >
