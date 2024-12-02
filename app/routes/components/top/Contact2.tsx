@@ -1,9 +1,8 @@
-import Contact1Button from "./Contact1Button";
-import Contact2Item from "./Contact2Item";
-import { useEnvironment } from "~/context/EnvironmentContext";
+import Contact1Button from './Contact1Button';
+import Contact2Item from './Contact2Item';
+import { useEnvironment } from '~/context/EnvironmentContext';
 
 const Contact2 = () => {
-
   // コンテキストから静的画像バケットのエンドポイントを取得
   const { staticImageBucketEndpoint } = useEnvironment();
 
@@ -58,6 +57,7 @@ const Contact2 = () => {
             </p>
             <div className="mt-3 text-center md:mt-6">
               <Contact1Button
+                id="fjob_cv"
                 text="エフジョブのサイトへ"
                 icon="exlink"
                 linkUrl="https://www.fs-job.net/"
@@ -80,6 +80,7 @@ const Contact2 = () => {
             </p>
             <div className="mt-3 text-center md:mt-6">
               <Contact1Button
+                id="line_cv"
                 text="LINEでお友達登録"
                 icon="exlink"
                 linkUrl="https://liff.line.me/2001887498-qlJngzxn/landing?follow=%40qyf0197v&lp=M3Sz1b&liff_id=2001887498-qlJngzxn"

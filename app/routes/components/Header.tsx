@@ -25,13 +25,19 @@ const Header: React.FC<Props> = (props) => {
 
   return (
     <>
-      { props.page === "top" && 
+      {props.page === "top" && (
         <div className="fixed top-0 left-0 w-full bg-white z-[31]">
-          <a href="https://www.fs-job.net/contact_corporate/" target="_blank" rel="noopener" className="block py-2.5 px-1 bg-primary text-[10px] text-center font-bold transition-[background] underline md:text-xs hover:bg-opacity-80 hover:no-underline">
+          <a
+            id="fjob_corporation"
+            href="https://www.fs-job.net/contact_corporate/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block py-2.5 px-1 bg-primary text-[10px] text-center font-bold transition-[background] underline md:text-xs hover:bg-opacity-80 hover:no-underline"
+          >
             掲載費無料！飲食業界の求人・採用のお問い合わせはこちらから。
           </a>
         </div>
-      }
+      )}
       <HideSticky placement="top">
         <header
           className={`group sticky top-0 bg-white z-30 ${
@@ -42,7 +48,9 @@ const Header: React.FC<Props> = (props) => {
         >
           <div className="flex items-center h-[88px] pl-4 md:h-[112px] md:pl-14">
             <div>
-              <h1 className="mb-1 text-xs text-tertiary group-[.top]:text-white group-[.scrolled]:!text-tertiary font-bold leading-snug sp:origin-bottom-left sp:scale-75 md:mb-2">飲食店の正社員求人・転職はエフジョブ求人</h1>
+              <h1 className="mb-1 text-xs text-tertiary group-[.top]:text-white group-[.scrolled]:!text-tertiary font-bold leading-snug sp:origin-bottom-left sp:scale-75 md:mb-2">
+                飲食店の正社員求人・転職はエフジョブ求人
+              </h1>
               <a href="/" className="block">
                 <span className="block w-[158px] md:w-[220px]">
                   <img
@@ -68,7 +76,9 @@ const Header: React.FC<Props> = (props) => {
       <div ref={ref} className="absolute top-[500px]"></div>
       <button
         onClick={() => transitionToggle(true)}
-        className={`fixed right-2 z-30 md:right-14 ${props.page === "top" ? "top-11 md:top-12" : "top-2 md:top-4"}`}
+        className={`fixed right-2 z-30 md:right-14 ${
+          props.page === "top" ? "top-11 md:top-12" : "top-2 md:top-4"
+        }`}
       >
         <span className="flex items-center justify-center rounded-full bg-primary w-[72px] aspect-square md:w-20">
           <span className="block">
