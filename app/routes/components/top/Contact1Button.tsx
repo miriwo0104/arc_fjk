@@ -1,5 +1,5 @@
-import React from "react";
-import { Link } from "@remix-run/react";
+import React from 'react';
+import { Link } from '@remix-run/react';
 
 type Props = {
   color: string;
@@ -7,6 +7,7 @@ type Props = {
   linkUrl?: string;
   icon: string;
   isTargetBlank?: boolean;
+  id?: string;
   handler?: React.MouseEventHandler<HTMLButtonElement>;
 };
 
@@ -14,6 +15,7 @@ const Contact1Button: React.FC<Props> = (props) => {
   if (props.linkUrl && props.isTargetBlank) {
     return (
       <Link
+        id={props.id}
         to={props.linkUrl}
         target="_blank"
         rel="noreferrer"
