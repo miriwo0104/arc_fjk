@@ -11,7 +11,7 @@ import { isbot } from "isbot";
 import { renderToReadableStream } from "react-dom/server";
 
 export function handleError(error, { request }) {
-  Sentry.captureRemixServerException(error, 'remix.server', request, true);
+  Sentry.captureRemixServerException(error, "remix.server", request, true);
 }
 
 export default async function handleRequest(
@@ -41,7 +41,7 @@ export default async function handleRequest(
   }
 
   responseHeaders.set("Content-Type", "text/html");
-  responseHeaders.set('WWW-Authenticate', 'basic');
+  responseHeaders.set("WWW-Authenticate", "basic");
   return new Response(body, {
     headers: responseHeaders,
     status: responseStatusCode,

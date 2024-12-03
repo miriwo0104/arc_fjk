@@ -1,0 +1,168 @@
+import type { LoaderFunctionArgs } from "@remix-run/cloudflare";
+import { getCurrentEnvironment } from "~/utils/GetCurrentEnvironment";
+
+const PAGE_SIZE = 20;
+
+// Validation functions
+const isValidIdArray = (arr: number[]) =>
+  arr.every((id) => Number.isInteger(id) && id > 0);
+const isValidPage = (page: number) => Number.isInteger(page) && page > 0;
+
+const isValidIds = (ids: number[], validIds: number[]) =>
+  ids.every((id) => validIds.includes(id));
+
+export async function loader({ request, context }: LoaderFunctionArgs) {
+  const url = new URL(request.url);
+  const currentDomain = url.hostname;
+  const currentEnvironment = getCurrentEnvironment(currentDomain);
+
+  // Get and parse query parameters
+  const params = {
+    occupationTypeIds:
+      url.searchParams.get("occupation_type_ids")?.split(",").map(Number) || [],
+    searchAreaIds:
+      url.searchParams.get("search_area_ids")?.split(",").map(Number) || [],
+    serviceTypeIds:
+      url.searchParams.get("service_type_ids")?.split(",").map(Number) || [],
+    page: Number(url.searchParams.get("page")) || 1,
+  };
+
+  // Validate query parameters structure
+  if (
+    !isValidIdArray(params.occupationTypeIds) ||
+    !isValidIdArray(params.searchAreaIds) ||
+    !isValidIdArray(params.serviceTypeIds) ||
+    !isValidPage(params.page)
+  ) {
+    throw new Response("Invalid query parameters", { status: 400 });
+  }
+
+  const jobsWhereCondition = {
+    ...(params.occupationTypeIds.length > 0 && {
+      occupation_type_id: {
+        in: params.occupationTypeIds,
+      },
+    }),
+    access_level: 1,
+    is_company_not_public: 0,
+    title: {
+      not: "-",
+    },
+    salary_min: {
+      not: 0,
+    },
+    prefecture_id: {
+      not: 48,
+    },
+    search_area_id: {
+      not: 33,
+      ...(params.searchAreaIds.length > 0 && {
+        in: params.searchAreaIds,
+      }),
+    },
+    job_service_types: {
+      some: {
+        ...(params.serviceTypeIds.length > 0 && {
+          service_type_id: {
+            in: params.serviceTypeIds,
+          },
+        }),
+      },
+    },
+  };
+
+  try {
+    // Validate IDs against master data
+    const [validOccupationTypeIds, validSearchAreaIds, validServiceTypeIds] =
+      await Promise.all([
+        context.db.occupation_types
+          .findMany({ select: { id: true } })
+          .then((data) => data.map((item) => item.id)),
+        context.db.search_areas
+          .findMany({ select: { id: true } })
+          .then((data) => data.map((item) => item.id)),
+        context.db.service_types
+          .findMany({ select: { id: true } })
+          .then((data) => data.map((item) => item.id)),
+      ]);
+
+    if (
+      !isValidIds(params.occupationTypeIds, validOccupationTypeIds) ||
+      !isValidIds(params.searchAreaIds, validSearchAreaIds) ||
+      !isValidIds(params.serviceTypeIds, validServiceTypeIds)
+    ) {
+      throw new Response("Invalid query parameters", { status: 400 });
+    }
+
+    // Fetch all required data
+    const [
+      searchAreaCategories,
+      searchAreas,
+      serviceTypeCategories,
+      serviceTypes,
+      occupationTypeCategories,
+      occupationTypes,
+      pagingJobs,
+      jobsCount,
+    ] = await Promise.all([
+      context.db.search_area_categories.findMany(),
+      context.db.search_areas.findMany({
+        where: { id: { not: 33 } },
+        orderBy: [{ search_area_category_id: "asc" }, { display_order: "asc" }],
+      }),
+      context.db.service_type_categories.findMany(),
+      context.db.service_types.findMany({
+        orderBy: [
+          { service_type_category_id: "asc" },
+          { display_order: "asc" },
+        ],
+      }),
+      context.db.occupation_type_categories.findMany(),
+      context.db.occupation_types.findMany({
+        where: { id: { not: 53 } },
+        orderBy: [
+          { occupation_type_category_id: "asc" },
+          { display_order: "asc" },
+        ],
+      }),
+      context.db.jobs.findMany({
+        where: jobsWhereCondition,
+        orderBy: [{ last_update_datetime: "desc" }],
+        include: {
+          prefectures: true,
+          occupation_types: true,
+          job_service_types: {
+            include: {
+              service_types: true,
+            },
+          },
+        },
+        skip: (params.page - 1) * PAGE_SIZE,
+        take: PAGE_SIZE,
+      }),
+      context.db.jobs.count({
+        where: jobsWhereCondition,
+      }),
+    ]);
+
+    return {
+      parameterOccupationTypeIds: params.occupationTypeIds,
+      parameterSearchAreaIds: params.searchAreaIds,
+      parameterServiceTypeIds: params.serviceTypeIds,
+      searchAreaCategories,
+      searchAreas,
+      serviceTypeCategories,
+      serviceTypes,
+      occupationTypeCategories,
+      occupationTypes,
+      pagingJobs,
+      jobsCount,
+      currentPage: params.page,
+      currentEnvironment,
+      pageSize: PAGE_SIZE,
+    };
+  } catch (error) {
+    console.error("Failed to load masters and jobs:", error);
+    throw new Response("Internal Server Error", { status: 500 });
+  }
+}
