@@ -2,18 +2,21 @@
 // by running `wrangler types`
 
 interface Env {
-	BASIC_AUTH_ID: string;
-	BASIC_AUTH_PASS: string;
-	BUCKET: R2Bucket;
-	DB: D1Database;
-	db: D1Database;
-	ENVIRONMENT: string
+  BASIC_AUTH_ID: string;
+  BASIC_AUTH_PASS: string;
+  BUCKET: R2Bucket;
+  DB: D1Database;
+  db: D1Database;
+  ENVIRONMENT: string;
 }
 
+// NOTE: このファイルはwrangler.tomlの内容を使ってコマンドで自動生成される
+// NOTE: 直接人が修正しないこと
+// TODO: 下記の記載は別の場所に記載する予定
 interface D1Database {
-	[tableName: string]: {
-		deleteMany: <T>(filter?: Partial<T>) => Promise<T[]>;
-		create: <T>(data: T) => Promise<T>;
-		createMany: <T>(data: T[]) => Promise<{ count: number }>;
-	};
+  [tableName: string]: {
+    deleteMany: <T>(filter?: Partial<T>) => Promise<T[]>;
+    create: <T>(data: T) => Promise<T>;
+    createMany: <T>(data: T[]) => Promise<{ count: number }>;
+  };
 }

@@ -1,17 +1,12 @@
-export function getCurrentEnvironment(currentDomain: string) {
-  let currentEnvironment = '';
+import { Environments, Environment } from "~/types";
 
+export function getCurrentEnvironment(currentDomain: string): Environment {
   switch (currentDomain) {
-    case 'fjob-kyujin.com':
-      currentEnvironment = 'production';
-      break;
-    case 'localhost':
-      currentEnvironment = 'local';
-      break;
+    case "fjob-kyujin.com":
+      return Environments.PRODUCTION;
+    case "localhost":
+      return Environments.LOCAL;
     default:
-      currentEnvironment = 'preview';
-      break;
+      return Environments.PREVIEW;
   }
-
-  return currentEnvironment;
 }
