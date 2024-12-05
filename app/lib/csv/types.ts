@@ -6,6 +6,11 @@ export interface ValidationError {
   message: string;
 }
 
+export interface ValidationResult {
+  validRows: string[][];
+  errors: ValidationError[];
+}
+
 export type ActionSuccessData = {
   success: true;
   data: {
