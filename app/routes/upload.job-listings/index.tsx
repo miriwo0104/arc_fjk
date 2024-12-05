@@ -1,7 +1,8 @@
+// index.tsx
 import { useActionData, useNavigation, Form } from "@remix-run/react";
 import { useState } from "react";
 import DotFlashing from "~/components/DotFlashing";
-import { ActionData } from "~/lib/csv/types";
+import { ActionData, ValidationError } from "~/lib/csv/types";
 import { action } from "./action";
 
 export { action };
@@ -18,101 +19,167 @@ export default function Upload() {
     }
   };
 
+  const renderValidationErrors = (errors: Array<ValidationError>) => {
+    const groupedErrors = errors.reduce(
+      (
+        acc: Record<
+          string,
+          {
+            rowNumber: number;
+            jobId: string;
+            messages: string[];
+          }
+        >,
+        error
+      ) => {
+        const key = `${error.rowNumber}-${error.jobId}`;
+        if (!acc[key]) {
+          acc[key] = {
+            rowNumber: error.rowNumber,
+            jobId: error.jobId,
+            messages: [],
+          };
+        }
+        acc[key].messages.push(error.message);
+        return acc;
+      },
+      {}
+    );
+    return (
+      <div className="w-full mt-4 p-4 bg-red-50 border border-red-200 rounded">
+        <h3 className="text-red-700 font-semibold mb-2 text-left">
+          検証エラー:
+        </h3>
+        <div className="overflow-x-auto">
+          <table className="min-w-full">
+            <thead>
+              <tr className="bg-red-50">
+                <th className="py-2 px-4 border text-center text-sm font-semibold text-red-700 w-24">
+                  行数
+                </th>
+                <th className="py-2 px-4 border text-center text-sm font-semibold text-red-700 w-40">
+                  求人ID
+                </th>
+                <th className="py-2 px-4 border text-left text-sm font-semibold text-red-700">
+                  エラーメッセージ
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.values(groupedErrors).map((group, index) => (
+                <tr key={index}>
+                  <td className="py-2 px-4 border text-center text-sm text-red-600">
+                    {group.rowNumber}
+                  </td>
+                  <td className="py-2 px-4 border text-center text-sm text-red-600">
+                    {group.jobId}
+                  </td>
+                  <td className="py-2 px-4 border text-left text-sm text-red-600">
+                    {group.messages.map((message, msgIndex) => (
+                      <div key={msgIndex}>{message}</div>
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    );
+  };
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen">
-      <h1 className="text-3xl font-bold mb-4 text-center">
-        <span className="pb-1">エフジョブ</span>
-        <br />
-        <span className="">求人リストのCSVアップロード</span>
-      </h1>
-      <Form
-        method="post"
-        encType="multipart/form-data"
-        className="flex flex-col items-center space-y-4 w-full md:w-1/2"
-        data-discover="true"
-      >
-        <label
-          htmlFor="file"
-          className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded cursor-pointer w-40 flex items-center justify-center"
+    <div className="flex flex-col items-center justify-center py-8 min-h-screen">
+      <div className="w-full max-w-2xl px-4">
+        <h1 className="text-3xl font-bold mb-8 text-center">
+          <span className="block">エフジョブ</span>
+          <span className="block mt-2">求人リストのCSVアップロード</span>
+        </h1>
+
+        <Form
+          method="post"
+          encType="multipart/form-data"
+          className="flex flex-col items-center space-y-4"
+          data-discover="true"
         >
-          ファイルを選択
-          <input
-            id="file"
-            type="file"
-            name="file"
-            accept=".csv"
-            onChange={handleFileChange}
-            className="hidden"
-          />
-        </label>
-        <button
-          type="submit"
-          className={`bg-orange-500 text-white font-bold py-2 px-4 rounded w-40 h-10 flex items-center justify-center ${
-            isSubmitting ? "cursor-not-allowed" : "hover:bg-orange-600"
-          }`}
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? (
-            <div className="loader ease-linear rounded-full border-4 border-t-4 border-white h-6 w-6"></div>
-          ) : (
-            "アップロード"
-          )}
-        </button>
-        <label className="flex items-center space-x-2">
-          <input type="checkbox" name="truncate" className="form-checkbox" />
-          <span>求人リストを空にしてから、データを入れる</span>
-        </label>
-        <p className="flex items-center space-x-2">
-          ※エフジョブ求人に登録にtrueが入っていない行はインポートされません
-        </p>
-      </Form>
-      <div className="relative mt-4 w-full md:w-1/2">
-        <div className="h-16 flex items-center justify-center">
-          {file && (
-            <div className="text-center">
-              <h2 className="text-xl font-bold">選択されたファイル:</h2>
-              <p>{file.name}</p>
-            </div>
-          )}
-        </div>
-        <div className="h-16 flex items-center justify-center">
-          {isSubmitting && (
-            <div className="text-center">
-              <p>
-                アップロード中です。少々時間がかかることがあります
-                <DotFlashing />
-              </p>
-            </div>
-          )}
-          {actionData && !isSubmitting && (
-            <div className="text-center w-full">
-              {actionData.success && actionData.data.parsedData && (
-                <p className="text-green text-center font-bold">
-                  {actionData.data.parsedData.length}
-                  件のデータが保存されました。
-                </p>
-              )}
-              {actionData.success && actionData.data.skipped.length > 0 && (
-                <p className="text-yellow-400 text-center font-bold">
-                  {actionData.data.skipped.length}
-                  件のデータがスキップされました。
-                </p>
-              )}
-              {!actionData.success && actionData.data && (
-                <div className="text-red-500 text-center font-bold">
-                  <div className="overflow-auto mt-14 max-h-32 p-4 bg-white shadow-lg">
-                    <p>{actionData.data}</p>
-                    {actionData.stack && (
-                      <pre className="text-xs text-left whitespace-pre-wrap">
-                        {actionData.stack}
-                      </pre>
-                    )}
-                  </div>
+          <label
+            htmlFor="file"
+            className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded cursor-pointer w-40 flex items-center justify-center"
+          >
+            ファイルを選択
+            <input
+              id="file"
+              type="file"
+              name="file"
+              accept=".csv"
+              onChange={handleFileChange}
+              className="hidden"
+            />
+          </label>
+
+          <button
+            type="submit"
+            className={`bg-orange-500 text-white font-bold py-2 px-4 rounded w-40 h-10 flex items-center justify-center ${
+              isSubmitting ? "cursor-not-allowed" : "hover:bg-orange-600"
+            }`}
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? (
+              <div className="loader ease-linear rounded-full border-4 border-t-4 border-white h-6 w-6"></div>
+            ) : (
+              "アップロード"
+            )}
+          </button>
+
+          <label className="flex items-center space-x-2">
+            <input type="checkbox" name="truncate" className="form-checkbox" />
+            <span>求人リストを空にしてから、データを入れる</span>
+          </label>
+
+          <p className="text-sm text-gray-600">
+            ※エフジョブ求人に登録にtrueが入っていない行はインポートされません
+          </p>
+        </Form>
+
+        {/* File selection display */}
+        {file && (
+          <div className="mt-4 text-center">
+            <h2 className="text-xl font-bold">選択されたファイル:</h2>
+            <p>{file.name}</p>
+          </div>
+        )}
+
+        {/* Loading state */}
+        {isSubmitting && (
+          <div className="mt-4 text-center">
+            <p>
+              アップロード中です。少々時間がかかることがあります
+              <DotFlashing />
+            </p>
+          </div>
+        )}
+
+        {/* Results and Errors */}
+        {actionData && !isSubmitting && (
+          <div className="text-center w-full mt-4">
+            {actionData.success && (
+              <div className="space-y-4">
+                <div className="p-4 bg-green-50 border border-green-200 rounded">
+                  <p className="text-green-700 text-center font-semibold">
+                    {actionData.data.parsedData.length}
+                    件のデータが保存されました。
+                  </p>
                 </div>
-              )}
-            </div>
-          )}
-        </div>
+                {actionData.data.validationErrors &&
+                  actionData.data.validationErrors.length > 0 &&
+                  renderValidationErrors(actionData.data.validationErrors)}
+              </div>
+            )}
+            {!actionData.success &&
+              actionData.isValidationError &&
+              renderValidationErrors(actionData.data as ValidationError[])}
+          </div>
+        )}
       </div>
     </div>
   );
