@@ -1,12 +1,13 @@
 import type { ActionFunctionArgs } from "@remix-run/cloudflare";
 import { parseCSV } from "~/lib/csv/parser";
+import { splitCsvText } from "~/lib/csv/converters";
+import { CsvValidationService } from "~/lib/csv/validation";
 import { createJobs, truncateJobs } from "~/lib/csv/database";
 import {
   makeNameAndIdList,
   makeIdList,
   createPrefIdAndSpecificSearchAreaId,
 } from "~/utils/listHelpers";
-import { splitCsvText } from "~/lib/csv/converters";
 import {
   ActionData,
   CsvKeysAndTableColumns,
@@ -15,7 +16,6 @@ import {
   Connectable,
   Skipped,
 } from "~/lib/csv/types";
-import { CsvValidationService } from "~/lib/csv/validation";
 
 let skipped: Skipped = [];
 
