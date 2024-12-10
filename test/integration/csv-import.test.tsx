@@ -2,16 +2,22 @@ import { createRemixStub } from "@remix-run/testing";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, vi } from "vitest";
+import { csvFieldDefinitions } from "~/lib/csv/fieldDefinitions";
 import Upload, { action } from "~/routes/upload.job-listings";
 
 describe("CSV Import Feature", () => {
-  // valid CSV
-  const validCSVContent = `求人ID,求人キー,募集ステータス,企業名などの情報非公開,ピックアップ求人,求人タイトル,取引先名,募集職種,月給_下限,月給の表示形式【編集不要】,勤務地住所(都道府県),勤務地住所(市区郡),エフジョブ求人に登録
-JOB001,KEY001,募集中,false,true,テストエンジニア,テスト株式会社,エンジニア,300000,範囲表示,13,渋谷区,true`;
+  // Generate CSV headers from csvFieldDefinitions
+  const csvHeaders = Object.keys(csvFieldDefinitions).concat([
+    "エフジョブ求人に登録",
+  ]);
 
-  // missing fiels CSV
-  const invalidCSVContent = `求人ID,求人キー
-JOB001,KEY001`;
+  // Simple valid CSV string
+  const validCSVContent = `${csvHeaders.join(
+    ","
+  )}\nJOB001,KEY001,募集中,false,true,テストエンジニア,テスト株式会社,エンジニア,300000,範囲表示,13,渋谷区,true`;
+
+  // Invalid CSV with missing fields
+  const invalidCSVContent = `求人ID,求人キー,エフジョブ求人に登録\nJOB001,KEY001,true`;
 
   // mock context
   const mockContext = {

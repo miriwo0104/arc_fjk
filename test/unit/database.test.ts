@@ -1,5 +1,9 @@
 import { beforeEach, describe, it, vi } from "vitest";
-import { createJobs, truncateJobs, truncateTable } from "~/lib/csv/database";
+import {
+  createJobs,
+  deleteAllJobs,
+  deleteAllFromTable,
+} from "~/lib/csv/database";
 
 describe("Csv database operation", () => {
   let mockDb: {
@@ -28,23 +32,23 @@ describe("Csv database operation", () => {
     };
   });
 
-  describe("truncateTable", () => {
+  describe("deleteAllFromTable", () => {
     it("should call deleteMany on the specified table", async () => {
-      await truncateTable(mockContext as any, "jobs");
+      await deleteAllFromTable(mockContext as any, "jobs");
       expect(mockContext.db.jobs.deleteMany).toHaveBeenCalledWith({});
     });
 
     it("should handle errors", async () => {
       mockContext.db.jobs.deleteMany.mockRejectedValue(new Error("DB Error"));
-      await expect(truncateTable(mockContext as any, "jobs")).rejects.toThrow(
-        "DB Error"
-      );
+      await expect(
+        deleteAllFromTable(mockContext as any, "jobs")
+      ).rejects.toThrow("DB Error");
     });
   });
 
-  describe("truncateJobs", () => {
-    it("should truncate both jobs and job_service_types tables", async () => {
-      await truncateJobs(mockContext as any);
+  describe("deleteAllJobs", () => {
+    it("should delete both jobs and job_service_types tables", async () => {
+      await deleteAllJobs(mockContext as any);
       expect(mockContext.db.job_service_types.deleteMany).toHaveBeenCalledWith(
         {}
       );

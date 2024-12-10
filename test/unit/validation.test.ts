@@ -1,68 +1,43 @@
 import { afterEach, beforeEach, describe, expect, vi } from "vitest";
 import { CsvValidationService } from "@lib/csv/validation";
+import { csvFieldDefinitions } from "~/lib/csv/fieldDefinitions";
 
 describe("CsvValidationService", () => {
   let mockDb: any;
   let validationService: CsvValidationService;
+  const validHeaders = Object.keys(csvFieldDefinitions);
+  const validRowData = [
+    "JOB001",
+    "KEY001",
+    "募集中",
+    "false",
+    "true",
+    "テストエンジニア",
+    "テスト株式会社",
+    "エンジニア",
+    "300000",
+    "範囲表示",
+    "13",
+    "渋谷区",
+  ];
+
+  const validRowObject = validHeaders.reduce((obj, header, index) => {
+    obj[header] = validRowData[index];
+    return obj;
+  }, {});
 
   beforeEach(() => {
     mockDb = {
       jobs: {
-        findFirst: vi.fn().mockReturnValue(null),
+        findMany: vi.fn().mockResolvedValue([]),
       },
     };
     validationService = new CsvValidationService(mockDb);
   });
 
   describe("validationRow", () => {
-    const validHeaders = [
-      "求人ID",
-      "求人キー",
-      "募集ステータス",
-      "企業名などの情報非公開",
-      "ピックアップ求人",
-      "求人タイトル",
-      "取引先名",
-      "募集職種",
-      "月給_下限",
-      "月給の表示形式【編集不要】",
-      "勤務地住所(都道府県)",
-      "勤務地住所(市区郡)",
-    ];
-
-    const validRowData = [
-      "JOB001",
-      "KEY001",
-      "募集中",
-      "false",
-      "true",
-      "テストエンジニア",
-      "テスト株式会社",
-      "エンジニア",
-      "300000",
-      "範囲表示",
-      "13",
-      "渋谷区",
-    ];
-
-    const validRowObject = {
-      求人ID: "JOB001",
-      求人キー: "KEY001",
-      募集ステータス: "募集中",
-      企業名などの情報非公開: "false",
-      ピックアップ求人: "true",
-      求人タイトル: "テストエンジニア",
-      取引先名: "テスト株式会社",
-      募集職種: "エンジニア",
-      月給_下限: "300000",
-      "月給の表示形式【編集不要】": "範囲表示",
-      "勤務地住所(都道府県)": "13",
-      "勤務地住所(市区郡)": "渋谷区",
-    };
-
     it("should validate a valid row without errors", async () => {
-      validationService = new CsvValidationService(mockDb);
-      mockDb.jobs.findFirst.mockReturnValue(null);
+      await validationService["loadExistingJobs"]();
 
       const result = await validationService.validateRow(
         validRowData,
@@ -73,13 +48,13 @@ describe("CsvValidationService", () => {
 
       expect(result.isValid).toBe(true);
       expect(result.errors).toHaveLength(0);
-
-      expect(mockDb.jobs.findFirst).toHaveBeenCalledTimes(2);
+      expect(mockDb.jobs.findMany).toHaveBeenCalledWith({
+        select: { job_id: true, job_key: true },
+      });
     });
 
     it("should detect missing required columns", async () => {
-      validationService = new CsvValidationService(mockDb);
-      const incompleteHeaders = ["求人ID", "求人キー"];
+      const incompleteHeaders = validHeaders.slice(0, 2);
 
       const result = await validationService.validateRow(
         validRowData,
@@ -89,13 +64,13 @@ describe("CsvValidationService", () => {
       );
 
       expect(result.isValid).toBe(false);
-      expect(result.errors).toHaveLength(10); // 12 required fields - 2 provided
+      expect(result.errors).toHaveLength(validHeaders.length - 2); // 12 required fields - 2 provided
       expect(result.errors[0].message).toContain("カラムが存在しません");
     });
 
     it("should detect empty required fields", async () => {
-      validationService = new CsvValidationService(mockDb);
-      const rowWithEmptyFields = { ...validRowObject, 求人ID: "" };
+      const rowWithEmptyFields = { ...validRowObject };
+      rowWithEmptyFields["求人ID"] = "";
 
       const result = await validationService.validateRow(
         validRowData,
@@ -106,12 +81,17 @@ describe("CsvValidationService", () => {
 
       expect(result.isValid).toBe(false);
       expect(result.errors).toHaveLength(1);
-      expect(result.errors[0].message).toBe("求人IDの値が空になっています。");
+      expect(result.errors[0].message).toBe(
+        csvFieldDefinitions["求人ID"].errorMessage
+      );
     });
 
-    it("should detect duplicate job ID when not skipping duplicate check", async () => {
-      validationService = new CsvValidationService(mockDb, false);
-      mockDb.jobs.findFirst.mockResolvedValueOnce({ job_id: "JOB001" });
+    it("should detect duplicate job IDs and keys", async () => {
+      mockDb.jobs.findMany.mockResolvedValueOnce([
+        { job_id: "JOB001", job_key: "KEY001" },
+      ]);
+
+      await validationService["loadExistingJobs"]();
 
       const result = await validationService.validateRow(
         validRowData,
@@ -121,13 +101,16 @@ describe("CsvValidationService", () => {
       );
 
       expect(result.isValid).toBe(false);
-      expect(result.errors).toHaveLength(1);
+      expect(result.errors).toHaveLength(2);
       expect(result.errors[0].message).toBe("求人IDが重複しています。");
+      expect(result.errors[1].message).toBe("求人キーが重複しています。");
     });
 
-    it("should skip duplicate check when configured", async () => {
+    it("should skip duplicate checks when configured", async () => {
       validationService = new CsvValidationService(mockDb, true);
-      mockDb.jobs.findFirst.mockResolvedValueOnce({ job_id: "JOB001" });
+      mockDb.jobs.findMany.mockResolvedValueOnce([
+        { job_id: "JOB001", job_key: "KEY001" },
+      ]);
 
       const result = await validationService.validateRow(
         validRowData,
@@ -138,12 +121,12 @@ describe("CsvValidationService", () => {
 
       expect(result.isValid).toBe(true);
       expect(result.errors).toHaveLength(0);
+      expect(mockDb.jobs.findMany).not.toHaveBeenCalled();
     });
   });
 
   describe("validateCsv", () => {
     it("should handle empty CSV file", async () => {
-      validationService = new CsvValidationService(mockDb);
       const result = await validationService.validateCsv([]);
 
       expect(result.validRows).toHaveLength(0);
@@ -154,52 +137,10 @@ describe("CsvValidationService", () => {
     });
 
     it("should validate multiple rows correctly", async () => {
-      validationService = new CsvValidationService(mockDb);
-      mockDb.jobs.findFirst.mockResolvedValue(null);
-
       const csvData = [
-        [
-          "求人ID",
-          "求人キー",
-          "募集ステータス",
-          "企業名などの情報非公開",
-          "ピックアップ求人",
-          "求人タイトル",
-          "取引先名",
-          "募集職種",
-          "月給_下限",
-          "月給の表示形式【編集不要】",
-          "勤務地住所(都道府県)",
-          "勤務地住所(市区郡)",
-        ],
-        [
-          "JOB001",
-          "KEY001",
-          "募集中",
-          "false",
-          "true",
-          "テストエンジニア",
-          "テスト株式会社",
-          "エンジニア",
-          "300000",
-          "範囲表示",
-          "13",
-          "渋谷区",
-        ],
-        [
-          "JOB002",
-          "KEY002",
-          "募集中",
-          "false",
-          "true",
-          "テストエンジニア2",
-          "テスト株式会社2",
-          "エンジニア",
-          "300000",
-          "範囲表示",
-          "13",
-          "渋谷区",
-        ],
+        validHeaders,
+        validRowData,
+        validRowData.map((value) => value.replace("001", "002")),
       ];
 
       const result = await validationService.validateCsv(csvData);
@@ -209,45 +150,18 @@ describe("CsvValidationService", () => {
     });
 
     it("should collect all validation errors", async () => {
-      validationService = new CsvValidationService(mockDb);
-      mockDb.jobs.findFirst.mockResolvedValue(null);
+      const invalidRow = [...validRowData];
+      invalidRow[0] = ""; // Empty job ID
 
-      const csvData = [
-        [
-          "求人ID",
-          "求人キー",
-          "募集ステータス",
-          "企業名などの情報非公開",
-          "ピックアップ求人",
-          "求人タイトル",
-          "取引先名",
-          "募集職種",
-          "月給_下限",
-          "月給の表示形式【編集不要】",
-          "勤務地住所(都道府県)",
-          "勤務地住所(市区郡)",
-        ],
-        [
-          "", // Empty job ID
-          "KEY001",
-          "募集中",
-          "false",
-          "true",
-          "テストエンジニア",
-          "テスト株式会社",
-          "エンジニア",
-          "300000",
-          "範囲表示",
-          "13",
-          "渋谷区",
-        ],
-      ];
+      const csvData = [validHeaders, invalidRow];
 
       const result = await validationService.validateCsv(csvData);
 
       expect(result.validRows).toHaveLength(0);
       expect(result.errors).toHaveLength(1);
-      expect(result.errors[0].message).toBe("求人IDの値が空になっています。");
+      expect(result.errors[0].message).toBe(
+        csvFieldDefinitions["求人ID"].errorMessage
+      );
     });
   });
 
