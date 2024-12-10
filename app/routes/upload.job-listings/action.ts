@@ -2,7 +2,7 @@ import type { ActionFunctionArgs } from "@remix-run/cloudflare";
 import { parseCSV } from "~/lib/csv/parser";
 import { splitCsvText } from "~/lib/csv/converters";
 import { CsvValidationService } from "~/lib/csv/validation";
-import { createJobs, truncateJobs } from "~/lib/csv/database";
+import { createJobs, deleteAllJobs } from "~/lib/csv/database";
 import {
   makeNameAndIdList,
   makeIdList,
@@ -26,7 +26,7 @@ export const action = async ({
   try {
     const formData = await request.formData();
     const file = formData.get("file") as File;
-    const truncate = formData.get("truncate") === "on";
+    const deleteAll = Boolean(formData.get("deleteAll"));
 
     if (!file) {
       return {
@@ -69,8 +69,8 @@ export const action = async ({
       };
     }
 
-    if (truncate) {
-      await truncateJobs(context);
+    if (deleteAll) {
+      await deleteAllJobs(context);
     }
 
     const text = await object.text();

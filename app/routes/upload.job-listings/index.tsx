@@ -132,7 +132,7 @@ export default function Upload() {
           </button>
 
           <label className="flex items-center space-x-2">
-            <input type="checkbox" name="truncate" className="form-checkbox" />
+            <input type="checkbox" name="deleteAll" className="form-checkbox" />
             <span>求人リストを空にしてから、データを入れる</span>
           </label>
 
