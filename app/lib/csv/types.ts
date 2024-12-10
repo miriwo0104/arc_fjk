@@ -1,5 +1,15 @@
 export type Skipped = string[];
 
+export type ValidationRule = "required";
+
+export interface FieldDefinition {
+  column: string;
+  rules?: ValidationRule[];
+  errorMessage?: string;
+}
+
+export type CsvFieldDefinitions = Record<string, FieldDefinition>;
+
 export interface ValidationError {
   rowNumber: number;
   jobId: string;
