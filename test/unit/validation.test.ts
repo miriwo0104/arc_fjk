@@ -42,8 +42,7 @@ describe("CsvValidationService", () => {
       const result = await validationService.validateRow(
         validRowData,
         validRowObject,
-        1,
-        validHeaders
+        1
       );
 
       expect(result.isValid).toBe(true);
@@ -53,21 +52,6 @@ describe("CsvValidationService", () => {
       });
     });
 
-    it("should detect missing required columns", async () => {
-      const incompleteHeaders = validHeaders.slice(0, 2);
-
-      const result = await validationService.validateRow(
-        validRowData,
-        validRowObject,
-        1,
-        incompleteHeaders
-      );
-
-      expect(result.isValid).toBe(false);
-      expect(result.errors).toHaveLength(validHeaders.length - 2); // 12 required fields - 2 provided
-      expect(result.errors[0].message).toContain("カラムが存在しません");
-    });
-
     it("should detect empty required fields", async () => {
       const rowWithEmptyFields = { ...validRowObject };
       rowWithEmptyFields["求人ID"] = "";
@@ -75,8 +59,7 @@ describe("CsvValidationService", () => {
       const result = await validationService.validateRow(
         validRowData,
         rowWithEmptyFields,
-        1,
-        validHeaders
+        1
       );
 
       expect(result.isValid).toBe(false);
@@ -96,8 +79,7 @@ describe("CsvValidationService", () => {
       const result = await validationService.validateRow(
         validRowData,
         validRowObject,
-        1,
-        validHeaders
+        1
       );
 
       expect(result.isValid).toBe(false);
@@ -115,8 +97,7 @@ describe("CsvValidationService", () => {
       const result = await validationService.validateRow(
         validRowData,
         validRowObject,
-        1,
-        validHeaders
+        1
       );
 
       expect(result.isValid).toBe(true);
@@ -134,6 +115,17 @@ describe("CsvValidationService", () => {
       expect(result.errors[0].message).toBe(
         "CSVファイルにデータが含まれていません。"
       );
+    });
+
+    it("should detect missing required columns", async () => {
+      const incompleteHeaders = validHeaders.slice(0, 2);
+      const csvData = [incompleteHeaders, validRowData];
+
+      const result = await validationService.validateCsv(csvData);
+
+      expect(result.validRows).toHaveLength(0);
+      expect(result.errors).toHaveLength(validHeaders.length - 2);
+      expect(result.errors[0].message).toContain("カラムが存在しません");
     });
 
     it("should validate multiple rows correctly", async () => {

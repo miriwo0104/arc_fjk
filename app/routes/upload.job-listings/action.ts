@@ -76,7 +76,7 @@ export const action = async ({
     const text = await object.text();
     const rows = splitCsvText(text);
 
-    const validationService = new CsvValidationService(context.db);
+    const validationService = new CsvValidationService(context.db, deleteAll);
     const { validRows, errors } = await validationService.validateCsv(rows);
 
     //選べる職種、業種、エリアなどをキー:name,値:idの形で抽出

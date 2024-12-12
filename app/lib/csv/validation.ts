@@ -18,11 +18,62 @@ export class CsvValidationService {
     }
   }
 
+  private validateHeaders(headers: string[]): ValidationError[] {
+    const errors: ValidationError[] = [];
+
+    for (const fieldName of Object.keys(csvFieldDefinitions)) {
+      if (!headers.includes(fieldName)) {
+        errors.push({
+          rowNumber: 0,
+          jobId: "不明",
+          message: `CSVに「${fieldName}」カラムが存在しません。`,
+        });
+      }
+    }
+    return errors;
+  }
+
+  private validationRules = {
+    required: (value: any, fieldName: string): ValidationError | null => {
+      if (
+        value === undefined ||
+        value === null ||
+        String(value).trim() === ""
+      ) {
+        return {
+          rowNumber: 0,
+          jobId: "不明",
+          message: `${fieldName}の値が空になっています。`,
+        };
+      }
+      return null;
+    },
+    unique_job_id: (value: string): ValidationError | null => {
+      if (!this.skipDuplicateCheck && this.existingJobIds.has(value)) {
+        return {
+          rowNumber: 0,
+          jobId: value,
+          message: "求人IDが重複しています。",
+        };
+      }
+      return null;
+    },
+    unique_job_key: (value: string): ValidationError | null => {
+      if (!this.skipDuplicateCheck && this.existingJobKeys.has(value)) {
+        return {
+          rowNumber: 0,
+          jobId: "不明",
+          message: "求人キーが重複しています。",
+        };
+      }
+      return null;
+    },
+  };
+
   async validateRow(
     rowData: string[],
     rowAsObject: Record<string, any>,
-    rowNumber: number,
-    headers: string[]
+    rowNumber: number
   ): Promise<{
     isValid: boolean;
     errors: ValidationError[];
@@ -30,54 +81,24 @@ export class CsvValidationService {
     const errors: ValidationError[] = [];
     const jobId = rowAsObject["求人ID"]?.trim();
 
-    for (const fieldName of Object.keys(csvFieldDefinitions)) {
-      if (!headers.includes(fieldName)) {
-        errors.push({
-          rowNumber,
-          jobId: jobId || "不明",
-          message: `CSVに「${fieldName}」カラムが存在しません。`,
-        });
-      }
-    }
+    for (const [fieldName, definition] of Object.entries(csvFieldDefinitions)) {
+      const value = rowAsObject[fieldName];
 
-    for (const [fieldName, { rules, errorMessage }] of Object.entries(
-      csvFieldDefinitions
-    )) {
-      if (rules?.includes("required")) {
-        const value = rowAsObject[fieldName];
-        if (
-          value === undefined ||
-          value === null ||
-          String(value).trim() === ""
-        ) {
-          errors.push({
-            rowNumber,
-            jobId: jobId || "不明",
-            message: errorMessage || `${fieldName}は必須項目です。`,
-          });
+      for (const rule of definition.rules || []) {
+        const validationFn = this.validationRules[rule];
+        const error = validationFn(value, fieldName);
+        if (error) {
+          error.rowNumber = rowNumber;
+          if (fieldName === "求人ID") {
+            error.jobId = value || "不明";
+          } else {
+            error.jobId = jobId || "不明";
+          }
+          errors.push(error);
         }
       }
     }
 
-    // Replaced DB queries with Set check
-    if (!this.skipDuplicateCheck) {
-      if (jobId && this.existingJobIds.has(jobId)) {
-        errors.push({
-          rowNumber,
-          jobId,
-          message: "求人IDが重複しています。",
-        });
-      }
-
-      const jobKey = rowAsObject["求人キー"]?.trim();
-      if (jobKey && this.existingJobKeys.has(jobKey)) {
-        errors.push({
-          rowNumber,
-          jobId: jobId || "不明",
-          message: "求人キーが重複しています。",
-        });
-      }
-    }
     return {
       isValid: errors.length === 0,
       errors,
@@ -85,9 +106,6 @@ export class CsvValidationService {
   }
 
   async validateCsv(rows: string[][]): Promise<ValidationResult> {
-    // load existing jobs
-    await this.loadExistingJobs();
-
     if (rows.length < 2) {
       return {
         validRows: [],
@@ -102,6 +120,19 @@ export class CsvValidationService {
     }
 
     const headers = rows[0];
+
+    // Validate headers first
+    const headerErrors = this.validateHeaders(headers);
+    if (headerErrors.length > 0) {
+      return {
+        validRows: [],
+        errors: headerErrors,
+      };
+    }
+
+    // load existing jobs
+    await this.loadExistingJobs();
+
     const errors: ValidationError[] = [];
     const validRows: string[][] = [];
 
@@ -119,8 +150,7 @@ export class CsvValidationService {
       const validationResult = await this.validateRow(
         rowData,
         rowAsObject,
-        i + 1,
-        headers
+        i + 1
       );
 
       if (validationResult.isValid) {
