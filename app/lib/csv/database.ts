@@ -1,16 +1,16 @@
 // import type { Env } from './types';  Env Typeを実装する方が良いでしょう
 import type { JobData, JobFields, JobServiceTypesData } from "./types";
 
-export async function truncateTable(
+export async function deleteAllFromTable(
   context: Env,
   tableName: string
 ): Promise<void> {
   await context.db[tableName].deleteMany({});
 }
 
-export async function truncateJobs(context: Env): Promise<void> {
-  await truncateTable(context, "job_service_types");
-  await truncateTable(context, "jobs");
+export async function deleteAllJobs(context: Env): Promise<void> {
+  await deleteAllFromTable(context, "job_service_types");
+  await deleteAllFromTable(context, "jobs");
 }
 
 export async function createJobs(
@@ -58,7 +58,6 @@ export async function createJobs(
   // jobs テーブルにデータを保存
   await context.db.jobs.createMany({
     data: jobsToCreate,
-    // skipDuplicates: true, // 重複データをスキップ (または事前に削除)
   });
 
   // jobs テーブルから保存されたデータを取得
@@ -85,7 +84,6 @@ export async function createJobs(
   if (jobServiceTypesData.length > 0) {
     await context.db.job_service_types.createMany({
       data: jobServiceTypesData,
-      // skipDuplicates: true, // 重複データをスキップ (または事前に削除)
     });
   }
 }
