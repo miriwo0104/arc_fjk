@@ -8,7 +8,7 @@ type Props = {
 };
 
 const SidebarListWrap: React.FC<Props> = (props) => {
-  const [open, setOpen] = React.useState(true);
+  const [open, setOpen] = React.useState(false);
   const stateToggle = () => {
     setOpen(!open);
   };
