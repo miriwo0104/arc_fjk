@@ -8,18 +8,23 @@ import tsconfigPaths from "vite-tsconfig-paths";
 import { getLoadContext } from "./load-context";
 
 export default defineConfig({
-  plugins: [remixCloudflareDevProxy({ getLoadContext }), remix({
-    future: {
-      v3_fetcherPersist: true,
-      v3_relativeSplatPath: true,
-      v3_throwAbortReason: true,
-    },
-  }), tsconfigPaths(), sentryVitePlugin({
-    org: "studio-arcana",
-    project: "fjob-job-listings-remix"
-  })],
+  plugins: [
+    remixCloudflareDevProxy({ getLoadContext }),
+    remix({
+      future: {
+        v3_fetcherPersist: true,
+        v3_relativeSplatPath: true,
+        v3_throwAbortReason: true,
+      },
+    }),
+    tsconfigPaths(),
+    sentryVitePlugin({
+      org: "studio-arcana",
+      project: "fjob-job-listings-remix",
+    }),
+  ],
 
   build: {
-    sourcemap: true
-  }
+    sourcemap: true,
+  },
 });
