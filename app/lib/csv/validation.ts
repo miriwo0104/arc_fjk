@@ -4,6 +4,8 @@ import { ValidationError, ValidationResult } from "./types";
 export class CsvValidationService {
   private existingJobIds: Set<string> = new Set();
   private existingJobKeys: Set<string> = new Set();
+  private seenJobKeys: Set<string> = new Set();
+  private seenJobIds: Set<string> = new Set();
 
   constructor(private db: any, private skipDuplicateCheck: boolean = false) {}
 
@@ -80,6 +82,28 @@ export class CsvValidationService {
   }> {
     const errors: ValidationError[] = [];
     const jobId = rowAsObject["求人ID"]?.trim();
+    const jobKey = rowAsObject["求人キー"]?.trim();
+
+    // Check for duplicates within current CSV
+    if (jobId && this.seenJobIds.has(jobId)) {
+      errors.push({
+        rowNumber,
+        jobId,
+        message: "求人IDがCSVファイル内で重複しています。",
+      });
+    } else if (jobId) {
+      this.seenJobIds.add(jobId);
+    }
+
+    if (jobKey && this.seenJobKeys.has(jobKey)) {
+      errors.push({
+        rowNumber,
+        jobId: jobId || "不明",
+        message: "求人キーがCSVファイル内で重複しています。",
+      });
+    } else if (jobKey) {
+      this.seenJobKeys.add(jobKey);
+    }
 
     for (const [fieldName, definition] of Object.entries(csvFieldDefinitions)) {
       const value = rowAsObject[fieldName];
