@@ -1,6 +1,6 @@
 export type Skipped = string[];
 
-export type ValidationRule = "required";
+export type ValidationRule = "required" | "unique_job_id" | "unique_job_key";
 
 export interface FieldDefinition {
   column: string;

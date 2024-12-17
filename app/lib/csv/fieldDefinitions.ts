@@ -3,12 +3,12 @@ import { CsvFieldDefinitions } from "./types";
 export const csvFieldDefinitions: CsvFieldDefinitions = {
   求人ID: {
     column: "job_id",
-    rules: ["required"],
+    rules: ["required", "unique_job_id"],
     errorMessage: "求人IDの値が空になっています。",
   },
   求人キー: {
     column: "job_key",
-    rules: ["required"],
+    rules: ["required", "unique_job_key"],
     errorMessage: "求人キーの値が空になっています。",
   },
   募集ステータス: {
