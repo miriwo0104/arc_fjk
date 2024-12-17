@@ -1,17 +1,41 @@
 export type Skipped = string[];
 
+export type ValidationRule = "required" | "unique_job_id" | "unique_job_key";
+
+export interface FieldDefinition {
+  column: string;
+  rules?: ValidationRule[];
+  errorMessage?: string;
+}
+
+export type CsvFieldDefinitions = Record<string, FieldDefinition>;
+
+export interface ValidationError {
+  rowNumber: number;
+  jobId: string;
+  message: string;
+}
+
+export interface ValidationResult {
+  validRows: string[][];
+  errors: ValidationError[];
+}
+
 export type ActionSuccessData = {
   success: true;
   data: {
     parsedData: JobData[];
     skipped: Skipped;
+    validationErrors?: ValidationError[];
   };
 };
 export type ActionErrorData = {
   success: false;
-  data: string;
+  data: string | ValidationError[];
   stack: string | undefined;
+  isValidationError?: boolean;
 };
+
 export type ActionData = ActionSuccessData | ActionErrorData;
 
 export type CsvKeysAndTableColumns = Record<string, string>;
