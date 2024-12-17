@@ -42,8 +42,7 @@ describe("CsvValidationService", () => {
       const result = await validationService.validateRow(
         validRowData,
         validRowObject,
-        1,
-        validHeaders
+        1
       );
 
       expect(result.isValid).toBe(true);
@@ -53,21 +52,6 @@ describe("CsvValidationService", () => {
       });
     });
 
-    it("should detect missing required columns", async () => {
-      const incompleteHeaders = validHeaders.slice(0, 2);
-
-      const result = await validationService.validateRow(
-        validRowData,
-        validRowObject,
-        1,
-        incompleteHeaders
-      );
-
-      expect(result.isValid).toBe(false);
-      expect(result.errors).toHaveLength(validHeaders.length - 2); // 12 required fields - 2 provided
-      expect(result.errors[0].message).toContain("カラムが存在しません");
-    });
-
     it("should detect empty required fields", async () => {
       const rowWithEmptyFields = { ...validRowObject };
       rowWithEmptyFields["求人ID"] = "";
@@ -75,8 +59,7 @@ describe("CsvValidationService", () => {
       const result = await validationService.validateRow(
         validRowData,
         rowWithEmptyFields,
-        1,
-        validHeaders
+        1
       );
 
       expect(result.isValid).toBe(false);
@@ -96,8 +79,7 @@ describe("CsvValidationService", () => {
       const result = await validationService.validateRow(
         validRowData,
         validRowObject,
-        1,
-        validHeaders
+        1
       );
 
       expect(result.isValid).toBe(false);
@@ -115,8 +97,7 @@ describe("CsvValidationService", () => {
       const result = await validationService.validateRow(
         validRowData,
         validRowObject,
-        1,
-        validHeaders
+        1
       );
 
       expect(result.isValid).toBe(true);
@@ -136,6 +117,17 @@ describe("CsvValidationService", () => {
       );
     });
 
+    it("should detect missing required columns", async () => {
+      const incompleteHeaders = validHeaders.slice(0, 2);
+      const csvData = [incompleteHeaders, validRowData];
+
+      const result = await validationService.validateCsv(csvData);
+
+      expect(result.validRows).toHaveLength(0);
+      expect(result.errors).toHaveLength(validHeaders.length - 2);
+      expect(result.errors[0].message).toContain("カラムが存在しません");
+    });
+
     it("should validate multiple rows correctly", async () => {
       const csvData = [
         validHeaders,
@@ -149,23 +141,55 @@ describe("CsvValidationService", () => {
       expect(result.errors).toHaveLength(0);
     });
 
-    it("should collect all validation errors", async () => {
-      const invalidRow = [...validRowData];
-      invalidRow[0] = ""; // Empty job ID
-
-      const csvData = [validHeaders, invalidRow];
+    it("should detect duplicate job IDs within CSV file", async () => {
+      const duplicateRow = [...validRowData];
+      const csvData = [validHeaders, validRowData, duplicateRow];
 
       const result = await validationService.validateCsv(csvData);
 
-      expect(result.validRows).toHaveLength(0);
+      expect(result.validRows).toHaveLength(1);
+      expect(result.errors).toHaveLength(2);
+      expect(result.errors[0].message).toBe(
+        "求人IDがCSVファイル内で重複しています。"
+      );
+      expect(result.errors[1].message).toBe(
+        "求人キーがCSVファイル内で重複しています。"
+      );
+    });
+
+    it("should detect duplicate job keys with different job IDs", async () => {
+      const rowWithDuplicateKey = [...validRowData];
+      rowWithDuplicateKey[0] = "JOB002"; // Different job ID
+      // but same job key as first row
+
+      const csvData = [validHeaders, validRowData, rowWithDuplicateKey];
+
+      const result = await validationService.validateCsv(csvData);
+
+      expect(result.validRows).toHaveLength(1);
       expect(result.errors).toHaveLength(1);
       expect(result.errors[0].message).toBe(
-        csvFieldDefinitions["求人ID"].errorMessage
+        "求人キーがCSVファイル内で重複しています。"
       );
     });
   });
 
-  afterEach(() => {
-    vi.clearAllMocks();
+  it("should collect all validation errors", async () => {
+    const invalidRow = [...validRowData];
+    invalidRow[0] = ""; // Empty job ID
+
+    const csvData = [validHeaders, invalidRow];
+
+    const result = await validationService.validateCsv(csvData);
+
+    expect(result.validRows).toHaveLength(0);
+    expect(result.errors).toHaveLength(1);
+    expect(result.errors[0].message).toBe(
+      csvFieldDefinitions["求人ID"].errorMessage
+    );
   });
+});
+
+afterEach(() => {
+  vi.clearAllMocks();
 });
