@@ -30,7 +30,7 @@ describe("formatSalary", () => {
 });
 
 describe("formatPayment", () => {
-  it("formats minimum amount display correctly", () => {
+  it("formats minimum amount only (Pattern 1)", () => {
     expect(
       formatPayment({
         salary_min: 250000,
@@ -40,14 +40,24 @@ describe("formatPayment", () => {
     ).toBe("25万");
   });
 
-  it("formats range display correctly", () => {
+  it("formats minimum with tilde (Pattern 2)", () => {
     expect(
       formatPayment({
         salary_min: 250000,
-        salary_max: 300400,
+        salary_max: 0,
         salary_display_type: 1,
       })
-    ).toBe("25万~30万");
+    ).toBe("25万〜");
+  });
+
+  it("formats full range with min and max (Pattern 3)", () => {
+    expect(
+      formatPayment({
+        salary_min: 225900,
+        salary_max: 404000,
+        salary_display_type: 1,
+      })
+    ).toBe("22.5万〜40.4万");
   });
 
   it("formats range display with decimals correctly", () => {
@@ -57,6 +67,6 @@ describe("formatPayment", () => {
         salary_max: 404000,
         salary_display_type: 1,
       })
-    ).toBe("22.5万~40.4万");
+    ).toBe("22.5万〜40.4万");
   });
 });
