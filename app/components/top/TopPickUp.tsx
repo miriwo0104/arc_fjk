@@ -176,7 +176,7 @@ const TopPickUp = () => {
           </SwiperSlide>
           <SwiperSlide>
             <TopPickUpItem
-              linkUrl="/detail/bfc7e3567944210fa89295c8dae0efaf7bcb5ea567645476bbb2f450bd8a9a7ehtml"
+              linkUrl="/detail/bfc7e3567944210fa89295c8dae0efaf7bcb5ea567645476bbb2f450bd8a9a7e.html"
               company="株式会社ウェイブズ"
               title="【年間休日110日以上】有楽町エリアのイノベーティブ中華×スパニッシュレストラン「TexturA」のホールスタッフを募集中！"
               payment="28〜33万円"
