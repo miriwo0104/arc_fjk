@@ -140,7 +140,7 @@ const Footer = () => {
             </li>
           </ul>
           <small className="block text-xs leading-normal text-[#707070] font-medium sp:mt-8 md:mt-4">
-            © ️2024 エフジョブ求人 All rights reserved.
+            © ️2025 エフジョブ求人 All rights reserved.
           </small>
         </div>
       </footer>
