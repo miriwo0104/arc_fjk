@@ -86,6 +86,9 @@ const Footer = () => {
                 </svg>
               </a>
             </li>
+            <li className="sp:hidden">
+              エフジョブ求人 転職サポート事務局 03-6682-2915
+            </li>
           </ul>
         </div>
         <div className="mt-10 pt-8 border-t border-primary md:flex md:flex-wrap md:justify-between md:items-end md:pt-10">
@@ -131,6 +134,9 @@ const Footer = () => {
               >
                 プライバシーポリシー
               </a>
+            </li>
+            <li className="md:hidden">
+              エフジョブ求人 転職サポート事務局 03-6682-2915
             </li>
           </ul>
           <small className="block text-xs leading-normal text-[#707070] font-medium sp:mt-8 md:mt-4">
