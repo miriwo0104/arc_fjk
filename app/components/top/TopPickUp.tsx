@@ -98,10 +98,10 @@ const TopPickUp = () => {
             <TopPickUpItem
               linkUrl="/detail/5f1db0aa0b778a3f95c3387a9d169a8b5d35710ec5633f09b707c51b4c6f1878.html"
               company="株式会社 一家ホールディングス"
-              title="【未経験OK】新宿区エリアの居酒屋の店長候補の募集！東証一部上場企業のグループ企業！福利厚生充実！"
-              payment="25〜30万円"
+              title="【未経験OK】新宿区エリアにある居酒屋「屋台屋博多劇場」にて店長候補の募集！上場企業のグループ企業！"
+              payment="25〜35万円"
               location="東京都新宿区"
-              holiday="～月8日休み（シフト制）、他～"
+              holiday="～月8~9日休み（シフト制）、他～"
             >
               <li>店長</li>
               <li>居酒屋</li>
