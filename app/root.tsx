@@ -54,7 +54,7 @@ type LoaderData = {
 export const loader = async ({ request, context }: LoaderFunctionArgs) => {
   const url = new URL(request.url);
   const environment = context.cloudflare.env.ENVIRONMENT;
-  const requiresPartialAuthEnv = ""; //リリースの際、ここにproductionという文字列を入れる
+  const requiresPartialAuthEnv = "production"; //リリースの際、ここにproductionという文字列を入れる
   const requiresAuth =
     (environment === requiresPartialAuthEnv &&
       url.pathname === PATHS.UPLOAD.JOB_LISTINGS) ||
