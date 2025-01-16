@@ -90,10 +90,10 @@ export default function Index() {
         <KeyVisual />
         <TopSearch masters={masters} />
         <TopPickUp />
-        <Logos />
         <SearchByBiz masters={masters} />
         <SearchByPosition masters={masters} />
         <SearchByArea masters={masters} />
+        <Logos />
         <Contact1 masters={masters} />
         <AboutUs />
         <Recommend />
