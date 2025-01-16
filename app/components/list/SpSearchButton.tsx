@@ -22,6 +22,7 @@ const SpSearchButton: React.FC<Props> = ({ masters }) => {
     removeCondition: handleSubCondition,
     resetConditions: handleResetConditions,
     setConditions: setSelectedConditions,
+    setAppliedConditions,
     initialState,
   } = useSearch();
 
@@ -40,6 +41,7 @@ const SpSearchButton: React.FC<Props> = ({ masters }) => {
   // この条件で検索するボタンクリック時の挙動
   const handleVisibleToFalse = () => {
     transitionToggle(false);
+    setSelectedConditions((current) => ({ ...current }));
     setTimeout(() => {
       setVisible(false);
     }, 1000);
@@ -48,6 +50,7 @@ const SpSearchButton: React.FC<Props> = ({ masters }) => {
   // 閉じる（x）ボタンクリック時の挙動
   const handleVisibleToFalseForClose = () => {
     transitionToggle(false);
+    setSelectedConditions((current) => ({ ...current }));
     setTimeout(() => {
       setVisible(false);
     }, 1000);
@@ -73,6 +76,7 @@ const SpSearchButton: React.FC<Props> = ({ masters }) => {
             handleVisibleToFalseForClose={handleVisibleToFalseForClose}
             selectedConditions={selectedConditions}
             setSelectedConditions={setSelectedConditions}
+            setAppliedConditions={setAppliedConditions}
             initialState={initialState}
           />
         )}
