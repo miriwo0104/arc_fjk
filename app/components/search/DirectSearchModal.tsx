@@ -30,6 +30,7 @@ type Props = {
   handleVisibleToFalseForClose?: () => void;
   selectedConditions: Condition;
   setSelectedConditions: Dispatch<React.SetStateAction<Condition>>;
+  setAppliedConditions: Dispatch<React.SetStateAction<Condition>>;
   initialState: Condition;
 };
 
@@ -41,6 +42,7 @@ const DirectSearchModal: React.FC<Props> = (props) => {
   const handleVisibleToFalseForClose = props.handleVisibleToFalseForClose;
   const selectedConditions = props.selectedConditions;
   const setSelectedConditions = props.setSelectedConditions;
+  const setAppliedConditions = props.setAppliedConditions;
   const masters = props.masters;
   const [isSearching, setIsSearching] = React.useState(false);
   const navigate = useNavigate();
@@ -71,6 +73,7 @@ const DirectSearchModal: React.FC<Props> = (props) => {
   // 検索ボタンをクリックしたときの処理
   const handleSearchClick = () => {
     setIsSearching(true);
+    setAppliedConditions(selectedConditions);
     const queryParams =
       JSON.stringify(selectedConditions) === JSON.stringify(initialState)
         ? ""
