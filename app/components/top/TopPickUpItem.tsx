@@ -18,7 +18,7 @@ const TopPickUpItem: React.FC<Props> = (props) => {
           <p className="mb-1 text-gray text-sm leading-[1.8]">
             {props.company}
           </p>
-          <h4 className="mb-3 text-xl font-bold leading-normal md:mb-4">
+          <h4 className="mb-3 text-base font-bold leading-normal line-clamp-3 md:mb-4">
             {props.title}
           </h4>
           <ul className="mt-3 mb-2 flex flex-wrap md:mt-4 md:mb-3 [&_li]:mr-2 [&_li]:mb-1 [&_li]:border [&_li]:border-brown [&_li]:rounded-[3px] [&_li]:bg-gray-light [&_li]:text-brown [&_li]:text-xs [&_li]:font-bold [&_li]:leading-[1.2] [&_li]:py-0.5 [&_li]:px-2">
@@ -33,7 +33,7 @@ const TopPickUpItem: React.FC<Props> = (props) => {
               </span>
               <p className="line-clamp-1">
                 月給
-                <strong className="ml-1 text-secondary text-2xl font-black md:text-[28px]">
+                <strong className="ml-1 text-secondary text-2xl font-black">
                   {props.payment}
                 </strong>
               </p>
