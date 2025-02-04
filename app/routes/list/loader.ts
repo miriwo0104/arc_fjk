@@ -13,7 +13,7 @@ const isValidPage = (page: number) => Number.isInteger(page) && page > 0;
 const isValidIds = (ids: number[], validIds: number[]) =>
   ids.every((id) => validIds.includes(id));
 
-const compareSalaries = (a: any, b: any) => {
+export const compareSalaries = (a: any, b: any) => {
   const minSalaryDiff = Number(b.salary_min) - Number(a.salary_min);
   if (minSalaryDiff !== 0) {
     return minSalaryDiff;
