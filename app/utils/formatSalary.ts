@@ -18,7 +18,7 @@ export const formatPayment = ({
   salary_max,
   salary_display_type,
 }: JobPaymentInfo): string => {
-  if (salary_display_type === 2) {
+  if (salary_display_type === 2 && salary_max > 0) {
     return `${formatSalary(salary_min)}〜${formatSalary(salary_max)}`;
   }
   return formatSalary(salary_min);
