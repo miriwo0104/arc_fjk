@@ -146,7 +146,7 @@ describe("Loader Integration Tests - Salary Sorting", () => {
   });
 
   it("should maintain default sorting when no sort parameter is provided", async () => {
-    // Set up request without sort parameter
+    // Request without sort parameter
     const request = new Request("http://test.com/list");
     const context = {
       db: mockDb,
