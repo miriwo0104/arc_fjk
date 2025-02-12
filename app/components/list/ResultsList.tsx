@@ -1,23 +1,7 @@
-import type {
-  JobLocationInfo,
-  JobPaymentInfo,
-  ResultsListProps,
-} from "~/types";
+import type { JobLocationInfo, ResultsListProps } from "~/types";
 import ResultItem from "./ResultItem";
 import ZeroFound from "./ZeroFound";
-
-const formatPayment = ({
-  salary_min,
-  salary_max,
-  salary_display_type,
-}: JobPaymentInfo): string => {
-  const min = (salary_min / 10000).toFixed(1);
-  if (salary_display_type === 1) {
-    const max = (salary_max / 10000).toFixed(1);
-    return `${min}万~${max}万`;
-  }
-  return `${min}万~`;
-};
+import { formatPayment } from "~/utils/formatSalary";
 
 const formatLocation = ({
   location_city,
@@ -43,7 +27,11 @@ export const ResultsList = ({
             : pagingJob.company_name
         }
         title={pagingJob.title}
-        payment={formatPayment(pagingJob)}
+        payment={formatPayment({
+          salary_min: pagingJob.salary_min,
+          salary_max: pagingJob.salary_max,
+          salary_display_type: pagingJob.salary_display_type,
+        })}
         location={formatLocation(pagingJob)}
         holiday={pagingJob.holiday_schedule ?? ""}
         linkUrl={
