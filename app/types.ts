@@ -105,6 +105,7 @@ export interface MastersAndJobs extends Masters {
   currentPage: number;
   currentEnvironment: Environment;
   pageSize: number;
+  currentSort: SortOption;
 }
 
 export const Environments = {
@@ -134,3 +135,19 @@ export type ResultsListProps = {
   masters: Masters;
   currentEnvironment: Environment;
 };
+
+// Jobs sorting related
+export const SortOptions = {
+  NEWEST: "newest",
+  SALARY: "salary",
+} as const;
+
+export type SortOption = (typeof SortOptions)[keyof typeof SortOptions];
+
+export interface ListLoaderParams {
+  occupation_type_ids?: string;
+  search_area_ids?: string;
+  service_type_ids?: string;
+  sort?: SortOption;
+  page?: string;
+}
