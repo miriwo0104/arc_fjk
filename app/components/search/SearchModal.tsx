@@ -18,6 +18,7 @@ import type {
   Masters,
   Condition,
 } from "~/types";
+import { useSelectionCount } from "~/hooks";
 
 type Props = {
   setVisible: Dispatch<React.SetStateAction<boolean>>;
@@ -42,6 +43,9 @@ const SearchModal: React.FC<Props> = (props) => {
   const handleVisibleToFalse = props.handleVisibleToFalse;
   const selectedConditions = props.selectedConditions;
   const masters = props.masters;
+
+  const { serviceTypeCount, occupationTypeCount, searchAreaCount } =
+    useSelectionCount(selectedConditions);
 
   const handleClose = () => {
     props.setSelectedConditions(initialConditions);
@@ -259,7 +263,7 @@ const SearchModal: React.FC<Props> = (props) => {
                     <small className="text-xl font-bold hidden lg:inline">
                       を選択
                     </small>
-                    <Badge>1</Badge>
+                    {serviceTypeCount > 0 && <Badge>{serviceTypeCount}</Badge>}
                   </p>
                 </div>
               </Tab>
@@ -275,7 +279,9 @@ const SearchModal: React.FC<Props> = (props) => {
                     <small className="text-xl font-bold hidden lg:inline">
                       を選択
                     </small>
-                    <Badge>25</Badge>
+                    {occupationTypeCount > 0 && (
+                      <Badge>{occupationTypeCount}</Badge>
+                    )}
                   </p>
                 </div>
               </Tab>
@@ -291,7 +297,7 @@ const SearchModal: React.FC<Props> = (props) => {
                     <small className="text-xl font-bold hidden lg:inline">
                       を選択
                     </small>
-                    <Badge>999</Badge>
+                    {searchAreaCount > 0 && <Badge>{searchAreaCount}</Badge>}
                   </p>
                 </div>
               </Tab>

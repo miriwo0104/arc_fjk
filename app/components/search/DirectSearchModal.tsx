@@ -19,6 +19,7 @@ import type {
   Masters,
   Condition,
 } from "~/types";
+import { useSelectionCount } from "~/hooks";
 
 type Props = {
   setVisible: Dispatch<React.SetStateAction<boolean>>;
@@ -49,6 +50,8 @@ const DirectSearchModal: React.FC<Props> = (props) => {
   const activeTab = props.activeTab;
   const [tabIndex, setTabIndex] = React.useState(activeTab);
   const [initialConditions] = React.useState<Condition>(selectedConditions);
+  const { serviceTypeCount, occupationTypeCount, searchAreaCount } =
+    useSelectionCount(selectedConditions);
 
   const handleClose = () => {
     setSelectedConditions(initialConditions);
@@ -295,7 +298,7 @@ const DirectSearchModal: React.FC<Props> = (props) => {
                     <small className="text-xl font-bold hidden lg:inline">
                       を選択
                     </small>
-                    <Badge>1</Badge>
+                    {serviceTypeCount > 0 && <Badge>{serviceTypeCount}</Badge>}
                   </p>
                 </div>
               </Tab>
@@ -311,7 +314,9 @@ const DirectSearchModal: React.FC<Props> = (props) => {
                     <small className="text-xl font-bold hidden lg:inline">
                       を選択
                     </small>
-                    <Badge>25</Badge>
+                    {occupationTypeCount > 0 && (
+                      <Badge>{occupationTypeCount}</Badge>
+                    )}
                   </p>
                 </div>
               </Tab>
@@ -327,7 +332,7 @@ const DirectSearchModal: React.FC<Props> = (props) => {
                     <small className="text-xl font-bold hidden lg:inline">
                       を選択
                     </small>
-                    <Badge>999</Badge>
+                    {searchAreaCount > 0 && <Badge>{searchAreaCount}</Badge>}
                   </p>
                 </div>
               </Tab>
