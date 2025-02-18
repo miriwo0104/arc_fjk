@@ -1,4 +1,6 @@
+import { Prisma } from "@prisma/client";
 import type { LoaderFunctionArgs } from "@remix-run/cloudflare";
+import { Job, SortOption, SortOptions } from "~/types";
 import { getCurrentEnvironment } from "~/utils/GetCurrentEnvironment";
 
 const PAGE_SIZE = 20;
@@ -11,10 +13,35 @@ const isValidPage = (page: number) => Number.isInteger(page) && page > 0;
 const isValidIds = (ids: number[], validIds: number[]) =>
   ids.every((id) => validIds.includes(id));
 
+export const compareSalaries = (a: any, b: any) => {
+  const minSalaryDiff = Number(b.salary_min) - Number(a.salary_min);
+  if (minSalaryDiff !== 0) {
+    return minSalaryDiff;
+  }
+
+  const aHasRange = a.salary_display_type === 1;
+  const bHasRange = b.salary_display_type === 1;
+
+  if (aHasRange && bHasRange) {
+    const maxSalaryDiff = Number(b.salary_max) - Number(a.salary_max);
+    if (maxSalaryDiff !== 0) {
+      return maxSalaryDiff;
+    }
+  }
+
+  if (aHasRange !== bHasRange) {
+    return aHasRange ? -1 : 1;
+  }
+
+  return b.id - a.id;
+};
+
 export async function loader({ request, context }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const currentDomain = url.hostname;
   const currentEnvironment = getCurrentEnvironment(currentDomain);
+  const sort =
+    (url.searchParams.get("sort") as SortOption) || SortOptions.NEWEST;
 
   // Get and parse query parameters
   const params = {
@@ -94,6 +121,22 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       throw new Response("Invalid query parameters", { status: 400 });
     }
 
+    // Determine initial orderBy for database query
+    let orderBy: Prisma.jobsOrderByWithRelationInput[];
+    switch (sort) {
+      case SortOptions.SALARY:
+        orderBy = [
+          { salary_min: "desc" },
+          { salary_display_type: "desc" },
+          { salary_max: "desc" },
+          { id: "desc" },
+        ];
+        break;
+      case SortOptions.NEWEST:
+      default:
+        orderBy = [{ last_update_datetime: "desc" }, { id: "desc" }];
+    }
+
     // Fetch all required data
     const [
       searchAreaCategories,
@@ -127,7 +170,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       }),
       context.db.jobs.findMany({
         where: jobsWhereCondition,
-        orderBy: [{ last_update_datetime: "desc" }],
+        orderBy: orderBy,
         include: {
           prefectures: true,
           occupation_types: true,
@@ -160,6 +203,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
       currentPage: params.page,
       currentEnvironment,
       pageSize: PAGE_SIZE,
+      currentSort: sort,
     };
   } catch (error) {
     console.error("Failed to load masters and jobs:", error);

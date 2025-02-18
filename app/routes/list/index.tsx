@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLoaderData } from "@remix-run/react";
+import { useLoaderData, useNavigate, useSearchParams } from "@remix-run/react";
 import { useInView } from "react-intersection-observer";
 import { useScrollToAnchor } from "~/hooks";
 import { SearchProvider } from "~/context/SearchContext";
@@ -17,14 +17,17 @@ import Pagination from "~/components/list/Pagination";
 import SpFixedArea from "~/components/list/SpFixedArea";
 import SpSearchButton from "~/components/list/SpSearchButton";
 import { ResultsList } from "~/components/list/ResultsList";
+import { SortSelect } from "~/components/list/SortSelect";
 
 // Types
-import type { MastersAndJobs } from "~/types";
+import { SortOptions, type MastersAndJobs, type SortOption } from "~/types";
 
 export { meta } from "./meta";
 export { loader } from "./loader";
 
 export default function List() {
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
   const { ref, inView } = useInView({
     root: null,
@@ -49,6 +52,15 @@ export default function List() {
     parameterSearchAreaIds,
     parameterServiceTypeIds,
   } = mastersAndJobs;
+
+  const currentSort =
+    (searchParams.get("sort") as SortOption) || SortOptions.NEWEST;
+
+  const handleSortChange = (newSort: SortOption) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("sort", newSort);
+    navigate(`/list?${params.toString()}`);
+  };
 
   useEffect(() => {
     scrollToAnchor();
@@ -109,18 +121,7 @@ export default function List() {
                     </strong>
                     件表示
                   </p>
-                  <div className="relative text-sm leading-tight font-bold rounded border-[1.5px] border-default bg-gray-light">
-                    <select
-                      name=""
-                      id=""
-                      className="relative bg-transparent z-10 py-2 pl-5 pr-10"
-                    >
-                      <option value="">新着順</option>
-                    </select>
-                    <svg className="absolute right-4 top-[50%] translate-y-[-50%] block w-3 h-3 mx-auto fill-default">
-                      <use xlinkHref="/symbol-defs.svg#icon-chevron-bottom"></use>
-                    </svg>
-                  </div>
+                  <SortSelect value={currentSort} onChange={handleSortChange} />
                 </div>
 
                 <div className="grid grid-cols-1 gap-6">

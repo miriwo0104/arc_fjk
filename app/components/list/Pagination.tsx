@@ -1,3 +1,4 @@
+import { useSearchParams } from "@remix-run/react";
 import React from "react";
 import { useSearch } from "~/context/SearchContext";
 import type { Condition } from "~/types";
@@ -21,11 +22,29 @@ const generateQueryParams = (conditions: Condition) => {
 
 const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages }) => {
   const { conditions: selectedConditions, initialState } = useSearch();
+  const [searchParams] = useSearchParams();
+
+  const createPageUrl = (pageNumber: number) => {
+    const params = new URLSearchParams(searchParams); // Copy current params
+    params.set("page", pageNumber.toString());
+
+    // Add conditions if they differ from initial state
+    if (JSON.stringify(selectedConditions) !== JSON.stringify(initialState)) {
+      Object.entries(selectedConditions).forEach(([key, value]) => {
+        if (value.length > 0) {
+          params.set(key, value.join(","));
+        }
+      });
+    }
+
+    return `/list?${params.toString()}`;
+  };
 
   const conditionQueryParams =
     JSON.stringify(selectedConditions) === JSON.stringify(initialState)
       ? ""
       : `&${generateQueryParams(selectedConditions)}`;
+
   const createPageLinks = () => {
     const pages = [];
     const maxPagesToShow = 3; // 一度に表示するページの合計
@@ -45,10 +64,7 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages }) => {
     if (startPage > 1) {
       pages.push(
         <li key={1}>
-          <a
-            className="page-numbers"
-            href={`/list?page=1${conditionQueryParams}`}
-          >
+          <a className="page-numbers" href={createPageUrl(1)}>
             1
           </a>
         </li>
@@ -67,10 +83,7 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages }) => {
               {i}
             </span>
           ) : (
-            <a
-              className="page-numbers"
-              href={`/list?page=${i}${conditionQueryParams}`}
-            >
+            <a className="page-numbers" href={createPageUrl(i)}>
               {i}
             </a>
           )}
@@ -85,10 +98,7 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages }) => {
       }
       pages.push(
         <li key={totalPages}>
-          <a
-            className="page-numbers"
-            href={`/list?page=${totalPages}${conditionQueryParams}`}
-          >
+          <a className="page-numbers" href={createPageUrl(totalPages)}>
             {totalPages}
           </a>
         </li>
@@ -104,7 +114,7 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages }) => {
         <li>
           <a
             className="prev"
-            href={`/list?page=${currentPage - 1}${conditionQueryParams}`}
+            href={createPageUrl(currentPage - 1)}
             aria-disabled={currentPage === 1}
           >
             <div className="">
@@ -119,7 +129,7 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages }) => {
         <li>
           <a
             className="next"
-            href={`/list?page=${currentPage + 1}${conditionQueryParams}`}
+            href={createPageUrl(currentPage + 1)}
             aria-disabled={currentPage === totalPages}
           >
             <span className="">次へ</span>
