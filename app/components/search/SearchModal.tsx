@@ -4,6 +4,7 @@ import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import LabelSelectable from "../LabelSelectable";
 import MediumButton from "../MediumButton";
 import LabelList from "../LabelList";
+import Badge from "./Badge";
 import type {
   SearchAreaCategory,
   SearchAreaCategories,
@@ -17,6 +18,7 @@ import type {
   Masters,
   Condition,
 } from "~/types";
+import { useSelectionCount } from "~/hooks";
 
 type Props = {
   setVisible: Dispatch<React.SetStateAction<boolean>>;
@@ -41,6 +43,9 @@ const SearchModal: React.FC<Props> = (props) => {
   const handleVisibleToFalse = props.handleVisibleToFalse;
   const selectedConditions = props.selectedConditions;
   const masters = props.masters;
+
+  const { serviceTypeCount, occupationTypeCount, searchAreaCount } =
+    useSelectionCount(selectedConditions);
 
   const handleClose = () => {
     props.setSelectedConditions(initialConditions);
@@ -247,7 +252,7 @@ const SearchModal: React.FC<Props> = (props) => {
           >
             <TabList className="sticky top-0 grid grid-cols-3 mb-10 pt-[72px] bg-white md:pt-24">
               <Tab className="cursor-pointer [&_span]:aria-selected:bg-secondary [&_p]:aria-selected:text-secondary [&>div]:aria-selected:border-secondary">
-                <div className="pt-2 pb-1 px-1 border-b-4 border-muted-dark text-center md:flex md:items-center md:justify-center md:pt-5 md:pb-4">
+                <div className="relative pt-2 pb-1 px-1 border-b-4 border-muted-dark text-center md:flex md:items-center md:justify-center md:pt-5 md:pb-4">
                   <span className="flex items-center justify-center w-10 aspect-square rounded-full bg-muted-dark sp:mx-auto md:mr-4">
                     <svg className="w-6 aspect-square fill-white">
                       <use xlinkHref="/symbol-defs.svg#icon-bowl"></use>
@@ -258,11 +263,12 @@ const SearchModal: React.FC<Props> = (props) => {
                     <small className="text-xl font-bold hidden lg:inline">
                       を選択
                     </small>
+                    {serviceTypeCount > 0 && <Badge>{serviceTypeCount}</Badge>}
                   </p>
                 </div>
               </Tab>
               <Tab className="cursor-pointer [&_span]:aria-selected:bg-primary [&_p]:aria-selected:text-primary [&>div]:aria-selected:border-primary">
-                <div className="pt-2 pb-1 px-1 border-b-4 border-muted-dark text-center md:flex md:items-center md:justify-center md:pt-5 md:pb-4">
+                <div className="relative pt-2 pb-1 px-1 border-b-4 border-muted-dark text-center md:flex md:items-center md:justify-center md:pt-5 md:pb-4">
                   <span className="flex items-center justify-center w-10 aspect-square rounded-full bg-muted-dark sp:mx-auto md:mr-4">
                     <svg className="w-6 aspect-square fill-white">
                       <use xlinkHref="/symbol-defs.svg#icon-shirt"></use>
@@ -273,11 +279,14 @@ const SearchModal: React.FC<Props> = (props) => {
                     <small className="text-xl font-bold hidden lg:inline">
                       を選択
                     </small>
+                    {occupationTypeCount > 0 && (
+                      <Badge>{occupationTypeCount}</Badge>
+                    )}
                   </p>
                 </div>
               </Tab>
               <Tab className="cursor-pointer [&_span]:aria-selected:bg-tertiary [&_p]:aria-selected:text-tertiary [&>div]:aria-selected:border-tertiary">
-                <div className="pt-2 pb-1 px-1 border-b-4 border-muted-dark text-center md:flex md:items-center md:justify-center md:pt-5 md:pb-4">
+                <div className="relative pt-2 pb-1 px-1 border-b-4 border-muted-dark text-center md:flex md:items-center md:justify-center md:pt-5 md:pb-4">
                   <span className="flex items-center justify-center w-10 aspect-square rounded-full bg-muted-dark sp:mx-auto md:mr-4">
                     <svg className="w-6 aspect-square fill-white">
                       <use xlinkHref="/symbol-defs.svg#icon-pin"></use>
@@ -288,6 +297,7 @@ const SearchModal: React.FC<Props> = (props) => {
                     <small className="text-xl font-bold hidden lg:inline">
                       を選択
                     </small>
+                    {searchAreaCount > 0 && <Badge>{searchAreaCount}</Badge>}
                   </p>
                 </div>
               </Tab>
