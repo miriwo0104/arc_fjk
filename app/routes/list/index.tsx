@@ -91,9 +91,15 @@ export default function List() {
     if (parameterSearchAreaIds.length === 1) {
       const area = searchAreas.find((a) => a.id === parameterSearchAreaIds[0]);
       if (area) {
+        if (area.id === 24) {
+          return "その他の東京の";
+        }
         return `${area.name}の`;
       }
-    } else if (parameterSearchAreaIds.length === 24) {
+    } else if (
+      parameterSearchAreaIds.length === 24 &&
+      parameterSearchAreaIds.every((id) => Number(id) >= 1 && Number(id) <= 24)
+    ) {
       return "東京都の";
     }
     return "";

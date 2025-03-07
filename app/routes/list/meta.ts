@@ -36,8 +36,13 @@ export const meta: MetaFunction<typeof loader> = ({ data, location }) => {
       const areaId = parameterSearchAreaIds[0];
       const area = searchAreas.find((a) => a.id === areaId);
       if (area) {
-        title = `${area.name}の飲食店求人・募集情報一覧｜飲食店の正社員求人・転職はエフジョブ求人`;
-        description = `${area.name}の飲食店求人・情報一覧です。エフジョブ求人では、あなたの理想の転職を飲食業界のプロと一緒に実現。飲食店の業態や職種などから、あなたの希望の仕事を見つけられます。`;
+        if (area.id === 24) {
+          title = `町田市・立川市・八王子市等ほかエリアの飲食店求人・募集情報一覧｜飲食店の正社員求人・転職はエフジョブ求人`;
+          description = `町田市・立川市・八王子市等東京都23区外の飲食店求人・情報一覧です。エフジョブ求人では、あなたの理想の転職を飲食業界のプロと一緒に実現。飲食店の業態や職種などから、あなたの希望の仕事を見つけられます。`;
+        } else {
+          title = `${area.name}の飲食店求人・募集情報一覧｜飲食店の正社員求人・転職はエフジョブ求人`;
+          description = `${area.name}の飲食店求人・情報一覧です。エフジョブ求人では、あなたの理想の転職を飲食業界のプロと一緒に実現。飲食店の業態や職種などから、あなたの希望の仕事を見つけられます。`;
+        }
       }
     }
   }
