@@ -92,7 +92,7 @@ export default function List() {
       const area = searchAreas.find((a) => a.id === parameterSearchAreaIds[0]);
       if (area) {
         if (area.id === 24) {
-          return "町田市・立川市・八王子市等ほかエリアの飲食店求人・募集情報一覧｜飲食店の正社員求人・転職はエフジョブ求人の";
+          return "町田市・立川市・八王子市等ほかエリアの";
         }
         return `${area.name}の`;
       }
