@@ -92,6 +92,19 @@ model jobs {
   search_area_id Int @default(33)
   job_description String?
   holiday_schedule String?
+  annual_holiday_count Int?
+  tattoo_allowed_type Int @default(0)
+  hair_color_allowed_type Int @default(0)
+  mustache_allowed_type Int @default(0)
+  nail_art_allowed_type Int @default(0)
+  earring_allowed_type Int @default(0)
+  transfer_required_type Int?
+  is_no_experience_required Int?
+  annual_income_min Int @default(0)
+  is_age_unrestricted Int?
+  academic_background_type Int?
+  is_opening_staff_hiring Int?
+  interview_count Int?
   created_at DateTime @default(now())
   job_service_types job_service_types[]
   occupation_types occupation_types @relation(fields: [occupation_type_id], references: [id])
