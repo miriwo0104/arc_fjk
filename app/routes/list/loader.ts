@@ -36,19 +36,32 @@ export const compareSalaries = (a: any, b: any) => {
   return b.id - a.id;
 };
 
-export async function loader({ request, context }: LoaderFunctionArgs) {
+export async function loader({ params: pParams, request, context }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const currentDomain = url.hostname;
   const currentEnvironment = getCurrentEnvironment(currentDomain);
   const sort =
     (url.searchParams.get("sort") as SortOption) || SortOptions.NEWEST;
 
+  const { areaCategory, area } = pParams;
+  const isParamsEmpty = Object.keys(pParams).length === 0;
+  let areaIds: number[] = [];
+  if (!isParamsEmpty) {
+    areaIds = await context.db.search_areas.findMany({
+      where: {
+        key: area,
+        search_area_categories: { key: areaCategory }
+      },
+      select: { id: true }
+    }).then(areas => areas.map(area => area.id));
+  }
+
   // Get and parse query parameters
   const params = {
     occupationTypeIds:
       url.searchParams.get("occupation_type_ids")?.split(",").map(Number) || [],
     searchAreaIds:
-      url.searchParams.get("search_area_ids")?.split(",").map(Number) || [],
+      areaIds.length ? areaIds : url.searchParams.get("search_area_ids")?.split(",").map(Number) || [],
     serviceTypeIds:
       url.searchParams.get("service_type_ids")?.split(",").map(Number) || [],
     page: Number(url.searchParams.get("page")) || 1,

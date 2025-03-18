@@ -8,6 +8,7 @@ import OccupationTypeSection from "./OccupationTypeSection";
 import SearchAreaSection from "./SearchAreaSection";
 import MediumButton from "~/components/MediumButton";
 import SidebarListWrap from "./SidebarListWrap";
+import { useSearchAreas } from "~/hooks";
 
 type Props = {
   masters: Masters;
@@ -44,6 +45,9 @@ const Sidebar: React.FC<Props> = ({ masters }) => {
     area: createCategoryMap(masters.searchAreaCategories),
   };
 
+  const { isAreaSelected, generateAreaListPath } = 
+    useSearchAreas(masters, categoryMaps.area, "tokyo");
+
   // Handle search action
   const handleSearchClick = () => {
     setIsSearching(true);
@@ -52,6 +56,7 @@ const Sidebar: React.FC<Props> = ({ masters }) => {
     const hasConditions =
       JSON.stringify(conditions) !== JSON.stringify(initialState);
 
+    const path = isAreaSelected(conditions) ? generateAreaListPath(conditions.search_area_ids) : "";
     const queryParams = hasConditions
       ? `?${new URLSearchParams(
           Object.entries(conditions)
@@ -66,7 +71,7 @@ const Sidebar: React.FC<Props> = ({ masters }) => {
         )}`
       : "";
 
-    navigate(`/list${queryParams}`);
+    navigate(`/list${path}${queryParams}`);
     setIsSearching(false);
   };
 
