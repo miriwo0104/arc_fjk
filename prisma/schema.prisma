@@ -23,6 +23,7 @@ model search_area_categories {
 
 model search_areas {
   id Int @id @default(autoincrement())
+  key String
   name String
   display_order Int
   search_area_category_id Int
