@@ -21,6 +21,8 @@ const Contact1: React.FC<Props> = (props) => {
 
   const [selectedConditions, setSelectedConditions] =
     React.useState<Condition>(initialState);
+  const [, setAppliedConditions] =
+    React.useState<Condition>(initialState);    
 
   const searchStateToggle = () => {
     setVisible(!visible);
@@ -210,6 +212,7 @@ const Contact1: React.FC<Props> = (props) => {
             selectedConditions={selectedConditions}
             setSelectedConditions={setSelectedConditions}
             initialState={initialState}
+            setAppliedConditions={setAppliedConditions}
             handleVisibleToFalseForClose={handleVisibleToFalseForClose}
           ></DirectSearchModal>
         )}
