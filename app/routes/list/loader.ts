@@ -44,17 +44,15 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
     (url.searchParams.get("sort") as SortOption) || SortOptions.NEWEST;
 
   const { areaCategory, area } = pParams;
-  const isParamsEmpty = Object.keys(pParams).length === 0;
-  let areaIds: number[] = [];
-  if (!isParamsEmpty) {
-    areaIds = await context.db.search_areas.findMany({
-      where: {
-        key: area,
-        search_area_categories: { key: areaCategory }
-      },
-      select: { id: true }
-    }).then(areas => areas.map(area => area.id));
-  }
+  const areaIds: number[] = area && areaCategory
+    ? await context.db.search_areas.findMany({
+        where: {
+          key: area,
+          search_area_categories: { key: areaCategory }
+        },
+        select: { id: true }
+      }).then(areas => areas.map(area => area.id))
+    : [];
 
   // Get and parse query parameters
   const params = {
