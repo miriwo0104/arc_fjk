@@ -54,144 +54,119 @@ const TopPickUp = () => {
             },
           }}
         >
-          <SwiperSlide>
-            <TopPickUpItem
-              linkUrl="/detail/acbda9d6f20b2da146f46bac223df848d38900602100de1f9d8c9cdc7dc84630.html"
-              company="株式会社クレア"
-              title="【深夜勤務無し】台東区エリアの居酒屋「からあげ専門店千ちゃん・やきとりさくら田原町店」調理長候補募集中！"
-              payment="30〜40万円"
-              location="東京都台東区"
-              holiday="～月9日休み+夏季休暇+冬季休暇、他～"
-            >
-              <li>料理長</li>
-              <li>焼き鳥（低単価）</li>
-              <li>居酒屋</li>
-            </TopPickUpItem>
-          </SwiperSlide>
-          <SwiperSlide>
-            <TopPickUpItem
-              linkUrl="/detail/51464beef0be5b0b7f1e98426d4dda41b25143eb5a58eeae9f792e6f5a4fdc87.html"
-              company="株式会社神戸物産"
-              title="【上場企業】新規事業のメニュー開発担当/完全週休2日のワークライフバランスの整った環境でご活躍できます。"
-              payment="25〜32万円"
-              location="兵庫県加古川市"
-              holiday="★完全週休2日制（原則土日）★年間休日118日（有給消化で128日～）"
-            >
-              <li>商品企画/開発</li>
-              <li>焼肉/ホルモン焼き</li>
-            </TopPickUpItem>
-          </SwiperSlide>
-          <SwiperSlide>
-            <TopPickUpItem
-              linkUrl="/detail/0707b1f4066cdb0a7f72a5e6deaeb68666884c09c5f9d0c32e2c9297f0a8ce83.html"
-              company="株式会社ギフトホールディングス"
-              title="【年収600万円】千代田区にあるラーメン店「町田商店 水道橋店」にて店長候補募集中！全国多数展開中◎"
-              payment="27〜45万円"
-              location="東京都千代田区"
-              holiday="～週休二日制　他～"
-            >
-              <li>店長</li>
-              <li>ラーメン/つけ麺</li>
-            </TopPickUpItem>
-          </SwiperSlide>
-          <SwiperSlide>
-            <TopPickUpItem
-              linkUrl="/detail/5f1db0aa0b778a3f95c3387a9d169a8b5d35710ec5633f09b707c51b4c6f1878.html"
-              company="株式会社 一家ホールディングス"
-              title="【未経験OK】新宿区エリアにある居酒屋「屋台屋博多劇場」にて店長候補の募集！上場企業のグループ企業！"
-              payment="25〜35万円"
-              location="東京都新宿区"
-              holiday="～月8~9日休み（シフト制）、他～"
-            >
-              <li>店長</li>
-              <li>居酒屋</li>
-            </TopPickUpItem>
-          </SwiperSlide>
-          <SwiperSlide>
-            <TopPickUpItem
-              linkUrl="/detail/777ac9dad6e4907d54664ab5326ad1661b897f727c2568452a865531562ae4ca.html"
-              company="株式会社フォンス"
-              title="【年収480万円】渋谷の蕎麦ダイニング「酢重正之酢重Indigo」のホールスタッフ募集！マニュアルに捉われないホスピタリティを発揮できます！"
-              payment="28〜40万円"
-              location="東京都渋谷区"
-              holiday="～月8日休み+有給休暇+リフレッシュ休暇～"
-            >
-              <li>ホール</li>
-              <li>和食（割烹/懐石/会席）</li>
-              <li>そば</li>
-              <li>居酒屋</li>
-            </TopPickUpItem>
-          </SwiperSlide>
-          <SwiperSlide>
-            <TopPickUpItem
-              linkUrl="/detail/eaea4a7c99f8ee105c7c0e9d1f6dc665a23e74b14dd783ee79767bd1c24f8e36.html"
-              company="株式会社サンパーク"
-              title="【年収550万円】行徳のカフェ「高木珈琲」の店長募集！FC本部としての事業拡大につきキャリアアップの可能性大！"
-              payment="32〜39万円"
-              location="千葉県市川市"
-              holiday="～週休2日制+7連休制度、他～"
-            >
-              <li>店長</li>
-              <li>カフェ（フルサービス）</li>
-            </TopPickUpItem>
-          </SwiperSlide>
-          <SwiperSlide>
-            <TopPickUpItem
-              linkUrl="/detail/71f03323d7136404d00d902518c335c377f02ca05d804c1867d4eca9c20c0d8f.html"
-              company="株式会社ダイゴインターナショナル"
-              title="【年収510万円】千代田区にある焼肉店で料理長候補募集！残業手当全額支給・インセンティブ支給あり・業績賞与あり。評価が給与に還元される環境です！"
-              payment="35〜40万円"
-              location="東京都千代田区"
-              holiday="月8日休み～月9日休み（週休2日制）夏季休暇、年末年始、慶弔休暇、有給休暇"
-            >
-              <li>料理長</li>
-              <li>焼肉/ホルモン焼き</li>
-            </TopPickUpItem>
-          </SwiperSlide>
-          <SwiperSlide>
-            <TopPickUpItem
-              linkUrl="/detail/285e59636fb20549a970bde016a01e552f99c4dc33a96600293807b69fc2fb28.html"
-              company="株式会社トリドールホールディングス"
-              title="【年収480万円】堺市堺区にある「丸亀製麺 堺店」にて店長募集中！"
-              payment="24〜35万円"
-              location="大阪府堺市堺区"
-              holiday="～月7～10日休み、7連休取得可◎～ 有給休暇 結婚休暇／5日 産前産後休暇 育児介護休暇 リフレッシュ休暇"
-            >
-              <li>店長</li>
-              <li>うどん</li>
-            </TopPickUpItem>
-          </SwiperSlide>
-          <SwiperSlide>
-            <TopPickUpItem
-              linkUrl="/detail/0c7587a65c6fbd2c8c4d6128d40a5f9f4e842494988fe931fea250e3de8891c6.html"
-              company="株式会社 LATTE GRAPHIC"
-              title="【年収480万円】目黒区で人気のオーストラリアスタイルのカフェ「LATTE GRAPHIC 自由が丘店」にて料理長募集！"
-              payment="25.4〜40万円"
-              location="東京都目黒区"
-              holiday="～月6〜10日休み+元旦定休、他～"
-            >
-              <li>料理長</li>
-              <li>カフェ（フルサービス）</li>
-            </TopPickUpItem>
-          </SwiperSlide>
-          <SwiperSlide>
-            <TopPickUpItem
-              linkUrl="/detail/bfc7e3567944210fa89295c8dae0efaf7bcb5ea567645476bbb2f450bd8a9a7e.html"
-              company="株式会社ウェイブズ"
-              title="【年間休日110日以上】有楽町エリアのイノベーティブ中華×スパニッシュレストラン「TexturA」のホールスタッフを募集中！"
-              payment="28〜33万円"
-              location="東京都千代田区"
-              holiday="～週休2日制+定休日あり+年末年始休暇、他～"
-            >
-              <li>ホール</li>
-              <li>中華（高単価）</li>
-              <li>スペイン料理</li>
-            </TopPickUpItem>
-          </SwiperSlide>
+          {topPickUpItems.map((item, index) => (
+            <SwiperSlide key={index}>
+              <TopPickUpItem
+                linkUrl={item.linkUrl}
+                company={item.company}
+                title={item.title}
+                payment={item.payment}
+                location={item.location}
+                holiday={item.holiday}
+              >
+                {item.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </TopPickUpItem>
+            </SwiperSlide>
+          ))}
         </Swiper>
       </div>
     </section>
   );
 };
+
+const topPickUpItems = [
+  {
+    "linkUrl": "/detail/1f4ec08c60917eeec6cba95be3368aa66c10655959c6de68d3f7c0bfcce1ec75.html",
+    "company": "株式会社木曽路",
+    "title": "【年収525万円】渋谷区にある焼肉店「焼肉大将軍 笹塚店」にて店長候補募集！多業態展開中◎",
+    "payment": "32.1〜35万円",
+    "location": "東京都渋谷区",
+    "holiday": "週休2日制（月9日～10日休み）他",
+    "tags": ["店長", "焼肉/ホルモン焼き"]
+  },
+  {
+    "linkUrl": "/detail/bc8436740f857f3f98826693efc5c9356abd011ae1566682687f18c473230989.html",
+    "company": "株式会社バサラダイニング",
+    "title": "【年収490万円】京都市右京区にある「ベーカリー+カフェ グレイスガーデン 京都五条店」の調理スタッフ募集中！賞与年2回◎",
+    "payment": "24〜35万円",
+    "location": "京都府京都市右京区",
+    "holiday": "完全週休2日制　年間休日112日",
+    "tags": ["キッチン", "カフェ（フルサービス）", "ベーカリー"]
+  },
+  {
+    "linkUrl": "/detail/777ac9dad6e4907d54664ab5326ad1661b897f727c2568452a865531562ae4ca.html",
+    "company": "株式会社フォンス",
+    "title": "【年収480万円】渋谷の蕎麦ダイニング「酢重正之酢重Indigo」のホールスタッフ募集！",
+    "payment": "28〜40万円",
+    "location": "東京都渋谷区",
+    "holiday": "月8～9日休み　他",
+    "tags": ["ホール", "和食（割烹/懐石/会席）", "そば", "居酒屋"]
+  },
+  {
+    "linkUrl": "/detail/581313e61b44ec043e054fff36cca137c2a149a1478278775b4f60bf49818cab.html",
+    "company": "株式会社エーピーホールディングス",
+    "title": "【年収450万円】港区の上場企業の居酒屋「鮨 無何有」で料理長候補募集中！アピアランスに裁量あり◎",
+    "payment": "28万円",
+    "location": "東京都港区",
+    "holiday": "週休2日制（月8日、シフト制）他",
+    "tags": ["料理長", "居酒屋", "すし（高単価・カウンター）"]
+  },
+  {
+    "linkUrl": "/detail/eaea4a7c99f8ee105c7c0e9d1f6dc665a23e74b14dd783ee79767bd1c24f8e36.html",
+    "company": "株式会社サンパーク",
+    "title": "【年収480万円】【年収550万円】行徳のカフェ「高木珈琲」の店長募集！FC本部としての事業拡大につきキャリアアップの可能性大！",
+    "payment": "32〜39万円",
+    "location": "千葉県市川市",
+    "holiday": "～週休2日制+7連休制度、他～",
+    "tags": ["店長", "カフェ（フルサービス）"]
+  },
+  {
+    "linkUrl": "/detail/cc1dd6f2bc498d0dfcefe315ac3670ea5fcfa6440b6480bf947214de731f88f9.html",
+    "company": "株式会社キープ・ウィルダイニング",
+    "title": "【年収450万円以上】町田エリアの西東京最大級の大型ルーフトップレストラン「STRI」の料理長候補の募集！",
+    "payment": "40〜45万円",
+    "location": "東京都町田市",
+    "holiday": "・月8日休み（シフト制）",
+    "tags": ["キッチン", "イタリア料理"]
+  },
+  {
+    "linkUrl": "/detail/896f4c82b8b109bde827cdac164320a37ed88b237ac5f6edf0c70a70444381c6.html",
+    "company": "株式会社ベイクルーズ",
+    "title": "【深夜勤務無し】錦糸町のベーカリー「BOUL'ANGE錦糸町店」のパン製造スタッフ募集中！",
+    "payment": "24.3万円",
+    "location": "東京都墨田区",
+    "holiday": "月間公休日数8日～9日他",
+    "tags": ["キッチン", "ベーカリー", "カフェ（フルサービス）"]
+  },
+  {
+    "linkUrl": "/detail/74fa94f7b537e12ab1d04a67c89d9c58f5105ad2f657eb1b7f73d242e3f7c76a.html",
+    "company": "カフェ・カンパニー株式会社",
+    "title": "【髭・ピアス・ネイル・タトゥーOK】大阪府にあるカフェ「WIRED CAFE ルクア大阪店」にて店長候補募集！",
+    "payment": "25〜40万円",
+    "location": "大阪府大阪市北区",
+    "holiday": "シフト制月6～8休み　他",
+    "tags": ["店長", "カフェ（フルサービス）"]
+  },
+  {
+    "linkUrl": "/detail/d90a881db5f447b1d5e103ae98600b743a30206d5bafc234c87e74a54944f115.html",
+    "company": "株式会社ギフトホールディングス",
+    "title": "【年収600万円】渋谷区にあるラーメン店「元祖油堂 恵比寿西口店」にて店長候補募集中！全国多数展開中◎",
+    "payment": "27〜45万円",
+    "location": "東京都渋谷区",
+    "holiday": "週休2日（シフト制）　他",
+    "tags": ["店長", "ラーメン/つけ麺"]
+  },
+  {
+    "linkUrl": "/detail/f5d3de8a6f275caebb828a5670b815603a59f06498e9573cf13883248b49bd4e.html",
+    "company": "株式会社SASAYAホールディングス",
+    "title": "【独立支援あり】大阪市中央区にある「備長炭やきとり SASAYA心斎橋本店」にて店長候補募集中！",
+    "payment": "30万円",
+    "location": "大阪府大阪市中央区",
+    "holiday": "週休2日制／有給休暇／慶弔休暇",
+    "tags": ["店長", "焼き鳥（高単価）", "居酒屋"]
+  }
+];
 
 export default TopPickUp;
