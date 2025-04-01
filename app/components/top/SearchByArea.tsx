@@ -21,6 +21,9 @@ const SearchByArea = ({ masters }: { masters: Masters }) => {
     (area: SearchArea) =>
       area.search_area_category_id === searchAreaCategories["tokyo"]["id"]
   );
+  const searchAreaIdsForTokyo = searchAreasForTokyo
+    .map((area: SearchArea) => area.id)
+    .join(",");
   const searchAreasForKanto = searchAreas.filter(
     (area: SearchArea) =>
       area.search_area_category_id === searchAreaCategories["kanto"]["id"]
@@ -58,14 +61,14 @@ const SearchByArea = ({ masters }: { masters: Masters }) => {
             <dt>{searchAreaCategories["tokyo"]["name"]}</dt>
             <dd>
               <LabelLink
-                linkUrl={`/list/${searchAreaCategories["tokyo"]["key"]}`}
+                linkUrl={`/list/${searchAreaCategories["tokyo"]["key"]}?${generateQueryParams(searchAreaIdsForTokyo)}`}
                 text="東京都全域"
                 labelColor="tertiary"
               ></LabelLink>
               {searchAreasForTokyo.map((area: SearchArea) => (
                 <LabelLink
                   key={area.id}
-                  linkUrl={`/list/${searchAreaCategories["tokyo"]["key"]}/${area.key}`}
+                  linkUrl={`/list/${searchAreaCategories["tokyo"]["key"]}/${area.key}?${generateQueryParams(area.id)}`}
                   text={area.name}
                   labelColor="tertiary"
                 ></LabelLink>
