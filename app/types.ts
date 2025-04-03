@@ -140,6 +140,7 @@ export type ResultsListProps = {
 export const SortOptions = {
   NEWEST: "newest",
   SALARY: "salary",
+  HOLIDAY: "holiday",
 } as const;
 
 export type SortOption = (typeof SortOptions)[keyof typeof SortOptions];
