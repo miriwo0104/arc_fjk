@@ -23,6 +23,7 @@ const SpFixedArea: React.FC<Props> = ({ masters }) => {
     removeCondition: handleSubCondition,
     resetConditions: handleResetConditions,
     setConditions: setSelectedConditions,
+    setAppliedConditions,
     initialState,
   } = useSearch();
 
@@ -76,6 +77,7 @@ const SpFixedArea: React.FC<Props> = ({ masters }) => {
             handleVisibleToFalseForClose={handleVisibleToFalseForClose}
             selectedConditions={selectedConditions}
             setSelectedConditions={setSelectedConditions}
+            setAppliedConditions={setAppliedConditions}
             initialState={initialState}
           />
         )}
