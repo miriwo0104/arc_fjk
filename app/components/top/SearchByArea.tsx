@@ -61,14 +61,14 @@ const SearchByArea = ({ masters }: { masters: Masters }) => {
             <dt>{searchAreaCategories["tokyo"]["name"]}</dt>
             <dd>
               <LabelLink
-                linkUrl={`/list/?${generateQueryParams(searchAreaIdsForTokyo)}`}
+                linkUrl={`/list/${searchAreaCategories["tokyo"]["key"]}?${generateQueryParams(searchAreaIdsForTokyo)}`}
                 text="東京都全域"
                 labelColor="tertiary"
               ></LabelLink>
               {searchAreasForTokyo.map((area: SearchArea) => (
                 <LabelLink
                   key={area.id}
-                  linkUrl={`/list/?${generateQueryParams(area.id)}`}
+                  linkUrl={`/list/${searchAreaCategories["tokyo"]["key"]}/${area.key}?${generateQueryParams(area.id)}`}
                   text={area.name}
                   labelColor="tertiary"
                 ></LabelLink>

@@ -27,6 +27,7 @@ export interface SearchAreaCategory extends BaseCategory {}
 
 export interface SearchArea {
   id: ID;
+  key: string;
   name: string;
   display_order: DisplayOrder;
   search_area_category_id: ID;
