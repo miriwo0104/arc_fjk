@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useLoaderData, useNavigate, useSearchParams } from "@remix-run/react";
+import { useLoaderData, useLocation, useNavigate, useSearchParams } from "@remix-run/react";
 import { useInView } from "react-intersection-observer";
 import { useScrollToAnchor } from "~/hooks";
 import { SearchProvider } from "~/context/SearchContext";
@@ -29,6 +29,7 @@ export { loader } from "./loader";
 export default function List() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const location = useLocation();
   const { scrollToAnchor } = useScrollToAnchor({ smooth: true });
   const { ref, inView } = useInView({
     root: null,
@@ -60,7 +61,7 @@ export default function List() {
   const handleSortChange = (newSort: SortOption) => {
     const params = new URLSearchParams(searchParams);
     params.set("sort", newSort);
-    navigate(`/list?${params.toString()}`);
+    navigate(`${location.pathname}?${params.toString()}`);
   };
 
   useEffect(() => {

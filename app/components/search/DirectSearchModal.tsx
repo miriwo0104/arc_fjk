@@ -19,7 +19,7 @@ import type {
   Masters,
   Condition,
 } from "~/types";
-import { useSelectionCount } from "~/hooks";
+import { useSearchAreas, useSelectionCount } from "~/hooks";
 
 type Props = {
   setVisible: Dispatch<React.SetStateAction<boolean>>;
@@ -54,6 +54,15 @@ const DirectSearchModal: React.FC<Props> = (props) => {
   const [initialConditions] = React.useState<Condition>(selectedConditions);
   const { serviceTypeCount, occupationTypeCount, searchAreaCount } =
     useSelectionCount(selectedConditions);
+  const searchAreaCategories = masters.searchAreaCategories.reduce(
+    (acc: SearchAreaCategories, category: SearchAreaCategory) => {
+      acc[category.key] = category;
+      return acc;
+    },
+    {}
+  );
+  const { isAreaSelected, generateAreaListPath } = 
+    useSearchAreas(masters, searchAreaCategories, "tokyo");    
 
   const handleClose = () => {
     setSelectedConditions(initialConditions);
@@ -78,25 +87,21 @@ const DirectSearchModal: React.FC<Props> = (props) => {
   const handleSearchClick = () => {
     setIsSearching(true);
     setAppliedConditions(selectedConditions);
+    const path = isAreaSelected(selectedConditions) 
+      ? generateAreaListPath(selectedConditions.search_area_ids)
+      : "";
     const queryParams =
       JSON.stringify(selectedConditions) === JSON.stringify(initialState)
         ? ""
         : `?${generateQueryParams(selectedConditions)}`;
 
-    navigate(`/list${queryParams}`);
+    navigate(`/list${path}${queryParams}`);
     if (handleVisibleToFalse) {
       handleVisibleToFalse();
     }
     setIsSearching(false);
   };
 
-  const searchAreaCategories = masters.searchAreaCategories.reduce(
-    (acc: SearchAreaCategories, category: SearchAreaCategory) => {
-      acc[category.key] = category;
-      return acc;
-    },
-    {}
-  );
   const searchAreas = masters.searchAreas;
   const searchAreasForTokyo = searchAreas.filter(
     (area: SearchArea) =>
