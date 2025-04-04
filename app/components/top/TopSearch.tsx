@@ -7,6 +7,8 @@ import SearchModal from '../search/SearchModal';
 import { useTransition } from 'react-transition-state';
 import type { Masters, Condition } from '~/types';
 import { useEnvironment } from '~/context/EnvironmentContext';
+import { useSearchAreas } from '~/hooks';
+import { createCategoryMap } from '~/utils/categoryProcessing';
 
 type Props = { masters: Masters };
 
@@ -25,6 +27,9 @@ const TopSearch: React.FC<Props> = (props) => {
     React.useState<Condition>(initialState);
   const [isSearching, setIsSearching] = React.useState(false);
   const navigate = useNavigate();
+  const searchAreaCategoriesMap = createCategoryMap(masters.searchAreaCategories);
+  const { isAreaSelected, generateAreaListPath } = 
+    useSearchAreas(masters, searchAreaCategoriesMap, "tokyo");
 
   // モーダル開閉アニメーション用
   const [{ status }, transitionToggle] = useTransition({
@@ -108,12 +113,15 @@ const TopSearch: React.FC<Props> = (props) => {
   // 検索ボタンをクリックしたときの処理
   const handleSearchClick = () => {
     setIsSearching(true);
+    const path = isAreaSelected(selectedConditions)
+      ? generateAreaListPath(selectedConditions.search_area_ids)
+      : "";
     const queryParams =
       JSON.stringify(selectedConditions) === JSON.stringify(initialState)
         ? ''
         : `?${generateQueryParams(selectedConditions)}`;
 
-    navigate(`/list${queryParams}`);
+    navigate(`/list${path}${queryParams}`);
     setIsSearching(false);
   };
 

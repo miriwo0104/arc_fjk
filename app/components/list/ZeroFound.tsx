@@ -1,9 +1,9 @@
 import React from "react";
-import { type Dispatch } from "react";
+
 import MediumButton from "../MediumButton";
 import DirectSearchModal from "../search/DirectSearchModal";
 import { useTransition } from "react-transition-state";
-import type { Masters, Condition } from "~/types";
+import type { Masters } from "~/types";
 import { useSearch } from "~/context/SearchContext";
 
 type Props = {
@@ -20,6 +20,7 @@ const ZeroFound: React.FC<Props> = ({ masters }) => {
     removeCondition: handleSubCondition,
     resetConditions: handleResetConditions,
     setConditions: setSelectedConditions,
+    setAppliedConditions,
     initialState,
   } = useSearch();
 
@@ -81,6 +82,7 @@ const ZeroFound: React.FC<Props> = ({ masters }) => {
             handleVisibleToFalseForClose={handleVisibleToFalseForClose}
             selectedConditions={selectedConditions}
             setSelectedConditions={setSelectedConditions}
+            setAppliedConditions={setAppliedConditions}
             initialState={initialState}
           />
         )}
