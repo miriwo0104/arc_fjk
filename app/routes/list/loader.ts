@@ -143,6 +143,12 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
           { id: "desc" },
         ];
         break;
+      case SortOptions.HOLIDAY:
+        orderBy = [
+          { annual_holiday_count: "desc" },
+          { id: "desc" },
+        ];
+        break;
       case SortOptions.NEWEST:
       default:
         orderBy = [{ last_update_datetime: "desc" }, { id: "desc" }];

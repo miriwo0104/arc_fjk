@@ -67,6 +67,19 @@ export interface BaseJobFields {
   location_city?: string;
   job_description?: string;
   holiday_schedule?: string; // 追加
+  annual_holiday_count?: number;
+  tattoo_allowed_type?: number;
+  hair_color_allowed_type?: number;
+  mustache_allowed_type?: number;
+  nail_art_allowed_type?: number;
+  earring_allowed_type?: number;
+  transfer_required_type?: number;
+  is_no_experience_required?: number;
+  annual_income_min?: number;
+  is_age_unrestricted?: number;
+  academic_background_type?: number;
+  is_opening_staff_hiring?: number;
+  interview_count?: number;
   created_at?: string; // 省略可能 (DEFAULT CURRENT_TIMESTAMPのため)
 }
 
