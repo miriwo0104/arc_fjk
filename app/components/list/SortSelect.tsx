@@ -8,6 +8,7 @@ type Props = {
 const sortLabels = {
   [SortOptions.NEWEST]: "新着順",
   [SortOptions.SALARY]: "月給が高い順",
+  [SortOptions.HOLIDAY]: "年休が多い順",
 } as const;
 
 export const SortSelect: React.FC<Props> = ({ value, onChange }) => {
