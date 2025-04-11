@@ -97,11 +97,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
     return <AuthorizationRequired />;
   }
 
-  if (loaderData?.currentEnvironment == null) {
+  if (loaderData && loaderData?.currentEnvironment == null) {
     return (
-      <EnvironmentError
-        showTechnicalDetails={!isProduction} // Only show technical details in non-production
-      />
+      <html lang="ja">
+        <head>
+          <MetaTags isProduction={isProduction} />
+        </head>
+        <body>
+          <EnvironmentError
+            showTechnicalDetails={!isProduction} // Only show technical details in non-production
+          />
+        </body>
+      </html>
     );
   }
 

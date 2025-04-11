@@ -93,6 +93,9 @@ export function parseCSV(
             }
             case "salary_min":
             case "salary_max":
+            case "annual_income_min":
+            case "annual_holiday_count":
+            case "interview_count":
               try {
                 values[i] = removeSurroundingQuotes(values[i] as string).trim();
                 const numberValue = Number(values[i]);
@@ -127,6 +130,33 @@ export function parseCSV(
               }
               break;
             }
+            case "transfer_required_type": {
+              const transferRequiredTypeMap: NameAndIdList = {
+                有: 1,
+                無: 2,
+              };
+              if (transferRequiredTypeMap[values[i]]) {
+                obj[columnName] = transferRequiredTypeMap[values[i]];
+              }
+              break;
+            }
+            case "academic_background_type": {
+              const academicBackgroundTypeMap: NameAndIdList = {
+                "大学院（MBA含む）": 1,
+                "大学": 2,
+                "短期大学": 3,
+                "高等専門学校": 4,
+                "専門学校": 5,
+                "高校": 6,
+                "中学校": 7,
+                "その他": 8,
+                "不問": 9,
+              };
+              if (academicBackgroundTypeMap[values[i]]) {
+                obj[columnName] = academicBackgroundTypeMap[values[i]];
+              }
+              break;
+            }
             case "posted_from":
             case "posted_until":
             case "last_update_datetime":
@@ -156,6 +186,62 @@ export function parseCSV(
                 if (accessLevel) {
                   obj[columnName] = accessLevel;
                 }
+              } catch (e) {
+                const error = e as Error;
+                console.error(
+                  `Error processing value at index ${i}:`,
+                  error.message
+                );
+              }
+              break;
+            }
+            case "tattoo_allowed_type":
+            case "hair_color_allowed_type":
+            case "mustache_allowed_type":
+            case "nail_art_allowed_type":
+            case "earring_allowed_type": {
+              try {
+                const convertedNumber = Number(values[i]);
+                let value = null;
+                switch (convertedNumber) {
+                  case 1: // TRUE
+                    value = 1;
+                    break;
+                  case 0: // FALSE
+                    value = 2;
+                    break;
+                  default:
+                    value = 0;
+                    break;
+                }
+                obj[columnName] = value;
+              } catch (e) {
+                const error = e as Error;
+                console.error(
+                  `Error processing value at index ${i}:`,
+                  error.message
+                );
+              }
+              break;
+            }
+            case "is_no_experience_required":
+            case "is_age_unrestricted":
+            case "is_opening_staff_hiring": {
+              try {
+                const convertedNumber = Number(values[i]);
+                let value = null;
+                switch (convertedNumber) {
+                  case 1: // TRUE
+                    value = 1;
+                    break;
+                  case 0: // FALSE
+                    value = 2;
+                    break;
+                  default:
+                    value = "";
+                    break;
+                }
+                obj[columnName] = value;
               } catch (e) {
                 const error = e as Error;
                 console.error(

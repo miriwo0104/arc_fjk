@@ -82,4 +82,43 @@ export const csvFieldDefinitions: CsvFieldDefinitions = {
   休日休暇: {
     column: "holiday_schedule",
   },
+  年間休日: {
+    column: "annual_holiday_count",
+  },
+  タトゥー: {
+    column: "tattoo_allowed_type",
+  },
+  髪色: {
+    column: "hair_color_allowed_type",
+  },
+  髭: {
+    column: "mustache_allowed_type",
+  },
+  ネイル: {
+    column: "nail_art_allowed_type",
+  },
+  ピアス: {
+    column: "earring_allowed_type",
+  },
+  転勤有無: {
+    column: "transfer_required_type",
+  },
+  未経験者の応募: {
+    column: "is_no_experience_required",
+  },
+  年収_下限: {
+    column: "annual_income_min",
+  },
+  年齢不問: {
+    column: "is_age_unrestricted",
+  },
+  学歴: {
+    column: "academic_background_type",
+  },
+  オープニングスタッフ: {
+    column: "is_opening_staff_hiring",
+  },
+  面接回数: {
+    column: "interview_count",
+  },
 };
