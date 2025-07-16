@@ -22,7 +22,7 @@ const Column = () => {
           <li>
             <a href="#">
               <figure>
-                <img 
+                <img
                   src={`${staticImageBucketEndpoint}/public/top/column/top-column-thumb1.png`}
                   width="120"
                   height="80"
@@ -31,7 +31,6 @@ const Column = () => {
               </figure>
               <p>
                 履歴書の書き方がすべてわかる！完全ノウハウ2025
-                
               </p>
               <svg className="w-2.5 h-2.5 md:w-[13px] sp:mr-1">
                   <use xlinkHref="/symbol-defs.svg#icon-chevron-right"></use>
@@ -41,7 +40,7 @@ const Column = () => {
           <li>
             <a href="#">
               <figure>
-                <img 
+                <img
                   src={`${staticImageBucketEndpoint}/public/top/column/top-column-thumb1.png`}
                   width="120"
                   height="80"
@@ -49,7 +48,7 @@ const Column = () => {
                 />
               </figure>
               <p>
-                面接ノウハウ徹底ガイド2025 
+                面接ノウハウ徹底ガイド2025
               </p>
                <svg className="w-2.5 h-2.5 md:w-[13px] sp:mr-1">
                   <use xlinkHref="/symbol-defs.svg#icon-chevron-right"></use>
@@ -59,7 +58,7 @@ const Column = () => {
           <li>
             <a href="#">
               <figure>
-                <img 
+                <img
                   src={`${staticImageBucketEndpoint}/public/top/column/top-column-thumb1.png`}
                   width="120"
                   height="80"
@@ -68,7 +67,6 @@ const Column = () => {
               </figure>
               <p>
                 【NG例あり】転職の面接ノウハウまとめ
-                
               </p>
               <svg className="w-2.5 h-2.5 md:w-[13px] sp:mr-1">
                 <use xlinkHref="/symbol-defs.svg#icon-chevron-right"></use>
@@ -78,7 +76,7 @@ const Column = () => {
           <li>
             <a href="#">
               <figure>
-                <img 
+                <img
                   src={`${staticImageBucketEndpoint}/public/top/column/top-column-thumb1.png`}
                   width="120"
                   height="80"
@@ -87,7 +85,6 @@ const Column = () => {
               </figure>
               <p>
                 【NG例あり】転職の面接ノウハウまとめ
-               
               </p>
                <svg className="w-2.5 h-2.5 md:w-[13px] sp:mr-1">
                   <use xlinkHref="/symbol-defs.svg#icon-chevron-right"></use>
