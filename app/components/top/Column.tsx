@@ -9,7 +9,7 @@ const Column = () => {
       <div className="md:max-w-[1040px] md:mx-auto">
         <div className="md:mb-6 mb-4 flex items-center justify-between">
           <h2 className="sp:w-full text-2xl text-center font-black leading-normal md:text-left md:text-[32px] md:leading-normal">転職活動のノウハウ</h2>
-          <a href="/" className="flex items-center gap-2 sp:hidden md:hover:text-primary md:hover:fill-primary">
+          <a href="#" className="flex items-center gap-2 sp:hidden md:hover:text-primary md:hover:fill-primary">
             <span className="font-medium text-sm leading-[1.8] md:leading-normal">
               記事をもっと見る
             </span>
@@ -20,10 +20,10 @@ const Column = () => {
         </div>
         <ul className="flex md:flex-row md:flex-wrap md:gap-4 gap-2 flex-col md:[&_li]:w-[calc(50%-8px)] md:[&_li]:p-4 [&_li]:p-2 [&_li]:border-faint [&_li]:border-[1px] [&_li]:rounded md:[&_li:hover]:bg-[rgba(222,222,222,0.20);] [&_a]:flex [&_a]:items-center md:[&_a]:gap-4 [&_a]:gap-3 sp:[&_figure]:w-[80px] sp:[&_figure]:h-[53px] [&_p]:flex-1 [&_p]:font-medium [&_p]:text-sm">
           <li>
-            <a href="">
+            <a href="#">
               <figure>
                 <img 
-                  src="/public/top/column/top-column-thumb1.png"
+                  src={`${staticImageBucketEndpoint}/public/top/column/top-column-thumb1.png`}
                   width="120"
                   height="80"
                   alt=""
@@ -39,10 +39,10 @@ const Column = () => {
             </a>
           </li>
           <li>
-            <a href="">
+            <a href="#">
               <figure>
                 <img 
-                  src="/public/top/column/top-column-thumb1.png"
+                  src={`${staticImageBucketEndpoint}/public/top/column/top-column-thumb1.png`}
                   width="120"
                   height="80"
                   alt=""
@@ -57,10 +57,10 @@ const Column = () => {
             </a>
           </li>
           <li>
-            <a href="">
+            <a href="#">
               <figure>
                 <img 
-                  src="/public/top/column/top-column-thumb1.png"
+                  src={`${staticImageBucketEndpoint}/public/top/column/top-column-thumb1.png`}
                   width="120"
                   height="80"
                   alt=""
@@ -76,10 +76,10 @@ const Column = () => {
             </a>
           </li>
           <li>
-            <a href="">
+            <a href="#">
               <figure>
                 <img 
-                  src="/public/top/column/top-column-thumb1.png"
+                  src={`${staticImageBucketEndpoint}/public/top/column/top-column-thumb1.png`}
                   width="120"
                   height="80"
                   alt=""
@@ -95,7 +95,7 @@ const Column = () => {
             </a>
           </li>
         </ul>
-        <a href="/" className="mt-4 flex items-center justify-center gap-2 md:hidden">
+        <a href="#" className="mt-4 flex items-center justify-center gap-2 md:hidden">
             <span className="font-medium text-sm leading-[1.8] md:leading-normal">
               記事をもっと見る
             </span>
