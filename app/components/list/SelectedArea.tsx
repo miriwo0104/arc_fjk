@@ -1,6 +1,7 @@
 import { useSearch } from "~/context/SearchContext";
 import LabelDeletable from "../LabelDeletable";
 import type { Masters, Condition } from "~/types";
+import { useNavigate, useSearchParams } from "@remix-run/react";
 
 type Props = {
   masters: Masters;
@@ -8,6 +9,8 @@ type Props = {
 
 const SelectedArea = ({ masters }: Props) => {
   const { appliedConditions: listLoadConditions } = useSearch();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const getLabelColor = (key: keyof Condition) => {
     switch (key) {
@@ -17,6 +20,8 @@ const SelectedArea = ({ masters }: Props) => {
         return "secondary";
       case "search_area_ids":
         return "tertiary";
+      case "free_word":
+        return "default";
       default:
         return "default";
     }
@@ -32,13 +37,38 @@ const SelectedArea = ({ masters }: Props) => {
         return masters.serviceTypes.find((item) => item.id === id)?.name || id;
       case "search_area_ids":
         return masters.searchAreas.find((item) => item.id === id)?.name || id;
+      case "free_word":
+        return `「${id}」を含む転職・求人情報`;
       default:
         return id;
     }
   };
 
-  const hasNoConditions = Object.keys(listLoadConditions).every(
-    (key) => listLoadConditions[key as keyof Condition].length === 0
+  // フリーワード検索のキーワード全体を取得
+  const getFreeWordText = () => {
+    const freeWord = searchParams.get("free_word");
+    if (!freeWord || !freeWord.trim()) return null;
+
+    return freeWord.trim().replace(/　/g, ' ');
+  };
+
+  // フリーワード検索全体を削除するハンドラー
+  const handleRemoveFreeWord = () => {
+    const newParams = new URLSearchParams(searchParams);
+    newParams.delete("free_word");
+    navigate(`?${newParams.toString()}`);
+  };
+
+  // フリーワードキーワードを既存の条件と同じ形式で処理
+  const allConditions = {
+    ...listLoadConditions,
+    ...(getFreeWordText() && {
+      free_word: [getFreeWordText()]
+    })
+  };
+
+  const hasNoConditions = Object.keys(allConditions).every(
+    (key) => allConditions[key as keyof Condition].length === 0
   );
 
   return (
@@ -52,19 +82,25 @@ const SelectedArea = ({ masters }: Props) => {
         </div>
       ) : (
         <div className="pt-5 pb-1 px-4 pointer-events-none md:pt-6 md:pb-2 md:px-6 [&>div]:mr-4 [&>div]:mb-4">
-          {Object.keys(listLoadConditions).map((key) => {
+          {/* すべての条件（職種、業態、エリア、フリーワード）を統一して表示 */}
+          {Object.keys(allConditions).map((key) => {
             const labelColor = getLabelColor(key as keyof Condition);
 
-            return listLoadConditions[key as keyof Condition].map((id) => {
+            return allConditions[key as keyof Condition].map((id) => {
               const text = getText(key as keyof Condition, id);
 
               return (
                 <LabelDeletable
-                  key={id}
+                  key={`${key}_${id}`}
                   text={text}
                   labelColor={labelColor}
                   type={key as keyof Condition}
                   value={id}
+                  handleSubCondition={
+                    key === "free_word" 
+                      ? () => handleRemoveFreeWord()
+                      : undefined
+                  }
                 />
               );
             });

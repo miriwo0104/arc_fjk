@@ -43,6 +43,11 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
   const sort =
     (url.searchParams.get("sort") as SortOption) || SortOptions.NEWEST;
 
+  // デバッグ用ログ出力
+  console.log("=== フリーワード検索デバッグ情報 ===");
+  console.log("URL:", request.url);
+  console.log("クエリパラメータ:", Object.fromEntries(url.searchParams.entries()));
+
   const { areaCategory, area } = pParams;
   const areaIds: number[] = area && areaCategory
     ? await context.db.search_areas.findMany({
@@ -62,8 +67,12 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
       areaIds.length ? areaIds : url.searchParams.get("search_area_ids")?.split(",").map(Number) || [],
     serviceTypeIds:
       url.searchParams.get("service_type_ids")?.split(",").map(Number) || [],
+    // フリーワード検索用のパラメータを追加
+    freeWord: url.searchParams.get("free_word") || "",
     page: Number(url.searchParams.get("page")) || 1,
   };
+
+  console.log("パースされたパラメータ:", params);
 
   // Validate query parameters structure
   if (
@@ -74,6 +83,42 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
   ) {
     throw new Response("Invalid query parameters", { status: 400 });
   }
+
+  // フリーワード検索用の条件を構築
+  // 半角スペースで区切られた複数のキーワードをAND検索として扱う
+  const freeWordConditions = params.freeWord.trim()
+    ? params.freeWord.trim().split(/\s+/).map(keyword => {
+        // キーワードが数値かどうかを判定
+        const isNumeric = !isNaN(parseInt(keyword));
+        const numericValue = isNumeric ? parseInt(keyword) : 0;
+
+        console.log(`キーワード: "${keyword}", 数値判定: ${isNumeric}, 数値: ${numericValue}`);
+
+        const orConditions = [
+          { title: { contains: keyword } },
+          { company_name: { contains: keyword } },
+          { location_city: { contains: keyword } },
+          { job_description: { contains: keyword } },
+          { holiday_schedule: { contains: keyword } },
+        ];
+
+        // 数値フィールドは数値の場合のみ検索対象とする
+        if (isNumeric) {
+          orConditions.push(
+            { salary_min: { equals: numericValue } },
+            { salary_max: { equals: numericValue } },
+            { annual_holiday_count: { equals: numericValue } },
+            { annual_income_min: { equals: numericValue } }
+          );
+        }
+
+        return {
+          OR: orConditions
+        };
+      })
+    : [];
+
+  console.log("フリーワード検索条件:", JSON.stringify(freeWordConditions, null, 2));
 
   const jobsWhereCondition = {
     ...(params.occupationTypeIds.length > 0 && {
@@ -98,16 +143,22 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
         in: params.searchAreaIds,
       }),
     },
-    job_service_types: {
-      some: {
-        ...(params.serviceTypeIds.length > 0 && {
+    // job_service_typesの条件を修正
+    ...(params.serviceTypeIds.length > 0 && {
+      job_service_types: {
+        some: {
           service_type_id: {
             in: params.serviceTypeIds,
           },
-        }),
+        },
       },
-    },
+    }),
+    ...(freeWordConditions.length > 0 && {
+      AND: freeWordConditions,
+    }),
   };
+
+  console.log("最終的なWHERE条件:", JSON.stringify(jobsWhereCondition, null, 2));
 
   try {
     // Validate IDs against master data
@@ -154,6 +205,9 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
         orderBy = [{ last_update_datetime: "desc" }, { id: "desc" }];
     }
 
+    // データベースクエリ実行前のログ
+    console.log("データベースクエリ実行開始");
+    
     // Fetch all required data
     const [
       searchAreaCategories,
@@ -205,6 +259,10 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
       }),
     ]);
 
+    console.log("クエリ実行完了");
+    console.log("取得した求人数:", pagingJobs.length);
+    console.log("総求人数:", jobsCount);
+
     return {
       parameterOccupationTypeIds: params.occupationTypeIds,
       parameterSearchAreaIds: params.searchAreaIds,
@@ -223,7 +281,13 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
       currentSort: sort,
     };
   } catch (error) {
-    console.error("Failed to load masters and jobs:", error);
-    throw new Response("Internal Server Error", { status: 500 });
+    // エラーログ出力
+    console.error("=== エラー発生 ===");
+    console.error("エラーメッセージ:", error.message);
+    console.error("エラースタック:", error.stack);
+    console.error("WHERE条件:", JSON.stringify(jobsWhereCondition, null, 2));
+    
+    // エラーを再スロー
+    throw error;
   }
 }
