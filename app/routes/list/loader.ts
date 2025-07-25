@@ -100,6 +100,8 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
           { location_city: { contains: keyword } },
           { job_description: { contains: keyword } },
           { holiday_schedule: { contains: keyword } },
+          // 都道府県名を検索対象に追加
+          { prefectures: { name: { contains: keyword } } },
         ];
 
         // 数値フィールドは数値の場合のみ検索対象とする
