@@ -204,7 +204,7 @@ const TopSearch: React.FC<Props> = (props) => {
                   type="text"
                   value={freeWord}
                   onChange={(e) => setFreeWord(e.target.value)}
-                  placeholder="例：新宿　オープニングスタッフ"
+                  placeholder="例：新宿　居酒屋"
                   maxLength={200}
                   className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                   onKeyPress={(e) => {
