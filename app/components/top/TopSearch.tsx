@@ -128,13 +128,8 @@ const TopSearch: React.FC<Props> = (props) => {
 
   // フリーワード検索用のハンドラーを追加
   const handleFreeWordSearch = () => {
-    // デバッグ用ログ出力
-    console.log("=== フリーワード検索実行 ===");
-    console.log("入力されたフリーワード:", freeWord);
-    console.log("選択された条件:", selectedConditions);
-
+    // フリーワードが空のため検索を中止
     if (!freeWord.trim()) {
-      console.log("フリーワードが空のため検索を中止");
       return;
     }
 
@@ -145,17 +140,12 @@ const TopSearch: React.FC<Props> = (props) => {
       ? generateAreaListPath(selectedConditions.search_area_ids)
       : "";
 
-    console.log("生成されたパス:", path);
-
     const queryParams =
       JSON.stringify(selectedConditions) === JSON.stringify(initialState)
         ? `?free_word=${encodeURIComponent(freeWord.trim())}`
         : `?${generateQueryParams(selectedConditions)}&free_word=${encodeURIComponent(freeWord.trim())}`;
 
-    console.log("生成されたクエリパラメータ:", queryParams);
-
     const finalUrl = `/list${path}${queryParams}`;
-    console.log("最終的なURL:", finalUrl);
 
     navigate(finalUrl);
     setIsSearching(false);

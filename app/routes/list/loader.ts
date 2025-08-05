@@ -43,11 +43,6 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
   const sort =
     (url.searchParams.get("sort") as SortOption) || SortOptions.NEWEST;
 
-  // デバッグ用ログ出力
-  console.log("=== フリーワード検索デバッグ情報 ===");
-  console.log("URL:", request.url);
-  console.log("クエリパラメータ:", Object.fromEntries(url.searchParams.entries()));
-
   const { areaCategory, area } = pParams;
   const areaIds: number[] = area && areaCategory
     ? await context.db.search_areas.findMany({
@@ -72,8 +67,6 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
     page: Number(url.searchParams.get("page")) || 1,
   };
 
-  console.log("パースされたパラメータ:", params);
-
   // Validate query parameters structure
   if (
     !isValidIdArray(params.occupationTypeIds) ||
@@ -91,8 +84,6 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
         // キーワードが数値かどうかを判定
         const isNumeric = !isNaN(parseInt(keyword));
         const numericValue = isNumeric ? parseInt(keyword) : 0;
-
-        console.log(`キーワード: "${keyword}", 数値判定: ${isNumeric}, 数値: ${numericValue}`);
 
         const orConditions = [
           { title: { contains: keyword } },
@@ -119,8 +110,6 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
         };
       })
     : [];
-
-  console.log("フリーワード検索条件:", JSON.stringify(freeWordConditions, null, 2));
 
   const jobsWhereCondition = {
     ...(params.occupationTypeIds.length > 0 && {
@@ -159,8 +148,6 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
       AND: freeWordConditions,
     }),
   };
-
-  console.log("最終的なWHERE条件:", JSON.stringify(jobsWhereCondition, null, 2));
 
   try {
     // Validate IDs against master data
@@ -207,9 +194,6 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
         orderBy = [{ last_update_datetime: "desc" }, { id: "desc" }];
     }
 
-    // データベースクエリ実行前のログ
-    console.log("データベースクエリ実行開始");
-    
     // Fetch all required data
     const [
       searchAreaCategories,
@@ -260,10 +244,6 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
         where: jobsWhereCondition,
       }),
     ]);
-
-    console.log("クエリ実行完了");
-    console.log("取得した求人数:", pagingJobs.length);
-    console.log("総求人数:", jobsCount);
 
     return {
       parameterOccupationTypeIds: params.occupationTypeIds,
