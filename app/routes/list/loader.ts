@@ -36,6 +36,49 @@ export const compareSalaries = (a: any, b: any) => {
   return b.id - a.id;
 };
 
+// フリーワード検索用の入力値検証関数
+const validateAndSanitizeFreeWord = (freeWord: string): string => {
+  // 空文字列の場合は空文字列を返す
+  if (!freeWord || typeof freeWord !== 'string') {
+    return '';
+  }
+
+  // HTMLタグの検出（XSS対策）
+  const htmlTagPattern = /<[^>]*>/g;
+  if (htmlTagPattern.test(freeWord)) {
+    console.error(`[SECURITY] HTML tag detected in free word: "${freeWord}"`);
+    throw new Response("Invalid characters in free word", { status: 400 });
+  }
+
+  // SQLインジェクション攻撃のパターンをチェック
+  const sqlInjectionPatterns = [
+    /['"`]/g,               // SQLインジェクション用の引用符
+    /--/g,                  // SQLコメント
+    /\/\*|\*\//g,           // SQLコメント
+    /union\s+select/gi,     // UNION SELECT攻撃
+    /drop\s+table/gi,       // DROP TABLE攻撃
+    /delete\s+from/gi,      // DELETE攻撃
+    /insert\s+into/gi,      // INSERT攻撃
+    /update\s+set/gi,       // UPDATE攻撃
+  ];
+
+  for (const pattern of sqlInjectionPatterns) {
+    if (pattern.test(freeWord)) {
+      console.error(`[SECURITY] SQL injection pattern detected in free word: "${freeWord}"`);
+      throw new Response("Invalid characters in free word", { status: 400 });
+    }
+  }
+
+  // SQLの特殊文字をエスケープ
+  const escapedFreeWord = freeWord
+    .replace(/\\/g, '\\\\')  // バックスラッシュをエスケープ
+    .replace(/%/g, '\\%')    // %をエスケープ
+    .replace(/_/g, '\\_');   // _をエスケープ
+
+  // 前後の空白を除去し、連続する空白を単一の空白に置換
+  return escapedFreeWord.trim().replace(/\s+/g, ' ');
+};
+
 export async function loader({ params: pParams, request, context }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const currentDomain = url.hostname;
@@ -63,7 +106,7 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
     serviceTypeIds:
       url.searchParams.get("service_type_ids")?.split(",").map(Number) || [],
     // フリーワード検索用のパラメータを追加
-    freeWord: url.searchParams.get("free_word") || "",
+    freeWord: validateAndSanitizeFreeWord(url.searchParams.get("free_word") || ""),
     page: Number(url.searchParams.get("page")) || 1,
   };
 
@@ -79,13 +122,13 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
 
   // フリーワード検索用の条件を構築
   // 半角スペースで区切られた複数のキーワードをAND検索として扱う
-  const freeWordConditions = params.freeWord.trim()
-    ? params.freeWord.trim().split(/\s+/).map(keyword => {
+  const freeWordConditions = params.freeWord
+    ? params.freeWord.split(/\s+/).map(keyword => {
         // キーワードが数値かどうかを判定
         const isNumeric = !isNaN(parseInt(keyword));
         const numericValue = isNumeric ? parseInt(keyword) : 0;
 
-        const orConditions = [
+        const orConditions: any[] = [
           { title: { contains: keyword } },
           { company_name: { contains: keyword } },
           { location_city: { contains: keyword } },
@@ -265,10 +308,13 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
   } catch (error) {
     // エラーログ出力
     console.error("=== エラー発生 ===");
-    console.error("エラーメッセージ:", error.message);
-    console.error("エラースタック:", error.stack);
+    const errorObj = error as Error;
+    console.error("エラーメッセージ:", errorObj.message);
+    console.error("エラースタック:", errorObj.stack);
+    console.error("リクエストURL:", request.url);
+    console.error("ユーザーエージェント:", request.headers.get('user-agent'));
     console.error("WHERE条件:", JSON.stringify(jobsWhereCondition, null, 2));
-    
+
     // エラーを再スロー
     throw error;
   }
