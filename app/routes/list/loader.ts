@@ -43,18 +43,10 @@ const validateAndSanitizeFreeWord = (freeWord: string): string => {
     return '';
   }
 
-  // 前後の空白を除去し、連続する空白を単一の空白に置換
-  const trimmedFreeWord = freeWord.trim().replace(/\s+/g, ' ');
-
-  // 半角1文字だけの場合は空文字列を返す（検索結果0件にする）
-  if (trimmedFreeWord.length === 1) {
-    return '';
-  }
-
   // HTMLタグの検出（XSS対策）
   const htmlTagPattern = /<[^>]*>/g;
-  if (htmlTagPattern.test(trimmedFreeWord)) {
-    console.error(`[SECURITY] HTML tag detected in free word: "${trimmedFreeWord}"`);
+  if (htmlTagPattern.test(freeWord)) {
+    console.error(`[SECURITY] HTML tag detected in free word: "${freeWord}"`);
     throw new Response("Invalid characters in free word", { status: 400 });
   }
 
@@ -71,14 +63,14 @@ const validateAndSanitizeFreeWord = (freeWord: string): string => {
   ];
 
   for (const pattern of sqlInjectionPatterns) {
-    if (pattern.test(trimmedFreeWord)) {
-      console.error(`[SECURITY] SQL injection pattern detected in free word: "${trimmedFreeWord}"`);
+    if (pattern.test(freeWord)) {
+      console.error(`[SECURITY] SQL injection pattern detected in free word: "${freeWord}"`);
       throw new Response("Invalid characters in free word", { status: 400 });
     }
   }
 
   // SQLの特殊文字をエスケープ
-  const escapedFreeWord = trimmedFreeWord
+  const escapedFreeWord = freeWord
     .replace(/\\/g, '\\\\')  // バックスラッシュをエスケープ
     .replace(/%/g, '\\%')    // %をエスケープ
     .replace(/_/g, '\\_');   // _をエスケープ
@@ -129,8 +121,8 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
 
   // フリーワード検索用の条件を構築
   // 半角スペースで区切られた複数のキーワードをAND検索として扱う
-  const freeWordConditions = params.freeWord
-    ? params.freeWord.split(/\s+/).map(keyword => {
+  const freeWordConditions = params.freeWord && params.freeWord.trim()
+    ? params.freeWord.split(/\s+/).filter(keyword => keyword.length > 0).map(keyword => {
         // キーワードが数値かどうかを判定
         const isNumeric = !isNaN(parseInt(keyword));
         const numericValue = isNumeric ? parseInt(keyword) : 0;
@@ -160,6 +152,71 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
         };
       })
     : [];
+
+  // フリーワード検索が半角1文字の場合は、強制的に検索結果を0件にする
+  const shouldReturnEmptyResults = (() => {
+    const originalFreeWord = url.searchParams.get("free_word") || "";
+    const trimmedOriginal = originalFreeWord.trim();
+    
+    if (trimmedOriginal.length === 1) {
+      // 半角文字かどうかを判定（ASCII文字の範囲）
+      const charCode = trimmedOriginal.charCodeAt(0);
+      return charCode >= 0x20 && charCode <= 0x7E;
+    }
+    return false;
+  })();
+
+  // フリーワード検索が半角1文字の場合は、SQLクエリをスキップして空の結果を返す
+  if (shouldReturnEmptyResults) {
+    // マスターデータのみを取得（SQLクエリをスキップ）
+    const [
+      searchAreaCategories,
+      searchAreas,
+      serviceTypeCategories,
+      serviceTypes,
+      occupationTypeCategories,
+      occupationTypes,
+    ] = await Promise.all([
+      context.db.search_area_categories.findMany(),
+      context.db.search_areas.findMany({
+        where: { id: { not: 33 } },
+        orderBy: [{ search_area_category_id: "asc" }, { display_order: "asc" }],
+      }),
+      context.db.service_type_categories.findMany(),
+      context.db.service_types.findMany({
+        orderBy: [
+          { service_type_category_id: "asc" },
+          { display_order: "asc" },
+        ],
+      }),
+      context.db.occupation_type_categories.findMany(),
+      context.db.occupation_types.findMany({
+        where: { id: { not: 53 } },
+        orderBy: [
+          { occupation_type_category_id: "asc" },
+          { display_order: "asc" },
+        ],
+      }),
+    ]);
+
+    return {
+      parameterOccupationTypeIds: params.occupationTypeIds,
+      parameterSearchAreaIds: params.searchAreaIds,
+      parameterServiceTypeIds: params.serviceTypeIds,
+      searchAreaCategories,
+      searchAreas,
+      serviceTypeCategories,
+      serviceTypes,
+      occupationTypeCategories,
+      occupationTypes,
+      pagingJobs: [], // 空の配列を返す
+      jobsCount: 0,   // 0件を返す
+      currentPage: params.page,
+      currentEnvironment,
+      pageSize: PAGE_SIZE,
+      currentSort: sort,
+    };
+  }
 
   const jobsWhereCondition = {
     ...(params.occupationTypeIds.length > 0 && {
