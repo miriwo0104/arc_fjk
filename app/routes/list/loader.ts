@@ -43,10 +43,18 @@ const validateAndSanitizeFreeWord = (freeWord: string): string => {
     return '';
   }
 
+  // 前後の空白を除去し、連続する空白を単一の空白に置換
+  const trimmedFreeWord = freeWord.trim().replace(/\s+/g, ' ');
+
+  // 半角1文字だけの場合は空文字列を返す（検索結果0件にする）
+  if (trimmedFreeWord.length === 1) {
+    return '';
+  }
+
   // HTMLタグの検出（XSS対策）
   const htmlTagPattern = /<[^>]*>/g;
-  if (htmlTagPattern.test(freeWord)) {
-    console.error(`[SECURITY] HTML tag detected in free word: "${freeWord}"`);
+  if (htmlTagPattern.test(trimmedFreeWord)) {
+    console.error(`[SECURITY] HTML tag detected in free word: "${trimmedFreeWord}"`);
     throw new Response("Invalid characters in free word", { status: 400 });
   }
 
@@ -63,20 +71,19 @@ const validateAndSanitizeFreeWord = (freeWord: string): string => {
   ];
 
   for (const pattern of sqlInjectionPatterns) {
-    if (pattern.test(freeWord)) {
-      console.error(`[SECURITY] SQL injection pattern detected in free word: "${freeWord}"`);
+    if (pattern.test(trimmedFreeWord)) {
+      console.error(`[SECURITY] SQL injection pattern detected in free word: "${trimmedFreeWord}"`);
       throw new Response("Invalid characters in free word", { status: 400 });
     }
   }
 
   // SQLの特殊文字をエスケープ
-  const escapedFreeWord = freeWord
+  const escapedFreeWord = trimmedFreeWord
     .replace(/\\/g, '\\\\')  // バックスラッシュをエスケープ
     .replace(/%/g, '\\%')    // %をエスケープ
     .replace(/_/g, '\\_');   // _をエスケープ
 
-  // 前後の空白を除去し、連続する空白を単一の空白に置換
-  return escapedFreeWord.trim().replace(/\s+/g, ' ');
+  return escapedFreeWord;
 };
 
 export async function loader({ params: pParams, request, context }: LoaderFunctionArgs) {
