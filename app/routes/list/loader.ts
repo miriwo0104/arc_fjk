@@ -36,6 +36,48 @@ export const compareSalaries = (a: any, b: any) => {
   return b.id - a.id;
 };
 
+// フリーワード検索用の入力値検証関数
+const validateAndSanitizeFreeWord = (freeWord: string): string => {
+  // 空文字列の場合は空文字列を返す
+  if (!freeWord || typeof freeWord !== 'string') {
+    return '';
+  }
+
+  // HTMLタグの検出（XSS対策）
+  const htmlTagPattern = /<[^>]*>/g;
+  if (htmlTagPattern.test(freeWord)) {
+    console.error(`[SECURITY] HTML tag detected in free word: "${freeWord}"`);
+    throw new Response("Invalid characters in free word", { status: 400 });
+  }
+
+  // SQLインジェクション攻撃のパターンをチェック
+  const sqlInjectionPatterns = [
+    /['"`]/g,               // SQLインジェクション用の引用符
+    /--/g,                  // SQLコメント
+    /\/\*|\*\//g,           // SQLコメント
+    /union\s+select/gi,     // UNION SELECT攻撃
+    /drop\s+table/gi,       // DROP TABLE攻撃
+    /delete\s+from/gi,      // DELETE攻撃
+    /insert\s+into/gi,      // INSERT攻撃
+    /update\s+set/gi,       // UPDATE攻撃
+  ];
+
+  for (const pattern of sqlInjectionPatterns) {
+    if (pattern.test(freeWord)) {
+      console.error(`[SECURITY] SQL injection pattern detected in free word: "${freeWord}"`);
+      throw new Response("Invalid characters in free word", { status: 400 });
+    }
+  }
+
+  // SQLの特殊文字をエスケープ
+  const escapedFreeWord = freeWord
+    .replace(/\\/g, '\\\\')  // バックスラッシュをエスケープ
+    .replace(/%/g, '\\%')    // %をエスケープ
+    .replace(/_/g, '\\_');   // _をエスケープ
+
+  return escapedFreeWord;
+};
+
 export async function loader({ params: pParams, request, context }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const currentDomain = url.hostname;
@@ -62,6 +104,8 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
       areaIds.length ? areaIds : url.searchParams.get("search_area_ids")?.split(",").map(Number) || [],
     serviceTypeIds:
       url.searchParams.get("service_type_ids")?.split(",").map(Number) || [],
+    // フリーワード検索用のパラメータを追加
+    freeWord: validateAndSanitizeFreeWord(url.searchParams.get("free_word") || ""),
     page: Number(url.searchParams.get("page")) || 1,
   };
 
@@ -73,6 +117,105 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
     !isValidPage(params.page)
   ) {
     throw new Response("Invalid query parameters", { status: 400 });
+  }
+
+  // フリーワード検索用の条件を構築
+  // 半角スペースで区切られた複数のキーワードをAND検索として扱う
+  const freeWordConditions = params.freeWord && params.freeWord.trim()
+    ? params.freeWord.split(/\s+/).filter(keyword => keyword.length > 0).map(keyword => {
+        // キーワードが数値かどうかを判定
+        const isNumeric = !isNaN(parseInt(keyword));
+        const numericValue = isNumeric ? parseInt(keyword) : 0;
+
+        const orConditions: any[] = [
+          { title: { contains: keyword } },
+          { company_name: { contains: keyword } },
+          { location_city: { contains: keyword } },
+          { job_description: { contains: keyword } },
+          { holiday_schedule: { contains: keyword } },
+          // 都道府県名を検索対象に追加
+          { prefectures: { name: { contains: keyword } } },
+        ];
+
+        // 数値フィールドは数値の場合のみ検索対象とする
+        if (isNumeric) {
+          orConditions.push(
+            { salary_min: { equals: numericValue } },
+            { salary_max: { equals: numericValue } },
+            { annual_holiday_count: { equals: numericValue } },
+            { annual_income_min: { equals: numericValue } }
+          );
+        }
+
+        return {
+          OR: orConditions
+        };
+      })
+    : [];
+
+  // フリーワード検索が半角1文字の場合は、強制的に検索結果を0件にする
+  const shouldReturnEmptyResults = (() => {
+    const originalFreeWord = url.searchParams.get("free_word") || "";
+    const trimmedOriginal = originalFreeWord.trim();
+    
+    if (trimmedOriginal.length === 1) {
+      // 半角文字かどうかを判定（ASCII文字の範囲）
+      const charCode = trimmedOriginal.charCodeAt(0);
+      return charCode >= 0x20 && charCode <= 0x7E;
+    }
+    return false;
+  })();
+
+  // フリーワード検索が半角1文字の場合は、SQLクエリをスキップして空の結果を返す
+  if (shouldReturnEmptyResults) {
+    // マスターデータのみを取得（SQLクエリをスキップ）
+    const [
+      searchAreaCategories,
+      searchAreas,
+      serviceTypeCategories,
+      serviceTypes,
+      occupationTypeCategories,
+      occupationTypes,
+    ] = await Promise.all([
+      context.db.search_area_categories.findMany(),
+      context.db.search_areas.findMany({
+        where: { id: { not: 33 } },
+        orderBy: [{ search_area_category_id: "asc" }, { display_order: "asc" }],
+      }),
+      context.db.service_type_categories.findMany(),
+      context.db.service_types.findMany({
+        orderBy: [
+          { service_type_category_id: "asc" },
+          { display_order: "asc" },
+        ],
+      }),
+      context.db.occupation_type_categories.findMany(),
+      context.db.occupation_types.findMany({
+        where: { id: { not: 53 } },
+        orderBy: [
+          { occupation_type_category_id: "asc" },
+          { display_order: "asc" },
+        ],
+      }),
+    ]);
+
+    return {
+      parameterOccupationTypeIds: params.occupationTypeIds,
+      parameterSearchAreaIds: params.searchAreaIds,
+      parameterServiceTypeIds: params.serviceTypeIds,
+      searchAreaCategories,
+      searchAreas,
+      serviceTypeCategories,
+      serviceTypes,
+      occupationTypeCategories,
+      occupationTypes,
+      pagingJobs: [], // 空の配列を返す
+      jobsCount: 0,   // 0件を返す
+      currentPage: params.page,
+      currentEnvironment,
+      pageSize: PAGE_SIZE,
+      currentSort: sort,
+    };
   }
 
   const jobsWhereCondition = {
@@ -98,15 +241,19 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
         in: params.searchAreaIds,
       }),
     },
-    job_service_types: {
-      some: {
-        ...(params.serviceTypeIds.length > 0 && {
+    // job_service_typesの条件を修正
+    ...(params.serviceTypeIds.length > 0 && {
+      job_service_types: {
+        some: {
           service_type_id: {
             in: params.serviceTypeIds,
           },
-        }),
+        },
       },
-    },
+    }),
+    ...(freeWordConditions.length > 0 && {
+      AND: freeWordConditions,
+    }),
   };
 
   try {
@@ -223,7 +370,16 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
       currentSort: sort,
     };
   } catch (error) {
-    console.error("Failed to load masters and jobs:", error);
-    throw new Response("Internal Server Error", { status: 500 });
+    // エラーログ出力
+    console.error("=== エラー発生 ===");
+    const errorObj = error as Error;
+    console.error("エラーメッセージ:", errorObj.message);
+    console.error("エラースタック:", errorObj.stack);
+    console.error("リクエストURL:", request.url);
+    console.error("ユーザーエージェント:", request.headers.get('user-agent'));
+    console.error("WHERE条件:", JSON.stringify(jobsWhereCondition, null, 2));
+
+    // エラーを再スロー
+    throw error;
   }
 }

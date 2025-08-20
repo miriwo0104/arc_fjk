@@ -66,6 +66,7 @@ export interface Condition {
   occupation_type_ids: ID[];
   search_area_ids: ID[];
   service_type_ids: ID[];
+  free_word: string;
 }
 
 export interface Prefecture {
