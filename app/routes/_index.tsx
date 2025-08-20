@@ -18,6 +18,7 @@ import AboutUs from "../components/top/AboutUs";
 import Recommend from "../components/top/Recommend";
 import Flow from "../components/top/Flow";
 import Contact2 from "../components/top/Contact2";
+import Column from "../components/top/Column";
 
 import { useScrollToAnchor } from "~/hooks";
 
@@ -94,6 +95,7 @@ export default function Index() {
         <SearchByPosition masters={masters} />
         <SearchByArea masters={masters} />
         <Logos />
+        <Column />
         <Contact1 masters={masters} />
         <AboutUs />
         <Recommend />
