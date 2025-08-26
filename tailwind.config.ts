@@ -31,6 +31,7 @@ export default {
         brown: "#975200",
         muted: "#CCC7C1",
         "muted-dark": "#bbbbbb",
+        faint: "#dedede",
       },
       backgroundImage: {
         "primary-gradient":

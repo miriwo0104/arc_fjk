@@ -121,9 +121,9 @@ export default function List() {
             <div className="px-4 mt-14 pb-20 md:px-7 md:pb-[104px]">
               <div className="md:grid md:grid-cols-[1fr_238px] md:gap-10 md:max-w-[1040px] md:mx-auto">
                 <section>
-                  <h2 className="mb-8 text-center text-[32px] leading-normal font-black md:text-5xl md:leading-normal">
+                  <h1 className="mb-8 text-center text-[32px] leading-normal font-black md:text-5xl md:leading-normal">
                     {getAreaTitle()}求人一覧
-                  </h2>
+                  </h1>
                   <div className="my-8">
                     <SelectedArea masters={masters} />
                   </div>

@@ -18,9 +18,9 @@ const ResultItem: React.FC<Props> = (props) => {
           <p className="mb-2 text-gray text-sm leading-[1.8] font-medium">
             {props.company}
           </p>
-          <h4 className="mb-3 text-xl leading-normal font-bold line-clamp-3 md:mb-5 md:text-2xl md:leading-[1.4] md:line-clamp-2">
+          <h3 className="mb-3 text-xl leading-normal font-bold line-clamp-3 md:mb-5 md:text-2xl md:leading-[1.4] md:line-clamp-2">
             {props.title}
-          </h4>
+          </h3>
           <ul className="mb-1 text-brown text-xs leading-none font-bold md:mb-3 [&_li]:inline-block [&_li]:py-[3px] [&_li]:px-2.5 [&_li]:border [&_li]:border-brown [&_li]:rounded-[3px] [&_li]:bg-gray-light [&_li]:mr-2 [&_li]:mb-2">
             {props.children}
           </ul>
