@@ -23,7 +23,7 @@ const SidebarListWrap: React.FC<Props> = (props) => {
           props.titleColor
         }`}
       >
-        <h4
+        <h3
           className={`group-[.primary]:text-primary group-[.secondary]:text-secondary group-[&.tertiary]:text-tertiary`}
         >
           <span className="flex items-center">
@@ -39,7 +39,7 @@ const SidebarListWrap: React.FC<Props> = (props) => {
               を選択
             </span>
           </span>
-        </h4>
+        </h3>
         <span className="absolute right-4 top-[50%] translate-y-[-50%] inline-block group-[.primary]:fill-primary group-[.secondary]:fill-secondary group-[.tertiary]:fill-tertiary">
           <svg className="block group-[.open]:hidden w-5 h-5">
             <use xlinkHref="/symbol-defs.svg#icon-plus"></use>

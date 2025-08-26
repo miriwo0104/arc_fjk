@@ -26,6 +26,7 @@ const TopSearch: React.FC<Props> = (props) => {
   const [selectedConditions, setSelectedConditions] =
     React.useState<Condition>(initialState);
   const [isSearching, setIsSearching] = React.useState(false);
+  const [freeWord, setFreeWord] = React.useState('');
   const navigate = useNavigate();
   const searchAreaCategoriesMap = createCategoryMap(masters.searchAreaCategories);
   const { isAreaSelected, generateAreaListPath } = 
@@ -125,6 +126,38 @@ const TopSearch: React.FC<Props> = (props) => {
     setIsSearching(false);
   };
 
+  // フリーワード検索用のハンドラーを追加
+  const handleFreeWordSearch = () => {
+    // フリーワードが空のため検索を中止
+    if (!freeWord.trim()) {
+      return;
+    }
+
+    // 検索中状態をtrueに設定（ボタンの無効化などに使用）
+    setIsSearching(true);
+
+    const path = isAreaSelected(selectedConditions)
+      ? generateAreaListPath(selectedConditions.search_area_ids)
+      : "";
+
+    const queryParams =
+      JSON.stringify(selectedConditions) === JSON.stringify(initialState)
+        ? `?free_word=${encodeURIComponent(freeWord.trim())}`
+        : `?${generateQueryParams(selectedConditions)}&free_word=${encodeURIComponent(freeWord.trim())}`;
+
+    const finalUrl = `/list${path}${queryParams}`;
+
+    navigate(finalUrl);
+    setIsSearching(false);
+  };
+
+  // フリーワード検索のリセット
+  // この関数はクリアボタン(✕)がクリックされた時に実行される
+  const handleResetFreeWord = () => {
+    // フリーワードの状態を空文字列にリセット
+    setFreeWord('');
+  };
+
   // コンテキストから静的画像バケットのエンドポイントを取得
   const { staticImageBucketEndpoint } = useEnvironment();
 
@@ -154,6 +187,40 @@ const TopSearch: React.FC<Props> = (props) => {
                 希望する条件から求人を探せます！
               </h2>
             </div>
+            {/* フリーワード検索欄 start */}
+            <div className="mb-4 px-2">
+              <div className="flex items-center gap-2 max-w-[280px] mx-auto md:max-w-[400px]">
+                <input
+                  type="text"
+                  value={freeWord}
+                  onChange={(e) => setFreeWord(e.target.value)}
+                  placeholder="例：新宿　居酒屋"
+                  maxLength={200}
+                  className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  onKeyPress={(e) => {
+                    if (e.key === 'Enter') {
+                      handleFreeWordSearch();
+                    }
+                  }}
+                />
+                <button
+                  onClick={handleFreeWordSearch}
+                  disabled={isSearching || !freeWord.trim()}
+                  className="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                >
+                  検索
+                </button>
+                {freeWord && (
+                  <button
+                    onClick={handleResetFreeWord}
+                    className="px-2 py-2 text-sm text-gray-500 hover:text-gray-700 transition-colors"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+            </div>
+            {/* フリーワード検索欄 end */}
             <div className="md:grid md:grid-cols-[1fr_210px] md:items-center md:gap-4 lg:gap-7">
               <div className="grid grid-cols-3 gap-3 md:gap-2 lg:gap-[14px]">
                 <TopSearchButton
