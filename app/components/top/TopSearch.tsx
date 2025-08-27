@@ -189,14 +189,14 @@ const TopSearch: React.FC<Props> = (props) => {
             </div>
             {/* フリーワード検索欄 start */}
             <div className="mb-4 px-2">
-              <div className="flex items-center gap-2 max-w-[280px] mx-auto md:max-w-[400px]">
+              <div className="flex items-center gap-2 max-w-full mx-auto md:max-w-[400px]">
                 <input
                   type="text"
                   value={freeWord}
                   onChange={(e) => setFreeWord(e.target.value)}
                   placeholder="例：新宿　居酒屋"
                   maxLength={200}
-                  className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="flex-1 px-3 py-2 text-sm border min-w-0 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
                   onKeyPress={(e) => {
                     if (e.key === 'Enter') {
                       handleFreeWordSearch();
@@ -206,7 +206,7 @@ const TopSearch: React.FC<Props> = (props) => {
                 <button
                   onClick={handleFreeWordSearch}
                   disabled={isSearching || !freeWord.trim()}
-                  className="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  className="px-4 py-2 shrink-0 text-sm font-medium text-white bg-primary rounded-lg hover:bg-primary-dark disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                 >
                   検索
                 </button>
