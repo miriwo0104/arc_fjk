@@ -117,12 +117,26 @@ const TopSearch: React.FC<Props> = (props) => {
     const path = isAreaSelected(selectedConditions)
       ? generateAreaListPath(selectedConditions.search_area_ids)
       : "";
-    const queryParams =
-      JSON.stringify(selectedConditions) === JSON.stringify(initialState)
-        ? ''
-        : `?${generateQueryParams(selectedConditions)}`;
+    
+    // フリーワードが入力されている場合は、フリーワード検索と同じ挙動にする
+    if (freeWord.trim()) {
+      const queryParams =
+        JSON.stringify(selectedConditions) === JSON.stringify(initialState)
+          ? `?free_word=${freeWord.trim()}`
+          : `?${generateQueryParams(selectedConditions)}&free_word=${freeWord.trim()}`;
 
-    navigate(`/list${path}${queryParams}`);
+      const finalUrl = `/list${path}${queryParams}`;
+      navigate(finalUrl);
+    } else {
+      // フリーワードが入力されていない場合は、従来の挙動
+      const queryParams =
+        JSON.stringify(selectedConditions) === JSON.stringify(initialState)
+          ? ''
+          : `?${generateQueryParams(selectedConditions)}`;
+
+      navigate(`/list${path}${queryParams}`);
+    }
+    
     setIsSearching(false);
   };
 
@@ -142,8 +156,8 @@ const TopSearch: React.FC<Props> = (props) => {
 
     const queryParams =
       JSON.stringify(selectedConditions) === JSON.stringify(initialState)
-        ? `?free_word=${encodeURIComponent(freeWord.trim())}`
-        : `?${generateQueryParams(selectedConditions)}&free_word=${encodeURIComponent(freeWord.trim())}`;
+        ? `?free_word=${freeWord.trim()}`
+        : `?${generateQueryParams(selectedConditions)}&free_word=${freeWord.trim()}`;
 
     const finalUrl = `/list${path}${queryParams}`;
 
