@@ -122,8 +122,8 @@ const TopSearch: React.FC<Props> = (props) => {
     if (freeWord.trim()) {
       const queryParams =
         JSON.stringify(selectedConditions) === JSON.stringify(initialState)
-          ? `?free_word=${freeWord.trim()}`
-          : `?${generateQueryParams(selectedConditions)}&free_word=${freeWord.trim()}`;
+          ? `?free_word=${encodeURIComponent(freeWord.trim())}`
+          : `?${generateQueryParams(selectedConditions)}&free_word=${encodeURIComponent(freeWord.trim())}`;
 
       const finalUrl = `/list${path}${queryParams}`;
       navigate(finalUrl);
@@ -156,8 +156,8 @@ const TopSearch: React.FC<Props> = (props) => {
 
     const queryParams =
       JSON.stringify(selectedConditions) === JSON.stringify(initialState)
-        ? `?free_word=${freeWord.trim()}`
-        : `?${generateQueryParams(selectedConditions)}&free_word=${freeWord.trim()}`;
+        ? `?free_word=${encodeURIComponent(freeWord.trim())}`
+        : `?${generateQueryParams(selectedConditions)}&free_word=${encodeURIComponent(freeWord.trim())}`;
 
     const finalUrl = `/list${path}${queryParams}`;
 
