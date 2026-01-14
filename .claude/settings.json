@@ -1,0 +1,16 @@
+{
+    "permissions": {
+      "deny": [
+        "Bash(rm:*)",
+        "zsh(rm:*)",
+        "Read(.env)",
+        "Write(.env)"
+      ]
+    },
+    "context": {
+      "files": [
+        "README.md",
+        "CLAUDE.md"
+      ]
+    }
+}

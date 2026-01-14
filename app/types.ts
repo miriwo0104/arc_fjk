@@ -104,6 +104,7 @@ export interface MastersAndJobs extends Masters {
   parameterOccupationTypeIds: ID[];
   parameterSearchAreaIds: ID[];
   parameterServiceTypeIds: ID[];
+  parameterFreeWord?: string;
   currentPage: number;
   currentEnvironment: Environment;
   pageSize: number;

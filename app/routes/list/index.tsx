@@ -53,6 +53,7 @@ export default function List() {
     parameterOccupationTypeIds,
     parameterSearchAreaIds,
     parameterServiceTypeIds,
+    parameterFreeWord,
   } = mastersAndJobs;
 
   const currentSort =
