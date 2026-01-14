@@ -37,6 +37,29 @@ export const compareSalaries = (a: any, b: any) => {
 };
 
 // フリーワード検索用の入力値検証関数
+// 45バイトで文字列を切り詰める（文字の途中で切れないように）
+const truncateByBytes = (str: string, maxBytes: number): string => {
+  if (!str) return '';
+
+  let byteCount = 0;
+  let result = '';
+
+  for (let i = 0; i < str.length; i++) {
+    const char = str[i];
+    const charBytes = new TextEncoder().encode(char).length;
+
+    // 次の文字を追加するとmaxBytesを超える場合は停止
+    if (byteCount + charBytes > maxBytes) {
+      break;
+    }
+
+    byteCount += charBytes;
+    result += char;
+  }
+
+  return result;
+};
+
 const validateAndSanitizeFreeWord = (freeWord: string): string => {
   // 空文字列の場合は空文字列を返す
   if (!freeWord || typeof freeWord !== 'string') {
@@ -96,6 +119,11 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
       }).then(areas => areas.map(area => area.id))
     : [];
 
+  // フリーワード検索の処理
+  const originalFreeWord = url.searchParams.get("free_word") || "";
+  const sanitizedFreeWord = validateAndSanitizeFreeWord(originalFreeWord);
+  const truncatedFreeWord = truncateByBytes(sanitizedFreeWord, 45);
+
   // Get and parse query parameters
   const params = {
     occupationTypeIds:
@@ -104,8 +132,10 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
       areaIds.length ? areaIds : url.searchParams.get("search_area_ids")?.split(",").map(Number) || [],
     serviceTypeIds:
       url.searchParams.get("service_type_ids")?.split(",").map(Number) || [],
-    // フリーワード検索用のパラメータを追加
-    freeWord: validateAndSanitizeFreeWord(url.searchParams.get("free_word") || ""),
+    // フリーワード検索用のパラメータ（検索は45バイトで切り詰めた文字列を使用）
+    freeWord: truncatedFreeWord,
+    // 表示用に元の文字列も保持
+    originalFreeWord: originalFreeWord,
     page: Number(url.searchParams.get("page")) || 1,
   };
 
@@ -203,6 +233,7 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
       parameterOccupationTypeIds: params.occupationTypeIds,
       parameterSearchAreaIds: params.searchAreaIds,
       parameterServiceTypeIds: params.serviceTypeIds,
+      parameterFreeWord: params.originalFreeWord, // 表示用に元の文字列を返す
       searchAreaCategories,
       searchAreas,
       serviceTypeCategories,
@@ -356,6 +387,7 @@ export async function loader({ params: pParams, request, context }: LoaderFuncti
       parameterOccupationTypeIds: params.occupationTypeIds,
       parameterSearchAreaIds: params.searchAreaIds,
       parameterServiceTypeIds: params.serviceTypeIds,
+      parameterFreeWord: params.originalFreeWord, // 表示用に元の文字列を返す
       searchAreaCategories,
       searchAreas,
       serviceTypeCategories,
